@@ -158,23 +158,23 @@ const LANG={
 const STATE_LANG=s=>s==='WB'?'bn':'hi';
 const STATE_NAME={CG:'Chhattisgarh',WB:'West Bengal',BR:'Bihar',JH:'Jharkhand'};
 const THEMES=[
- {id:'winter',name:'Winter Savings',when:'Dec–Jan',motif:'snow',hi:['सर्दियों की बचत','होलसेल रेट पर!'],bn:['শীতের সঞ্চয়','হোলসেল রেটে!'],band:'Winter Special',bandBg:'#1C3F94'},
- {id:'xmas',name:'Christmas & New Year',when:'Dec–Jan',motif:'stars',hi:['नए साल की बचत','होलसेल रेट पर!'],bn:['নতুন বছরের সঞ্চয়','হোলসেল রেটে!'],band:'New Year Special',bandBg:'#B3261E'},
- {id:'sankranti',name:'Makar Sankranti & Lohri',when:'Jan',motif:'kites',hi:['तिल-गुड़ की मिठास','होलसेल रेट पर!'],bn:['পৌষ পার্বণের খুশি','হোলসেল রেটে!'],band:'Sankranti Special',bandBg:'#E56E00'},
- {id:'republic',name:'Republic Day',when:'Jan',motif:'tricolour',hi:['गणतंत्र दिवस की बचत','होलसेल रेट पर!'],bn:['প্রজাতন্ত্র দিবসের সঞ্চয়','হোলসেল রেটে!'],band:'Republic Day Special',bandBg:'#1C3F94'},
- {id:'holi',name:'Holi',when:'Mar',motif:'splash',hi:['होली के रंग','होलसेल रेट के संग!'],bn:['দোলের রঙে','হোলসেল রেটে!'],band:'Holi Special',bandBg:'#C2185B'},
- {id:'summer',name:'Summer Savings',when:'Apr–Jun',motif:'sun',hi:['गर्मी की बचत','होलसेल रेट पर!'],bn:['গরমের সঞ্চয়','হোলসেল রেটে!'],band:'Summer Special',bandBg:'#E56E00'},
- {id:'eid',name:'Eid',when:'As per calendar',motif:'crescent',hi:['ईद की खुशियाँ','होलसेल रेट पर!'],bn:['ঈদের খুশি','হোলসেল রেটে!'],band:'Eid Special',bandBg:'#0B5D63'},
- {id:'monsoon',name:'Monsoon Savings',when:'Jul–Aug',motif:'rain',hi:['बरसात की बचत','होलसेल रेट पर!'],bn:['বর্ষার সঞ্চয়','হোলসেল রেটে!'],band:'Monsoon Special',bandBg:'#1C5D99'},
- {id:'rakhi',name:'Raksha Bandhan',when:'Aug',motif:'sparkle',hi:['राखी का त्योहार','होलसेल रेट पर!'],bn:['রাখি বন্ধনের উৎসব','হোলসেল রেটে!'],band:'Rakhi Special',bandBg:'#8E1B3A'},
- {id:'independence',name:'Independence Day',when:'Aug',motif:'tricolour',hi:['आज़ादी की बचत','होलसेल रेट पर!'],bn:['স্বাধীনতার সঞ্চয়','হোলসেল রেটে!'],band:'Freedom Special',bandBg:'#1C3F94'},
- {id:'ganesh',name:'Ganesh Chaturthi & Navratri',when:'Sep–Oct',motif:'marigold',hi:['त्योहारों की तैयारी','होलसेल रेट पर!'],bn:['উৎসবের প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#B3261E'},
- {id:'puja',name:'Durga Puja',when:'Oct',motif:'marigold',hi:['दुर्गा पूजा की तैयारी','होलसेल रेट पर!'],bn:['পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Puja Special',bandBg:'#B3261E'},
- {id:'diwali',name:'Diwali',when:'Oct–Nov',motif:'diya',hi:['दिवाली की तैयारी','होलसेल रेट पर!'],bn:['দীপাবলির প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#8E1B3A'},
- {id:'chhath',name:'Chhath Puja',when:'Nov',motif:'sun',hi:['छठ पूजा की तैयारी','होलसेल रेट पर!'],bn:['ছট পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Chhath Special',bandBg:'#E56E00'},
- {id:'rashan',name:'Monthly Rashan',when:'Any month',motif:'none',hi:['महीने का राशन','होलसेल रेट पर!'],bn:['মাসের বাজার','হোলসেল রেটে!'],band:'Special Deals',bandBg:'#E56E00'}
+ {id:'winter',art:true,name:'Winter Savings',when:'Dec–Jan',motif:'snow',hi:['सर्दियों की बचत','होलसेल रेट पर!'],bn:['শীতের সঞ্চয়','হোলসেল রেটে!'],band:'Winter Special',bandBg:'#1C3F94'},
+ {id:'xmas',art:true,name:'Christmas & New Year',when:'Dec–Jan',motif:'stars',hi:['नए साल की बचत','होलसेल रेट पर!'],bn:['নতুন বছরের সঞ্চয়','হোলসেল রেটে!'],band:'New Year Special',bandBg:'#B3261E'},
+ {id:'sankranti',art:true,name:'Makar Sankranti & Lohri',when:'Jan',motif:'kites',hi:['तिल-गुड़ की मिठास','होलसेल रेट पर!'],bn:['পৌষ পার্বণের খুশি','হোলসেল রেটে!'],band:'Sankranti Special',bandBg:'#E56E00'},
+ {id:'republic',art:true,name:'Republic Day',when:'Jan',motif:'tricolour',hi:['गणतंत्र दिवस की बचत','होलसेल रेट पर!'],bn:['প্রজাতন্ত্র দিবসের সঞ্চয়','হোলসেল রেটে!'],band:'Republic Day Special',bandBg:'#1C3F94'},
+ {id:'holi',art:true,name:'Holi',when:'Mar',motif:'splash',hi:['होली के रंग','होलसेल रेट के संग!'],bn:['দোলের রঙে','হোলসেল রেটে!'],band:'Holi Special',bandBg:'#C2185B'},
+ {id:'summer',art:true,name:'Summer Savings',when:'Apr–Jun',motif:'sun',hi:['गर्मी की बचत','होलसेल रेट पर!'],bn:['গরমের সঞ্চয়','হোলসেল রেটে!'],band:'Summer Special',bandBg:'#E56E00'},
+ {id:'eid',art:true,name:'Eid',when:'As per calendar',motif:'crescent',hi:['ईद की खुशियाँ','होलसेल रेट पर!'],bn:['ঈদের খুশি','হোলসেল রেটে!'],band:'Eid Special',bandBg:'#0B5D63'},
+ {id:'monsoon',art:true,name:'Monsoon Savings',when:'Jul–Aug',motif:'rain',hi:['बरसात की बचत','होलसेल रेट पर!'],bn:['বর্ষার সঞ্চয়','হোলসেল রেটে!'],band:'Monsoon Special',bandBg:'#1C5D99'},
+ {id:'rakhi',art:true,name:'Raksha Bandhan',when:'Aug',motif:'sparkle',hi:['राखी का त्योहार','होलसेल रेट पर!'],bn:['রাখি বন্ধনের উৎসব','হোলসেল রেটে!'],band:'Rakhi Special',bandBg:'#8E1B3A'},
+ {id:'independence',art:true,name:'Independence Day',when:'Aug',motif:'tricolour',hi:['आज़ादी की बचत','होलसेल रेट पर!'],bn:['স্বাধীনতার সঞ্চয়','হোলসেল রেটে!'],band:'Freedom Special',bandBg:'#1C3F94'},
+ {id:'ganesh',art:true,name:'Ganesh Chaturthi & Navratri',when:'Sep–Oct',motif:'marigold',hi:['त्योहारों की तैयारी','होलसेल रेट पर!'],bn:['উৎসবের প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#B3261E'},
+ {id:'puja',art:true,name:'Durga Puja',when:'Oct',motif:'marigold',hi:['दुर्गा पूजा की तैयारी','होलसेल रेट पर!'],bn:['পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Puja Special',bandBg:'#B3261E'},
+ {id:'diwali',name:'Diwali',when:'Oct–Nov',motif:'diya',art:true,accent:'#D98A00',hi:['दिवाली की तैयारी','होलसेल रेट पर!'],bn:['দীপাবলির প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#8E1B3A'},
+ {id:'chhath',art:true,name:'Chhath Puja',when:'Nov',motif:'sun',hi:['छठ पूजा की तैयारी','होलसेल रेट पर!'],bn:['ছট পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Chhath Special',bandBg:'#E56E00'},
+ {id:'rashan',art:true,name:'Monthly Rashan',when:'Any month',motif:'none',hi:['महीने का राशन','होलसेल रेट पर!'],bn:['মাসের বাজার','হোলসেল রেটে!'],band:'Special Deals',bandBg:'#E56E00'}
 ];
-const S={rows:[],states:[],sel:new Set(),theme:THEMES[0],pages:2,size:'a4',gift:'both',cat:null,bins:{},imgs:{},user:{},built:{},tab:null};
+const S={art:{},rows:[],states:[],sel:new Set(),theme:THEMES[0],pages:2,size:'a4',gift:'both',cat:null,bins:{},imgs:{},user:{},built:{},tab:null};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=m=>{$('#status').textContent=m};
 
@@ -249,46 +249,82 @@ function headline(c,L,top,s){
   const pg=c.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,'#13A06A');pg.addColorStop(.55,'#06713F');pg.addColorStop(1,'#045A33');c.fillStyle=pg;rr(c,px,py,pw,ph,26);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(L.pill,W/2,py+ph/2+2);
   c.restore()}
-function banner(c,top,ht,lines,L,big){c.save();c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();paintBg(c);c.restore();
+function banner(c,top,ht,lines,L,big){c.save();c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();paintBody(c);c.restore();
   const a=big?44:30,b=big?26:19,y1=top+(big?48:28)+a*.9;
   outlined(c,lines[0],W/2,y1,L.bf.replace('{px}',a),'#FFFFFF',big?12:9);
   c.font=L.rf.replace('{px}',b);const tw=c.measureText(lines[1]).width+(big?48:34),th=b*1.55,tx=W/2-tw/2,ty=y1+(big?16:11);
   c.fillStyle='#023B28';rr(c,tx,ty+3,tw,th,th/2);c.fill();c.fillStyle='#FFFFFF';rr(c,tx,ty,tw,th,th/2);c.fill();c.lineWidth=2;c.strokeStyle='#035C40';c.stroke();
   c.fillStyle='#035C40';c.textAlign='center';c.textBaseline='middle';c.fillText(lines[1],W/2,ty+th/2+1);c.textBaseline='alphabetic'}
 
-function card(c,x,y,w,h,p){
-  c.save();c.shadowColor='rgba(60,30,0,.28)';c.shadowBlur=6;c.shadowOffsetY=2;const cg=c.createLinearGradient(0,y,0,y+h);cg.addColorStop(0,'#FFFFFF');cg.addColorStop(1,'#F4F6F2');c.fillStyle=cg;rr(c,x,y,w,h,12);c.fill();c.restore();
-  c.strokeStyle='rgba(0,0,0,.07)';c.lineWidth=1;rr(c,x+.5,y+.5,w-1,h-1,12);c.stroke();
-  const np=h<110?9:h<140?9.5:10.5;c.font=`600 ${np}px Poppins`;const lines=wrap(c,p.title,w-14,2);
-  const nmH=2*np*1.22+np*1.25+3;
-  const ix=x+7,iy=y+6,iw=w-14-40,ih=h-12-nmH-4;
-  if(p.img){const r=Math.min(iw/p.img.width,ih/p.img.height);const dw=p.img.width*r,dh=p.img.height*r;c.save();c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=3;c.shadowOffsetY=2;c.drawImage(p.img,ix,iy+(ih-dh)/2,dw,dh);c.restore()}
-  else{c.fillStyle='#F3F3F3';rr(c,ix,iy,iw,ih,6);c.fill();c.fillStyle='#999';c.font='600 9px Poppins';c.textAlign='center';c.fillText('photo missing',ix+iw/2,iy+ih/2);c.textAlign='left'}
-  const pp=h<140?17:20;const tb=y+h-(nmH+8);
-  const tag=(tw,th)=>{const x0=x+w-tw,y0=tb-th;c.save();c.shadowColor='rgba(120,0,0,.35)';c.shadowBlur=4;c.shadowOffsetY=2;const g=c.createLinearGradient(0,y0,0,y0+th);g.addColorStop(0,'#F2382C');g.addColorStop(1,'#C4140C');c.fillStyle=g;rr(c,x0,y0,tw,th,[7,0,0,7]);c.fill();c.restore();c.fillStyle='rgba(255,255,255,.18)';rr(c,x0+2,y0+2,tw-2,th*.4,[6,0,0,0]);c.fill()};
-  if(BIG(p)){c.font=`800 ${pp}px Poppins`;const t1=money(p.disc)+'%';const w1=c.measureText(t1).width;c.font=`700 ${pp*.55}px Poppins`;const w2=c.measureText('OFF').width;const tw=Math.max(56,w1+w2+15),th=6.5*1.1+pp*1.05+7;
-    tag(tw,th);c.fillStyle='#FFE24A';c.textAlign='center';c.textBaseline='alphabetic';c.font='700 6.5px Poppins';c.fillText('Flat',x+w-tw/2,tb-th+9);c.fillStyle='#fff';c.textAlign='left';c.font=`800 ${pp}px Poppins`;const sx=x+w-tw+(tw-w1-w2-2)/2;c.fillText(t1,sx,tb-4);c.font=`700 ${pp*.55}px Poppins`;c.fillText('OFF',sx+w1+2,tb-4)}
-  else{c.font=`800 ${pp}px Poppins`;const t='₹'+money(p.sp);const w1=c.measureText(t).width;const tw=Math.max(56,w1+13),th=6.5*1.1+pp*1.05+7;
-    tag(tw,th);c.fillStyle='#FFE24A';c.textAlign='center';c.textBaseline='alphabetic';c.font='700 6.5px Poppins';c.fillText('Selling Price',x+w-tw/2,tb-th+9);c.fillStyle='#fff';c.font=`800 ${pp}px Poppins`;c.fillText(t,x+w-tw/2,tb-4)}
-  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#1A1A1A';c.font=`600 ${np}px Poppins`;let ty=y+h-6-nmH+3+np;lines.forEach(l=>{c.fillText(l,x+7,ty);ty+=np*1.22});
-  if(p.size){c.fillStyle='#035C40';c.font=`700 ${np}px Poppins`;let s=p.size;while(s.length>3&&c.measureText(s).width>w-14)s=s.slice(0,-1);c.fillText(s,x+7,ty)}
-}
+/* frosted glass: blur what is already painted under the tile, then a milky white veil */
+function glass(c,x,y,w,h,r,o){o=o||{};const veil=o.veil==null?.76:o.veil,blur=o.blur||9;
+  c.save();c.shadowColor='rgba(70,35,0,.30)';c.shadowBlur=10;c.shadowOffsetY=3;c.fillStyle='rgba(255,255,255,.01)';rr(c,x,y,w,h,r);c.fill();c.restore();
+  const t=c.getTransform(),k=Math.hypot(t.a,t.b),pad=blur*2.5;
+  c.save();rr(c,x,y,w,h,r);c.clip();
+  const sx=Math.max(0,Math.floor(t.a*(x-pad)+t.e)),sy=Math.max(0,Math.floor(t.d*(y-pad)+t.f)),sw=Math.min(c.canvas.width-sx,Math.ceil(t.a*(w+2*pad))),sh=Math.min(c.canvas.height-sy,Math.ceil(t.d*(h+2*pad)));
+  c.setTransform(1,0,0,1,0,0);c.filter=`blur(${blur*k}px) saturate(1.25)`;try{c.drawImage(c.canvas,sx,sy,sw,sh,sx,sy,sw,sh)}catch(e){}c.filter='none';c.setTransform(t);
+  const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,`rgba(255,255,255,${veil+.12})`);g.addColorStop(.5,`rgba(255,255,255,${veil})`);g.addColorStop(1,`rgba(255,255,255,${veil-.04})`);c.fillStyle=g;c.fillRect(x,y,w,h);
+  const sh2=c.createLinearGradient(x,y,x+w*.7,y+h*.6);sh2.addColorStop(0,'rgba(255,255,255,.35)');sh2.addColorStop(.45,'rgba(255,255,255,0)');c.fillStyle=sh2;c.fillRect(x,y,w,h);
+  c.restore();
+  c.save();c.lineWidth=1.4;const sg=c.createLinearGradient(0,y,0,y+h);sg.addColorStop(0,'rgba(255,255,255,.95)');sg.addColorStop(1,'rgba(255,255,255,.45)');c.strokeStyle=sg;rr(c,x+.7,y+.7,w-1.4,h-1.4,r);c.stroke();c.restore()}
 
-function grid(c,items,x,y,w,ch,cols=5,gap=8){const cw=(w-(cols-1)*gap)/cols;items.forEach((p,i)=>card(c,x+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(ch+gap),cw,ch,p));return Math.ceil(items.length/cols)*(ch+gap)-gap}
+function fitLines(c,title,size,maxW,maxLines){const sz=size?' '+size:'';const fits=t=>c.measureText(t).width<=maxW;
+  const lay=ws=>{const L=[''];for(const wd of ws){const cur=L[L.length-1];if(!cur||fits(cur+' '+wd))L[L.length-1]=cur?cur+' '+wd:wd;else L.push(wd)}return L};
+  let L=lay((title+sz).split(' '));if(L.length<=maxLines)return L;
+  L=lay(title.split(' ')).slice(0,maxLines);let l=L[maxLines-1];while(l.length&&!fits(l+'…'+sz))l=l.slice(0,-1);L[maxLines-1]=l.trimEnd()+'…'+sz;return L}
+function card(c,x,y,w,h,p){
+  const pop=Math.round(h*.24),cy=y+pop,chh=h-pop,R=12;
+  if(ART())glass(c,x,cy,w,chh,R);
+  else{c.save();c.shadowColor='rgba(60,30,0,.28)';c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle='#FFFFFF';rr(c,x,cy,w,chh,R);c.fill();c.restore()}
+  const small=h<125||w<125,np=small?8.2:h<150?9:10.2,lh=np*1.18,NL=3;let pp=small?15:h<150?17:20;
+  /* price tag: same size and same spot in every tile of a row */
+  let tgW=Math.max(small?44:50,Math.round(w*.31));if(BIG(p)){c.font=`800 ${pp}px Poppins`;const a=c.measureText(money(p.disc)+'%').width;c.font=`700 ${pp*.5}px Poppins`;tgW=Math.min(Math.round(w*.46),Math.max(tgW,Math.ceil(a+c.measureText('OFF').width+12)))}const tgH=Math.round(10.5+pp*1.1+4),tx=x+w-6-tgW,ty=y+h-6-tgH;
+  c.save();c.shadowColor='rgba(120,0,0,.35)';c.shadowBlur=4;c.shadowOffsetY=2;const tg=c.createLinearGradient(0,ty,0,ty+tgH);tg.addColorStop(0,'#F2382C');tg.addColorStop(1,'#C4140C');c.fillStyle=tg;rr(c,tx,ty,tgW,tgH,7);c.fill();c.restore();
+  c.fillStyle='rgba(255,255,255,.16)';rr(c,tx+1.5,ty+1.5,tgW-3,tgH*.42,[6,6,0,0]);c.fill();
+  c.textBaseline='alphabetic';c.textAlign='center';c.fillStyle='#FFFFFF';c.font=`800 ${small?6.6:7.8}px Poppins`;const mid=tx+tgW/2,base=ty+tgH-4.5;
+  if(BIG(p)){c.fillStyle='#FFE24A';c.fillText('FLAT',mid,ty+9.5);const t1=money(p.disc)+'%';let w1,w2;for(;;){c.font=`800 ${pp}px Poppins`;w1=c.measureText(t1).width;c.font=`700 ${pp*.5}px Poppins`;w2=c.measureText('OFF').width;if(w1+w2+2<=tgW-7||pp<=9)break;pp-=.5}
+    c.fillStyle='#fff';c.textAlign='left';const sx=mid-(w1+w2+2)/2;c.font=`800 ${pp}px Poppins`;c.fillText(t1,sx,base);c.font=`700 ${pp*.5}px Poppins`;c.fillText('OFF',sx+w1+2,base)}
+  else{let lf=small?6.6:7.8;while(c.measureText('Selling Price').width>tgW-7&&lf>5){lf-=.2;c.font=`800 ${lf}px Poppins`}c.fillText('Selling Price',mid,ty+9.5);const t='₹'+money(p.sp);let ps=pp;c.font=`800 ${ps}px Poppins`;while(c.measureText(t).width>tgW-8&&ps>9){ps-=.5;c.font=`800 ${ps}px Poppins`}c.fillStyle='#fff';c.fillText(t,mid,base)}
+  /* name: two lines, bottom-left, pack size always kept */
+  c.textAlign='left';c.font=`600 ${np}px Poppins`;c.fillStyle='#1A1A1A';const nW=tx-6-(x+7);const L=fitLines(c,p.title,p.size,nW,NL);const nb=y+h-8;
+  L.forEach((l,k)=>c.fillText(l,x+7,nb-(NL-1-k)*lh+(NL-L.length)*lh*.5));
+  /* photo: every photo stands on one line just above the name and rises out of the card */
+  const ib=nb-NL*lh-2,it=y+1,bh=ib-it,bw=w-12-tgW*.30,bx=x+6;
+  if(p.img){const r=Math.min(bw/p.img.width,bh/p.img.height);const dw=p.img.width*r,dh=p.img.height*r;c.save();c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=5;c.shadowOffsetY=3;c.drawImage(p.img,bx+(bw-dw)/2,ib-dh,dw,dh);c.restore()}
+  else{c.fillStyle='#EFEFEF';rr(c,bx,cy+6,bw,ib-cy-8,6);c.fill();c.fillStyle='#999';c.font='600 8px Poppins';c.textAlign='center';c.fillText('photo missing',bx+bw/2,(cy+ib)/2);c.textAlign='left'}
+}
+function grid(c,items,x,y,w,ch,cols=5,gap=8,vgap=6){const cw=(w-(cols-1)*gap)/cols;items.forEach((p,i)=>card(c,x+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(ch+vgap),cw,ch,p));return Math.ceil(items.length/cols)*(ch+vgap)-vgap}
 
 function tiers(){return ['#t1','#t2','#t3'].map(s=>{const v=$(s).value.trim();const m=/^(\d+)\s*[-–to]+\s*(\d+)$/.exec(v);if(m)return{lo:m[1],hi:m[2]};const p=/^(\d+)\s*\+?$/.exec(v);return p?{lo:p[1],hi:null}:null}).filter(Boolean)}
+let GX=24,GW=746;
 function giftBlock(c,L,top,ht,compact){
-  c.fillStyle='#E2231A';rr(c,24,top,746,ht,16);c.fill();
-  c.font='30px Anton';const bw=c.measureText('GIFT AT').width+70;c.fillStyle='#9E120C';rr(c,40,top-14+2,bw,44,10);c.fill();c.fillStyle='#fff';rr(c,40,top-14,bw,44,10);c.fill();
-  c.fillStyle='#E2231A';c.textBaseline='middle';c.textAlign='left';c.fillText('GIFT AT',54,top+9);
-  const cx=54+c.measureText('GIFT AT').width+22;c.fillStyle='#E7E7E7';c.beginPath();c.arc(cx,top+8,15,0,7);c.fill();c.strokeStyle='#B9B9B9';c.lineWidth=2;c.stroke();c.fillStyle='#444';c.font='800 14px Poppins';c.textAlign='center';c.fillText('₹1',cx,top+9);
-  c.font=L.bf.replace('{px}',compact?28:34);c.fillStyle='#FFFFFF';c.textAlign='center';c.fillText(L.gh,(40+bw+770)/2+10,top+22);
-  const T=tiers();const n=T.length||1,tw=(746-32-(n-1)*12)/n,th=compact?100:140,ty=top+(compact?44:46);
-  T.forEach((t,i)=>{const tx=40+i*(tw+12);c.fillStyle='#fff';rr(c,tx,ty,tw,th,12);c.fill();const gi=S.giftImg;const gs=compact?62:82;if(gi)c.drawImage(gi,tx+tw-gs-6,ty+(th-gs*274/250)/2,gs,gs*274/250);
-    c.fillStyle='#111';c.textAlign='left';c.textBaseline='alphabetic';const ap=compact?26:34;c.font=`${t.hi?ap:ap*1.2}px Anton`;
-    let yy=ty+(compact?32:44);if(t.hi){c.fillText('₹'+t.lo+' to',tx+14,yy);yy+=ap*1.02;c.fillText('₹'+t.hi,tx+14,yy)}else{yy+=6;c.fillText('₹'+t.lo+'+',tx+14,yy)}
-    c.font=`700 ${compact?11:13}px Mukta, 'Hind Siliguri', sans-serif`;c.fillStyle='#222';wrap(c,t.hi?L.gu:L.ga,tw-gs-26,2).forEach((l,k)=>c.fillText(l,tx+14,yy+16+k*15))});
-  if(!compact||ht>170){c.font=`600 ${compact?11:14}px Mukta, 'Hind Siliguri', sans-serif`;c.fillStyle='#fff';c.textAlign='center';wrap(c,L.gf,700,2).forEach((l,k)=>c.fillText(l,W/2,ty+th+20+k*17))}
+  c.save();c.shadowColor='rgba(90,0,0,.35)';c.shadowBlur=12;c.shadowOffsetY=4;const bg=c.createLinearGradient(0,top,0,top+ht);bg.addColorStop(0,'#EE2E24');bg.addColorStop(1,'#C4140C');c.fillStyle=bg;rr(c,GX,top,GW,ht,18);c.fill();c.restore();
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.5;rr(c,GX+4,top+4,GW-8,ht-8,14);c.stroke();
+  const pad=14,hr=compact?40:50,hy=top+pad;
+  /* header row: [GIFT AT ₹1] badge + headline as one centred group */
+  const bH=Math.round(hr*.8),bY=hy+(hr-bH)/2;const gf=Math.round(bH*.66);c.font=`${gf}px Anton`;const gw=c.measureText('GIFT AT').width;const cr=bH*.5+3;const pw=14+gw+8+cr*2-6;
+  const px0=GX+pad,gapH=12,maxT=2*(W/2-(px0+pw+6+gapH));let hp=compact?28:36;c.font=L.bf.replace('{px}',hp);while(c.measureText(L.gh).width>maxT&&hp>14){hp--;c.font=L.bf.replace('{px}',hp)}
+  
+  c.fillStyle='#8E0E08';rr(c,px0,bY+3,pw,bH,bH/2);c.fill();c.fillStyle='#fff';rr(c,px0,bY,pw,bH,bH/2);c.fill();
+  c.font=`${gf}px Anton`;c.fillStyle='#E2231A';c.textAlign='left';c.textBaseline='middle';c.fillText('GIFT AT',px0+14,hy+hr/2+2);
+  const cx=px0+pw-cr+6,cy=hy+hr/2;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=5;c.shadowOffsetY=2;const cg=c.createRadialGradient(cx-cr*.3,cy-cr*.3,2,cx,cy,cr);cg.addColorStop(0,'#FFF3A6');cg.addColorStop(.6,'#FFCB1F');cg.addColorStop(1,'#E59A00');c.fillStyle=cg;c.beginPath();c.arc(cx,cy,cr,0,7);c.fill();c.restore();
+  c.strokeStyle='#B87400';c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,cr-3.5,0,7);c.stroke();
+  c.fillStyle='#8E0E08';c.font=`800 ${Math.round(cr*.95)}px Poppins`;c.textAlign='center';c.fillText('₹1',cx,cy+1.5);
+  c.font=L.bf.replace('{px}',hp);c.textAlign='center';c.fillStyle='#7A0A05';c.fillText(L.gh,W/2,cy+5);c.fillStyle='#FFFFFF';c.fillText(L.gh,W/2,cy+2);
+  /* three gift tiles, each with its text + gift centred as one group */
+  const T=tiers();const n=T.length||1,g=12,tw=(GW-2*pad-(n-1)*g)/n,ty=hy+hr+12,th=top+ht-pad-ty;
+  T.forEach((t,i)=>{const tx=GX+pad+i*(tw+g);c.save();c.shadowColor='rgba(90,0,0,.3)';c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle='#fff';rr(c,tx,ty,tw,th,12);c.fill();c.restore();
+    const ap=compact?25:34,as=t.hi?ap:ap*1.25,al=t.hi?['₹'+t.lo+' to','₹'+t.hi]:['₹'+t.lo+'+'];const cf=compact?10.5:12.5;
+    const gh=Math.min(th-16,compact?66:90),gs=gh*250/274;
+    c.font=`700 ${cf}px Mukta, 'Hind Siliguri', sans-serif`;const cl=wrap(c,t.hi?L.gu:L.ga,tw-gs-34,2);const cw=Math.max(...cl.map(l=>c.measureText(l).width));
+    c.font=`${as}px Anton`;const aw=Math.max(...al.map(l=>c.measureText(l).width));const txtW=Math.max(aw,cw),gW=txtW+12+gs,gx=tx+(tw-gW)/2;
+    if(S.giftImg)c.drawImage(S.giftImg,gx+txtW+12,ty+(th-gh)/2,gs,gh);
+    const tot=al.length*as*1.04+3+cl.length*cf*1.22;let yy=ty+(th-tot)/2;
+    c.fillStyle='#111';c.textAlign='left';c.textBaseline='alphabetic';c.font=`${as}px Anton`;al.forEach(l=>{yy+=as*1.04;c.fillText(l,gx,yy-as*.12)});
+    yy+=3;c.font=`700 ${cf}px Mukta, 'Hind Siliguri', sans-serif`;c.fillStyle='#222';cl.forEach(l=>{yy+=cf*1.22;c.fillText(l,gx,yy-cf*.2)})});
+  /* note sits under the box, like the printed leaflet */
+  let ff=compact?10.5:12;c.font=`600 ${ff}px Mukta, 'Hind Siliguri', sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';while(c.measureText(L.gf).width>GW-8&&ff>8){ff-=.5;c.font=`600 ${ff}px Mukta, 'Hind Siliguri', sans-serif`}
+  c.save();c.lineJoin='round';c.lineWidth=3.5;c.strokeStyle='rgba(255,246,214,.9)';c.strokeText(L.gf,W/2,top+ht+ff+5);c.restore();c.fillStyle='#3A1A00';c.fillText(L.gf,W/2,top+ht+ff+5);
 }
 function foot(c,L,y,col){c.font="500 11px Mukta, 'Hind Siliguri', sans-serif";c.fillStyle=col;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(L.foot,W/2,y)}
 
@@ -297,56 +333,69 @@ const BIG=p=>p.off&&p.disc>=50;
 const GRP=p=>p.m===0?(/loose/i.test(p.title)?0:1):p.m===1?2:3;
 const ORDER=p=>[BIG(p)?0:1,GRP(p),p.catName,p.seq];
 const cmp=(a,b)=>{const x=ORDER(a),y=ORDER(b);for(let i=0;i<4;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
-const CAP={1:{gift:20,nogift:25},2:{gift:55,nogift:60}};
+const P2TOP=122,P2ROWS=8,FG1=190;const CAP={1:{gift:20,nogift:25},2:{gift:55,nogift:60}};
 function plan(state,gift){
   const seen=new Set();const items=S.rows.filter(r=>r.state===state&&!seen.has(r.code)&&seen.add(r.code)).map(r=>{const it=S.cat.items[r.code];const hint=r.catHint;const m=it?it[0]:/stap/.test(hint)?0:/non/.test(hint)?2:1;return {...r,m,catName:it?S.cat.cats[it[1]]:'zz',known:!!it}});
   const special=S.pages===2?items.filter(p=>p.special).slice(0,4):[];
   const main=items.filter(p=>!special.includes(p)).sort(cmp);
   const forced=main.filter(p=>p.front);
   const P={state,gift,L:LANG[STATE_LANG(state)],dropped:[],pages:[],total:items.length,space:{}};
+  const keep=(arr,k)=>{arr=[...arr];let i=arr.length-1;while(arr.length>k&&i>=0){if(!BIG(arr[i])&&!arr[i].front){P.dropped.push(arr[i]);arr.splice(i,1)}i--}while(arr.length>k)P.dropped.push(arr.pop());return arr};
   if(S.pages===1){
-    const top=420,bottom=gift?1123-14-196:1123-30,avail=bottom-top;let rows=Math.floor((avail+8)/(112+8));const cap=rows*5;
-    let list=[...forced,...main.filter(p=>!forced.includes(p))];P.dropped=list.slice(cap);list=list.slice(0,cap).sort(cmp);rows=Math.max(1,Math.ceil(list.length/5));
-    const ch=Math.min(170,Math.floor((avail-(rows-1)*8)/rows));P.pages.push({kind:'single',items:list,top,ch});
-    P.space={cap,used:list.length,empty:rows*5-list.length};
+    const top=420,bottom=gift?1123-14-FG1-22:1123-30,avail=bottom-top;const maxRows=Math.floor((avail+6)/(110+6));
+    let list=[...forced,...main.filter(p=>!forced.includes(p))];const rows=Math.max(1,Math.min(maxRows,Math.floor(list.length/5)));
+    list=keep(list,rows*5).sort(cmp);const ch=Math.min(190,Math.floor((avail-(rows-1)*6)/rows));P.pages.push({kind:'single',items:list,top,ch});
+    P.space={cap:maxRows*5,used:list.length,next:rows<maxRows?(rows+1)*5-P.total:0};
   }else{
-    const cap=gift?10:15;const front=[...forced,...main.filter(p=>!forced.includes(p))].slice(0,cap).sort(cmp);
-    let rest=main.filter(p=>!front.includes(p));
-    const isY=p=>p.m===2&&!BIG(p);
-    const fit=(rest)=>{const g=rest.filter(p=>!isY(p)),y=rest.filter(isY);const rg=Math.ceil(g.length/5),ry=Math.ceil(y.length/5);const rows=rg+ry+(special.length?1:0);const panels=(rg?1:0)+(ry?1:0)+(special.length?1:0);const avail=1123-58-44-panels*24-(panels-1)*16-(rows-panels)*8;return {g,y,rg,ry,h:Math.floor(Math.min(160,avail/Math.max(rows,1)))}};
-    let f=fit(rest);while(f.h<96&&rest.length){P.dropped.unshift(rest.pop());f=fit(rest)}
-    P.pages.push({kind:'front',items:front,top:566,ch:gift?126:Math.floor((1123-566-40-16)/3)});
-    P.pages.push({kind:'back',...f,special});
-    const ge=f.rg*5-f.g.length,ye=f.ry*5-f.y.length;
-    P.space={frontCap:cap,front:front.length,frontEmpty:cap-front.length,g:f.g.length,y:f.y.length,ge,ye,rows:f.rg+f.ry,big:main.filter(BIG).length};
+    const pool=[...forced,...main.filter(p=>!forced.includes(p))];const fRows=Math.min(gift?2:3,Math.max(1,Math.floor(pool.length/5))),cap=fRows*5;const front=pool.slice(0,cap).sort(cmp);
+    const ORD2=p=>[GRP(p),p.catName,p.seq];const cmp2=(a,b)=>{const x=ORD2(a),y=ORD2(b);for(let i=0;i<3;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
+    const rest=main.filter(p=>!front.includes(p)).sort(cmp2);const isY=p=>p.m===2;const G=rest.filter(p=>!isY(p)),Y=rest.filter(isY);
+    /* pick columns (5 or 6) and whole rows per section so the page is exactly full and shows the most SKUs */
+    const R=P2ROWS-(special.length?1:0);const opts=n=>{const o=[];if(!n)return [{c:5,r:0}];if(n<5)return [{c:n,r:1}];for(const c of [5,6])for(let r=1;r<=Math.floor(n/c);r++)o.push({c,r});return o};
+    let best=null;for(const a of opts(G.length))for(const b of opts(Y.length)){if(a.r+b.r>R)continue;const shown=a.c*a.r+b.c*b.r,rows=a.r+b.r;const sc=shown*100-rows*3-(a.c+b.c);if(!best||sc>best.sc)best={a,b,sc,shown,rows}}
+    const g=keep(G,best.a.c*best.a.r),y=keep(Y,best.b.c*best.b.r);const rows=best.rows+(special.length?1:0),panels=(best.a.r?1:0)+(best.b.r?1:0)+(special.length?1:0);
+    const avail=1123-P2TOP-24-panels*20-(panels-1)*20-(rows-panels)*6;const h=Math.floor(Math.min(190,avail/Math.max(rows,1)));
+    const fH=gift?2*126+8:1123-566-40;P.pages.push({kind:'front',items:front,top:566,ch:Math.min(260,Math.floor((fH-(fRows-1)*6)/fRows))});
+    P.pages.push({kind:'back',g,y,rg:best.a.r,ry:best.b.r,cg:best.a.c,cy:best.b.c,h,special});
+    const nxt=(n,o)=>o.r?Math.min(...[5,6].map(c=>(Math.floor(n/c)+1)*c-n)):Math.max(0,5-n);
+    P.space={frontCap:cap,front:front.length,g:g.length,y:y.length,gAll:G.length,yAll:Y.length,gNext:nxt(G.length,best.a),yNext:nxt(Y.length,best.b),rows:best.rows,free:R-best.rows,big:main.filter(BIG).length};
   }
   return P}
-function spaceText(P){const s=P.space,v=P.gift?'with gift':'without gift',nm=STATE_NAME[P.state]||P.state;
-  if(S.pages===1){if(P.dropped.length)return [`${nm} · ${v}: ${P.total} SKUs but only ${s.cap} fit on 1 page. Remove ${P.dropped.length}.`,'bad'];
-    return s.empty?[`${nm} · ${v}: ${s.used} SKUs, ${s.empty} empty tile(s) in the last row. Add ${s.empty} more SKU(s) to fill it.`,'warn']:[`${nm} · ${v}: ${s.used} SKUs, every tile filled.`,'ok']}
-  const out=[];if(s.frontEmpty)out.push(`page 1 has ${s.frontEmpty} empty tile(s), add ${s.frontEmpty} SKU(s)`);
-  if(P.dropped.length)out.push(`${P.dropped.length} SKU(s) don't fit on page 2, remove them`);
-  const free=9-s.rows;
-  if(s.ge||s.ye){const add=[];if(s.ge)add.push(`${s.ge} staple/food`);if(s.ye)add.push(`${s.ye} non-food`);const rem=[];if(s.g%5)rem.push(`${s.g%5} staple/food`);if(s.y%5)rem.push(`${s.y%5} non-food`);
-    out.push(`page 2 has ${s.ge+s.ye} empty tile(s): add ${add.join(' + ')} SKU(s)`+(rem.length?`, or remove ${rem.join(' + ')}`:''))}
-  else if(!P.dropped.length&&free>0)out.push(`page 2 is full with room for ${free} more row(s) of 5`);
-  const big=s.big?(s.big>s.frontCap?`${s.frontCap} of the ${s.big} SKUs at 50% OFF+ fill page 1; the other ${s.big-s.frontCap} open page 2`:`all ${s.big} SKUs at 50% OFF+ are on page 1`):'no 50% OFF items in this list';
-  if(!out.length)return [`${nm} · ${v}: ${P.total} SKUs, every tile filled. ${big}.`,'ok'];
-  return [`${nm} · ${v}: ${P.total} SKUs. ${out.join('; ')}. ${big}.`,(s.ge||s.ye||s.frontEmpty)&&!P.dropped.length?'warn':'bad']}
+function spaceText(P){const s=P.space,v=P.gift?'with gift':'without gift',nm=STATE_NAME[P.state]||P.state,sk=P.dropped.length;
+  if(S.pages===1){return [`${nm} · ${v}: ${s.used} of ${P.total} SKUs shown, every tile filled.`+(sk?` ${sk} lower-priority SKU(s) skipped.`:'')+(s.next>0?` Add ${s.next} more SKU(s) to open one more row.`:''),sk?'warn':'ok']}
+  const shown=s.front+s.g+s.y;const big=s.big?(s.big>s.frontCap?`${s.frontCap} of the ${s.big} SKUs at 50% OFF+ fill page 1, the rest go into their category on page 2`:`all ${s.big} SKUs at 50% OFF+ are on page 1`):'no 50% OFF items in this list';
+  const tips=[];if(s.free>0){if(s.gAll>s.g)tips.push(`add ${s.gNext} staple/food SKU(s)`);if(s.yAll>s.y)tips.push(`add ${s.yNext} non-food SKU(s)`)}
+  return [`${nm} · ${v}: ${shown} of ${P.total} SKUs shown, every tile filled (page 1: ${s.front}, page 2: ${s.g} staples/food + ${s.y} non-food).`+(sk?` ${sk} lower-priority SKU(s) skipped to keep full rows.`:'')+(tips.length&&sk?` To show them: ${tips.join(' or ')} for one more full row.`:'')+` ${big}.`,sk?'warn':'ok']}
 function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.states.length)return;const c=CAP[S.pages];
   S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;const li=document.createElement('li');const nm=STATE_NAME[st]||st;
     if(n>c.nogift){li.className='bad';li.textContent=`${nm}: ${n} SKUs, more than fits (max ${c.gift} with gift, ${c.nogift} without). Remove ${n-c.gift}.`}
     else if(n>c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Fits without gift; with gift ${n-c.gift} won't fit.`}
-    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Room for ${c.gift-n} more with gift, ${c.nogift-n} more without. Exact empty tiles show after “Build preview”.`}
+    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Room for ${c.gift-n} more with gift, ${c.nogift-n} more without. Tiles resize to fit whatever you send.`}
     else{li.className='ok';li.textContent=`${nm}: ${n} SKUs, exactly fills the gift version.`}
     el.append(li)})}
-function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Send a multiple of 5 so the last row is full.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). For no empty tiles on page 2, keep its staples+food and its non-food counts each a multiple of 5.`}
+function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Tiles resize automatically, so there are no empty gaps.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). Tiles resize automatically to the number of SKUs, so there are no empty gaps.`}
 
+async function loadArt(th){if(!th.art||S.art[th.id])return S.art[th.id];const ld=n=>fetch(`lib/themes/${th.id}_${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b));try{S.art[th.id]={hero:await ld('hero'),page:await ld('page')}}catch(e){S.art[th.id]=null}return S.art[th.id]}
+const ART=()=>S.art[S.theme.id]||null;
+function paintBody(c){const a=ART();if(a){c.drawImage(a.page,0,0,W,H)}else paintBg(c)}
+function drawHero(c,hh){const a=ART();if(!a){JUNCTION_SCENES.draw(c,S.theme.id,hh);return}const im=a.hero,s=W/im.width,dh=im.height*s;c.save();c.beginPath();c.rect(0,0,W,hh);c.clip();c.drawImage(im,0,(hh-dh)/2,W,dh);const sh=c.createLinearGradient(0,0,0,130);sh.addColorStop(0,'rgba(2,40,28,.55)');sh.addColorStop(1,'rgba(2,40,28,0)');c.fillStyle=sh;c.fillRect(0,0,W,130);c.restore()}
 function paintBg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FFD84D');g.addColorStop(.55,'#FFC21A');g.addColorStop(1,'#FFAE00');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.save();c.globalAlpha=.10;c.fillStyle='#FFFFFF';for(let i=0;i<14;i++){const a=Math.PI/2+(i-6.5)*.16;c.beginPath();c.moveTo(W/2,380);c.lineTo(W/2+Math.cos(a-.035)*1400,380+Math.sin(a-.035)*1400);c.lineTo(W/2+Math.cos(a+.035)*1400,380+Math.sin(a+.035)*1400);c.fill()}c.restore();
   const hg=c.createRadialGradient(W/2,620,30,W/2,620,520);hg.addColorStop(0,'rgba(255,248,210,.55)');hg.addColorStop(1,'rgba(255,248,210,0)');c.fillStyle=hg;c.fillRect(0,0,W,H);
   c.save();c.fillStyle='rgba(214,120,0,.22)';for(let yy=0;yy<H;yy+=14)for(let xx=0;xx<W;xx+=14){const d=Math.min(xx,W-xx)/W;const s=Math.max(0,1.9-d*14);if(s>.2){c.beginPath();c.arc(xx+(yy/14%2)*7,yy,s,0,7);c.fill()}}c.restore();
   motif(c,S.theme.motif,W,H,13,{all:true,tint:'rgba(150,80,0,.28)'})}
+function backHeader(c,L){const pw=560,px=W/2-pw/2,ph=84;
+  c.save();c.shadowColor='rgba(40,20,0,.45)';c.shadowBlur=16;c.shadowOffsetY=6;const g=c.createLinearGradient(0,0,0,ph);g.addColorStop(0,'#024632');g.addColorStop(.5,'#06694A');g.addColorStop(1,'#035C40');c.fillStyle=g;rr(c,px,-20,pw,ph+20,[0,0,34,34]);c.fill();c.restore();
+  c.save();rr(c,px,-20,pw,ph+20,[0,0,34,34]);c.clip();const hl=c.createRadialGradient(W/2,ph*.45,10,W/2,ph*.45,pw*.5);hl.addColorStop(0,'rgba(40,190,130,.45)');hl.addColorStop(1,'rgba(40,190,130,0)');c.fillStyle=hl;c.fillRect(px,0,pw,ph);c.restore();
+  c.lineWidth=3;c.strokeStyle='#FFC400';rr(c,px+1.5,-20,pw-3,ph+18.5,[0,0,33,33]);c.stroke();c.lineWidth=1.2;c.strokeStyle='rgba(255,255,255,.55)';rr(c,px+6,-20,pw-12,ph+14,[0,0,28,28]);c.stroke();
+  const f1=L.hf.replace(/\d+px/,'44px');c.font=f1;const w1=c.measureText(L.line1).width;c.font='52px Anton';const w2=c.measureText('Wholesale Rates').width;const gap=18,tot=w1+gap+w2,k=Math.min(1,(pw-70)/tot);
+  c.save();c.translate(W/2,0);c.scale(k,k);c.translate(-W/2,0);const x0=W/2-tot/2;
+  outlined(c,L.line1,x0+w1/2,54,f1,'#FFFFFF',9);
+  const gg=cc=>{const gr=cc.createLinearGradient(0,-42,0,0);gr.addColorStop(0,'#FFFFFF');gr.addColorStop(.32,'#FFFBE0');gr.addColorStop(.66,'#FFE27A');gr.addColorStop(1,'#F6B800');return gr};
+  outlined(c,'Wholesale Rates',x0+w1+gap+w2/2,56,'52px Anton',gg,11);c.restore();
+  c.font=L.pf.replace(/\d+px/,'19px');const tw=c.measureText(L.pill).width+44,th=30,tx=W/2-tw/2,ty=ph-th/2-1;
+  c.fillStyle='#023B28';rr(c,tx,ty+3,tw,th,th/2);c.fill();c.fillStyle='#FFFFFF';rr(c,tx,ty,tw,th,th/2);c.fill();c.lineWidth=2;c.strokeStyle='#035C40';c.stroke();
+  c.fillStyle='#035C40';c.textAlign='center';c.textBaseline='middle';c.fillText(L.pill,W/2,ty+th/2+1);c.textBaseline='alphabetic'}
 function sectionTab(c,x,y,text,L,col){c.font=L.rf.replace('{px}',15);const tw=c.measureText(text).width+34,th=28;c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=5;c.shadowOffsetY=3;const g=c.createLinearGradient(0,y,0,y+th);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);c.fillStyle=g;rr(c,x,y,tw,th,14);c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;rr(c,x,y,tw,th,14);c.stroke();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(text,x+tw/2,y+th/2+1);c.textBaseline='alphabetic'}
 function panelBg(c,x,y,w,h,cols){c.save();c.shadowColor='rgba(80,40,0,.35)';c.shadowBlur=10;c.shadowOffsetY=4;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);c.fillStyle=g;rr(c,x,y,w,h,20);c.fill();c.restore();
   c.save();rr(c,x,y,w,h,20);c.clip();c.fillStyle='rgba(255,255,255,.06)';for(let yy=y;yy<y+h;yy+=12)for(let xx=x;xx<x+w;xx+=12){c.beginPath();c.arc(xx+((yy-y)/12%2)*6,yy,1.4,0,7);c.fill()}c.restore();
@@ -356,22 +405,22 @@ function drawPage(c,P,pg){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);
   if(pg.kind==='front'||pg.kind==='single'){
     const one=pg.kind==='single';const hh=one?340:470;
-    paintBg(c);JUNCTION_SCENES.draw(c,T.id,hh);
-    const sy=one?30:46;stripes(c,sy);const lw=one?250:300,lh=lw*202/1080;c.drawImage(S.logo,W/2-lw/2,sy+27-lh/2,lw,lh);
+    const art=ART();GX=24;GW=746;paintBody(c);drawHero(c,hh);
+    const sy=one?30:46;stripes(c,sy);const lw=one?290:360,lh=lw*S.logo.height/S.logo.width;c.drawImage(S.logo,W/2-lw/2,sy+27-lh/2,lw,lh);
     headline(c,L,one?82:108,one?.8:1);
     banner(c,one?318:398,one?102:170,lines,L,!one);
-    grid(c,pg.items,24,pg.top,746,pg.ch);
-    if(P.gift)giftBlock(c,L,one?1123-14-186:pg.top+2*126+8+20,one?186:232,one);
+    grid(c,pg.items,GX,pg.top,GW,pg.ch,5,8,one?6:(P.gift?8:6));
+    if(P.gift)giftBlock(c,L,one?1123-22-FG1:pg.top+2*126+8+12,one?FG1:236,one);
     else foot(c,L,H-14,'#4A3A00');
   }else{
-    paintBg(c);
-    const strip=(sy,sh,seed)=>{c.save();c.translate(0,sy);heroBg(c,sh);c.beginPath();c.rect(0,0,W,sh);c.clip();c.scale(.5,.5);motif(c,T.motif,W*2,sh*2,seed,{all:true});c.restore()};strip(0,46,5);strip(H-34,34,9);
-    const stxt=L.line1+'  Wholesale Rates  ·  '+L.pill;c.font=L.pf.replace('30px','20px');c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#023B28';c.strokeText(stxt,W/2,24);c.fillStyle='#FFFFFF';c.fillText(stxt,W/2,24);c.textBaseline='alphabetic';
-    let y=58;const ch=pg.h;
-    const panel=(items,rows,cols,label,tcol)=>{const ph=24+rows*ch+(rows-1)*8;panelBg(c,12,y,770,ph,cols);grid(c,items,24,y+12,746,ch);sectionTab(c,30,y-13,label,L,tcol);y+=ph+16};
-    if(pg.rg)panel(pg.g,pg.rg,['#0A7A55','#023F2B'],L.sec[0],['#F2382C','#B8120B']);if(pg.ry)panel(pg.y,pg.ry,['#FF8F1F','#D95F00'],L.sec[1],['#0A7A55','#023F2B']);
-    if(pg.special.length){const ph=24+ch;c.fillStyle=T.bandBg;rr(c,12,y,770,ph,18);c.fill();c.fillStyle='#fff';c.font='40px Anton';c.textAlign='left';c.textBaseline='middle';wrap(c,T.band,150,2).forEach((l,k,a)=>c.fillText(l,28,y+ph/2+(k-(a.length-1)/2)*42));const n=pg.special.length;grid(c,pg.special,190,y+12,780-190-12+12-12,ch,n)}
-    c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#023B28';c.font="600 12px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';c.strokeText(L.foot,W/2,H-12);c.restore();foot(c,L,H-12,'#FFFFFF');
+    const art=ART();paintBody(c);
+    if(art){const lg=c.createLinearGradient(0,0,0,H);const dw=S.theme.id==='diwali';lg.addColorStop(0,dw?'rgba(255,240,170,.10)':'rgba(255,255,255,.06)');lg.addColorStop(.5,dw?'rgba(255,236,160,.30)':'rgba(255,255,255,.20)');lg.addColorStop(1,dw?'rgba(255,226,140,.42)':'rgba(255,255,255,.28)');c.fillStyle=lg;c.fillRect(0,0,W,H)}
+    backHeader(c,L);
+    let y=P2TOP;const ch=pg.h;const PX=12,PW=770;
+    const panel=(items,rows,cols,label,tcol,cols2)=>{const ph=20+rows*ch+(rows-1)*6;if(art){c.save();c.shadowColor='rgba(120,60,0,.22)';c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle='rgba(255,255,255,.22)';rr(c,PX,y,PW,ph,18);c.fill();c.restore();c.save();c.lineWidth=1.6;c.strokeStyle='rgba(255,255,255,.85)';rr(c,PX+.8,y+.8,PW-1.6,ph-1.6,18);c.stroke();c.restore()}else panelBg(c,PX,y,PW,ph,cols);grid(c,items,PX+10,y+10,PW-20,ch,cols2);sectionTab(c,PX+16,y-15,label,L,tcol);y+=ph+20};
+    if(pg.rg)panel(pg.g,pg.rg,['#0A7A55','#023F2B'],L.sec[0],['#F2382C','#B8120B'],pg.cg);if(pg.ry)panel(pg.y,pg.ry,['#FF8F1F','#D95F00'],L.sec[1],['#0A7A55','#023F2B'],pg.cy);
+    if(pg.special.length){const ph=20+ch;c.fillStyle=T.bandBg;rr(c,12,y,770,ph,18);c.fill();c.fillStyle='#fff';c.font='40px Anton';c.textAlign='left';c.textBaseline='middle';wrap(c,T.band,150,2).forEach((l,k,a)=>c.fillText(l,28,y+ph/2+(k-(a.length-1)/2)*42));const n=pg.special.length;grid(c,pg.special,190,y+10,780-190-12+12-12,ch,n)}
+    c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.85)';c.font="600 11px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';c.strokeText(L.foot,W/2,H-9);c.restore();foot(c,L,H-9,'#3A2A00');
   }
 }
 
@@ -392,7 +441,7 @@ async function useText(text,label){try{const {rows,bad}=loadRows(text);S.rows=ro
   renderStates();preCheck();$('#go').disabled=!S.sel.size;status('Sheet loaded. Pick states and a theme, then build.')}catch(e){status(e.message)}}
 
 function issues(){const box=$('#issues');box.innerHTML='';const h=document.createElement('div');h.style.fontWeight='700';h.textContent='Space check';box.append(h);const sp=document.createElement('ul');
-  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{const [txt,cls]=spaceText(P);const li=document.createElement('li');li.className=cls;li.textContent=txt;sp.append(li);if(P.dropped.length){const d=document.createElement('li');d.className='bad';d.textContent='Left out: '+P.dropped.map(p=>p.title).slice(0,8).join(', ')+(P.dropped.length>8?'…':'');sp.append(d)}}));box.append(sp);
+  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{const [txt,cls]=spaceText(P);const li=document.createElement('li');li.className=cls;li.textContent=txt;sp.append(li);if(P.dropped.length){const d=document.createElement('li');d.className='warn';d.textContent='Skipped: '+P.dropped.map(p=>p.title).slice(0,8).join(', ')+(P.dropped.length>8?'…':'');sp.append(d)}}));box.append(sp);
   const ul=document.createElement('ul');
   const miss=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).filter(r=>!S.user[r.code]&&S.imgs[r.code]===null).map(r=>r.code))];
   miss.forEach(code=>{const r=S.rows.find(x=>x.code===code);const li=document.createElement('li');li.innerHTML='<span class="bad"></span> <label style="display:inline;font-weight:600;color:var(--g);cursor:pointer">Add photo<input type="file" accept="image/*" hidden></label>';li.querySelector('span').textContent=`No photo: ${code} ${r.title}`;li.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.user[code]=await createImageBitmap(f);build()};ul.append(li)});
@@ -401,7 +450,7 @@ function issues(){const box=$('#issues');box.innerHTML='';const h=document.creat
 async function build(){
   if(!S.sel.size)return;$('#go').disabled=true;status('Loading fonts and photos…');
   await Promise.all(["800 40px Mukta","700 30px Mukta","700 40px 'Hind Siliguri'","40px Anton","800 20px 'Baloo 2'","800 20px 'Baloo Da 2'","700 20px 'Baloo 2'","600 10px Poppins","700 10px Poppins","800 10px Poppins"].map(f=>document.fonts.load(f,'हर দিন Ab₹')));
-  const codes=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).map(r=>r.code))];
+  await loadArt(S.theme);const codes=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).map(r=>r.code))];
   await Promise.all(codes.map(imgFor));
   const states=[...S.sel].sort();S.built={};
   for(const st of states){const vs=S.gift==='both'?[true,false]:[S.gift==='gift'];const plans=vs.map(g=>plan(st,g));plans.forEach(P=>P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>p.img=S.user[p.code]||S.imgs[p.code]))));S.built[st]={plans}}
