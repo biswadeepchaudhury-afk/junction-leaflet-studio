@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junction Leaflet Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@700;800&family=Hind+Siliguri:wght@600;700&family=Baloo+2:wght@700;800&family=Baloo+Da+2:wght@700;800&family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+/* VOICE: a print shop's job ticket — plain, quick, confident.
+   IDEA: the leaflet itself is the hero; controls read like a work order.
+   PICTURE: the live leaflet preview, large, on the right.
+   COLOUR and TYPE: Junction green #035C40, yellow #FFC400, red tags #E2231A; Poppins.
+   LAYOUT: controls column left, preview right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6F4,#0B1512);--card:light-dark(#FFFFFF,#13211C);--ink:light-dark(#0C1815,#E7F3EC);--muted:light-dark(#4A5A60,#9FB6AB);--line:light-dark(#D5DFE5,#24392F);--g:#035C40;--y:#FFC400;--r:#E2231A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:18px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{height:34px}
+header h1{margin:0;font-size:22px;font-weight:700;line-height:1.1}
+header p{margin:0;font-size:13px;opacity:.85;flex-basis:100%}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;padding:20px max(3vw,14px);max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.step h2{margin:0 0 10px;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center}
+.step h2 b{background:var(--g);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:18px;text-align:center;cursor:pointer}
+.drop.on{border-color:var(--g);background:light-dark(#ECF8F2,#0C3327)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input[type=text],input[type=number],textarea{font:inherit;font-size:15px}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
+button.acc{background:var(--y);color:#2A2200;border-color:#E0AC00;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.theme:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.chip small{opacity:.8;margin-left:4px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.theme{border:2px solid var(--line);border-radius:8px;padding:0;background:var(--card);cursor:pointer;text-align:left;min-height:0;overflow:hidden;color:var(--ink)}
+.theme[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.theme canvas{display:block;width:100%;height:56px}
+.theme span{display:block;padding:5px 7px 6px;font-size:12px;line-height:1.25;font-weight:600}
+.theme span i{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:11px}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);color:var(--ink);font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pages figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.pages canvas{display:block;width:min(420px,78vw);height:auto;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:2px;background:#fff}
+.pages figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.issues{margin-top:12px;font-size:13px}
+.issues li{margin:3px 0}
+.issues .bad{color:var(--r);font-weight:600}
+.ok{color:#1E7B2C;font-weight:600}
+.status{font-size:13px;min-height:20px;margin-top:8px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card);color:var(--ink)}
+details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px}
+.mini{font-size:12px;color:var(--muted)}
+input[type=file]{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="lib/logo.png" alt="Junction">
+  <h1>Leaflet Studio</h1>
+  <p>Upload the offer sheet, pick states and a theme, and download print-ready leaflets. West Bengal comes out in Bengali; CG, BR and JH in Hindi.</p>
+</header>
+<main>
+<section aria-label="Settings">
+  <div class="step">
+    <h2><b>1</b>Offer sheet (CSV)</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload CSV">Drop the CSV here, or click to choose<br><span class="mini">Export the category sheet as CSV (File › Download › .csv)</span></div>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <div class="row" style="margin-top:10px">
+      <button id="sample">Try the Dec 2026 sheet</button>
+      <button id="tpl">Download CSV template</button>
+    </div>
+    <p class="hint" id="csvInfo">Columns: State, Item Code, item_name, MRP, SP, Disc%, Type (“% Off” or “Fixed SP”). Optional: Section (special), Front (Y).</p>
+  </div>
+
+  <div class="step">
+    <h2><b>2</b>States</h2>
+    <div class="chips" id="states"><span class="mini">Load a sheet to see its states.</span></div>
+    <p class="hint">Pick one or more. Each state gets its own leaflet with its own prices.</p>
+  </div>
+
+  <div class="step">
+    <h2><b>3</b>Theme</h2>
+    <div class="themes" id="themes"></div>
+    <details style="margin-top:10px"><summary>Edit banner wording</summary>
+      <label for="hi1">Hindi line 1</label><input type="text" id="hi1">
+      <label for="hi2">Hindi line 2</label><input type="text" id="hi2">
+      <label for="bn1">Bengali line 1</label><input type="text" id="bn1">
+      <label for="bn2">Bengali line 2</label><input type="text" id="bn2">
+      <p class="hint">Theme wording is a starting point. Have a native speaker check it before printing.</p>
+    </details>
+  </div>
+
+  <div class="step">
+    <h2><b>4</b>Format</h2>
+    <div class="grid2">
+      <div><label>Pages</label><div class="seg" id="pagesSeg"><button data-v="1">1 page</button><button data-v="2" aria-pressed="true">2 pages</button></div></div>
+      <div><label for="size">Paper size</label><select id="size"><option value="a4">A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="a3">A3 (297×420 mm)</option></select></div>
+    </div>
+    <label>Gift offer</label>
+    <div class="seg" id="giftSeg"><button data-v="both" aria-pressed="true">Both versions</button><button data-v="gift">With gift</button><button data-v="nogift">Without gift</button></div>
+    <div class="grid3" style="margin-top:8px">
+      <div><label for="t1">Tier 1 (₹)</label><input type="text" id="t1" value="2000-3999"></div>
+      <div><label for="t2">Tier 2 (₹)</label><input type="text" id="t2" value="4000-7999"></div>
+      <div><label for="t3">Tier 3 (₹)</label><input type="text" id="t3" value="8000+"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><b>5</b>Make leaflets</h2>
+    <div class="row">
+      <button class="pri" id="go" disabled>Build preview</button>
+      <button class="acc" id="dlAll" disabled>Download all (.zip)</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="issues" id="issues"></div>
+  </div>
+</section>
+
+<section class="stage" aria-label="Preview">
+  <div class="tabs" id="tabs"></div>
+  <div class="row" id="stateActions" style="margin-bottom:10px"></div>
+  <div class="pages" id="pages"><div class="empty">Your leaflet preview appears here.<br>Load a sheet, pick states and a theme, then press “Build preview”.</div></div>
+  <p class="mini" style="margin-top:10px">PDFs are built at 300 dpi for print. Product photos come from Mirror (SKUs sold in the last 120 days, refreshed Nov 2026). A SKU without a photo shows a warning with an “Add photo” button.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="lib/scenes.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const W=794,H=1123;
+const LANG={
+  hi:{line1:'हर दिन',pill:'बिना किसी शर्त के',hf:'800 92px Mukta',pf:'700 30px Mukta',bf:"800 {px}px 'Baloo 2'",gh:'हर खरीद पर खास उपहार',gu:'तक की खरीदारी पर पाएं शानदार गिफ्ट',ga:'की खरीदारी पर पाएं शानदार गिफ्ट',gf:'पूरे महीने खरीदारी करें और अगले महीने की 1-15 तारीख के बीच उपलब्ध विकल्पों में से अपना गिफ्ट चुनें। पहले आओ, पहले पाओ।',foot:'ऑफर स्टॉक रहने तक। चित्र केवल संदर्भ के लिए।',rf:"700 {px}px 'Baloo 2'"},
+  bn:{line1:'প্রতিদিন',pill:'কোনো শর্তছাড়াই',hf:"700 86px 'Hind Siliguri'",pf:"700 30px 'Hind Siliguri'",bf:"800 {px}px 'Baloo Da 2'",gh:'প্রতিটি কেনাকাটায় বিশেষ উপহার',gu:'পর্যন্ত কেনাকাটায় পান আকর্ষণীয় উপহার',ga:'কেনাকাটায় পান আকর্ষণীয় উপহার',gf:'পুরো মাস কেনাকাটা করুন এবং পরের মাসের ১–১৫ তারিখের মধ্যে উপলব্ধ বিকল্প থেকে আপনার উপহার বেছে নিন। আগে এলে আগে পাবেন।',foot:'স্টক থাকা পর্যন্ত অফার। ছবি শুধুমাত্র উপস্থাপনার জন্য।',rf:"700 {px}px 'Baloo Da 2'"}
+};
+const STATE_LANG=s=>s==='WB'?'bn':'hi';
+const STATE_NAME={CG:'Chhattisgarh',WB:'West Bengal',BR:'Bihar',JH:'Jharkhand'};
+const THEMES=[
+ {id:'winter',name:'Winter Savings',when:'Dec–Jan',motif:'snow',hi:['सर्दियों की बचत','होलसेल रेट पर!'],bn:['শীতের সঞ্চয়','হোলসেল রেটে!'],band:'Winter Special',bandBg:'#1C3F94'},
+ {id:'xmas',name:'Christmas & New Year',when:'Dec–Jan',motif:'stars',hi:['नए साल की बचत','होलसेल रेट पर!'],bn:['নতুন বছরের সঞ্চয়','হোলসেল রেটে!'],band:'New Year Special',bandBg:'#B3261E'},
+ {id:'sankranti',name:'Makar Sankranti & Lohri',when:'Jan',motif:'kites',hi:['तिल-गुड़ की मिठास','होलसेल रेट पर!'],bn:['পৌষ পার্বণের খুশি','হোলসেল রেটে!'],band:'Sankranti Special',bandBg:'#E56E00'},
+ {id:'republic',name:'Republic Day',when:'Jan',motif:'tricolour',hi:['गणतंत्र दिवस की बचत','होलसेल रेट पर!'],bn:['প্রজাতন্ত্র দিবসের সঞ্চয়','হোলসেল রেটে!'],band:'Republic Day Special',bandBg:'#1C3F94'},
+ {id:'holi',name:'Holi',when:'Mar',motif:'splash',hi:['होली के रंग','होलसेल रेट के संग!'],bn:['দোলের রঙে','হোলসেল রেটে!'],band:'Holi Special',bandBg:'#C2185B'},
+ {id:'summer',name:'Summer Savings',when:'Apr–Jun',motif:'sun',hi:['गर्मी की बचत','होलसेल रेट पर!'],bn:['গরমের সঞ্চয়','হোলসেল রেটে!'],band:'Summer Special',bandBg:'#E56E00'},
+ {id:'eid',name:'Eid',when:'As per calendar',motif:'crescent',hi:['ईद की खुशियाँ','होलसेल रेट पर!'],bn:['ঈদের খুশি','হোলসেল রেটে!'],band:'Eid Special',bandBg:'#0B5D63'},
+ {id:'monsoon',name:'Monsoon Savings',when:'Jul–Aug',motif:'rain',hi:['बरसात की बचत','होलसेल रेट पर!'],bn:['বর্ষার সঞ্চয়','হোলসেল রেটে!'],band:'Monsoon Special',bandBg:'#1C5D99'},
+ {id:'rakhi',name:'Raksha Bandhan',when:'Aug',motif:'sparkle',hi:['राखी का त्योहार','होलसेल रेट पर!'],bn:['রাখি বন্ধনের উৎসব','হোলসেল রেটে!'],band:'Rakhi Special',bandBg:'#8E1B3A'},
+ {id:'independence',name:'Independence Day',when:'Aug',motif:'tricolour',hi:['आज़ादी की बचत','होलसेल रेट पर!'],bn:['স্বাধীনতার সঞ্চয়','হোলসেল রেটে!'],band:'Freedom Special',bandBg:'#1C3F94'},
+ {id:'ganesh',name:'Ganesh Chaturthi & Navratri',when:'Sep–Oct',motif:'marigold',hi:['त्योहारों की तैयारी','होलसेल रेट पर!'],bn:['উৎসবের প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#B3261E'},
+ {id:'puja',name:'Durga Puja',when:'Oct',motif:'marigold',hi:['दुर्गा पूजा की तैयारी','होलसेल रेट पर!'],bn:['পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Puja Special',bandBg:'#B3261E'},
+ {id:'diwali',name:'Diwali',when:'Oct–Nov',motif:'diya',hi:['दिवाली की तैयारी','होलसेल रेट पर!'],bn:['দীপাবলির প্রস্তুতি','হোলসেল রেটে!'],band:'Festive Special',bandBg:'#8E1B3A'},
+ {id:'chhath',name:'Chhath Puja',when:'Nov',motif:'sun',hi:['छठ पूजा की तैयारी','होलसेल रेट पर!'],bn:['ছট পুজোর প্রস্তুতি','হোলসেল রেটে!'],band:'Chhath Special',bandBg:'#E56E00'},
+ {id:'rashan',name:'Monthly Rashan',when:'Any month',motif:'none',hi:['महीने का राशन','होलसेल रेट पर!'],bn:['মাসের বাজার','হোলসেল রেটে!'],band:'Special Deals',bandBg:'#E56E00'}
+];
+const S={rows:[],states:[],sel:new Set(),theme:THEMES[0],pages:2,size:'a4',gift:'both',cat:null,bins:{},imgs:{},user:{},built:{},tab:null};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=m=>{$('#status').textContent=m};
+
+/* ---------- data ---------- */
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+const num=x=>{x=String(x||'').replace(/[₹,%\s]/g,'');return x===''?null:+x};
+const money=v=>Number.isInteger(v)?String(v):String(+v.toFixed(1));
+function splitName(n){const p=n.split('|').map(s=>s.trim());let size=p[1]||'';const m=/Pack of (\d+)/i.exec(p[2]||'');if(m&&+m[1]>1)size=(size+' × '+m[1]).trim();return [p[0],size]}
+function loadRows(text){
+  const a=parseCSV(text);if(a.length<2)throw new Error('The file has no rows.');
+  const h=a[0].map(x=>x.trim().toLowerCase());
+  const col=k=>h.findIndex(x=>x===k);
+  const ix={st:col('state'),code:col('item code'),name:col('item_name'),mrp:col('mrp'),sp:col('sp'),disc:col('disc%'),type:col('type'),sec:col('section'),front:col('front'),cat:col('category')};
+  const miss=['st','code','name','sp','type'].filter(k=>ix[k]<0);
+  if(miss.length)throw new Error('Missing column(s): '+miss.map(k=>({st:'State',code:'Item Code',name:'item_name',sp:'SP',type:'Type'}[k])).join(', '));
+  const rows=[],bad=[];
+  a.slice(1).forEach((r,i)=>{const g=k=>ix[k]<0?'':(r[ix[k]]||'').trim();const code=String(parseInt(g('code'),10));if(code==='NaN')return;
+    const mrp=num(g('mrp')),sp=num(g('sp'));const off=/off/i.test(g('type'));let disc=num(g('disc'));
+    if(off&&disc==null&&mrp&&sp)disc=Math.round((mrp-sp)/mrp*100);
+    if(!off&&sp==null||off&&disc==null)bad.push(`${g('st')} ${code}`);
+    const [title,size]=splitName(g('name'));
+    rows.push({seq:i,state:g('st').toUpperCase(),code,title,size,mrp,sp,off,disc,special:/special/i.test(g('sec')),front:/^y/i.test(g('front')),catHint:g('cat').toLowerCase()});
+  });
+  return {rows,bad};
+}
+
+/* ---------- images ---------- */
+function atlasOf(i){return S.bins[i]||(S.bins[i]=fetch(`lib/atlas/a${String(i).padStart(2,'0')}.webp`).then(r=>{if(!r.ok)throw new Error('photo sheet');return r.blob()}).then(b=>createImageBitmap(b)))}
+async function imgFor(code){
+  if(S.user[code])return S.user[code];
+  if(S.imgs[code]!==undefined)return S.imgs[code];
+  const it=S.cat.items[code];if(!it||it[3]<0)return S.imgs[code]=null;
+  try{const a=await atlasOf(it[3]);return S.imgs[code]=await createImageBitmap(a,it[4],it[5],it[6],it[7])}catch(e){return S.imgs[code]=null}
+}
+
+/* ---------- drawing helpers ---------- */
+function rr(c,x,y,w,h,r){if(typeof r==='number')r=[r,r,r,r];c.beginPath();c.moveTo(x+r[0],y);c.lineTo(x+w-r[1],y);c.quadraticCurveTo(x+w,y,x+w,y+r[1]);c.lineTo(x+w,y+h-r[2]);c.quadraticCurveTo(x+w,y+h,x+w-r[2],y+h);c.lineTo(x+r[3],y+h);c.quadraticCurveTo(x,y+h,x,y+h-r[3]);c.lineTo(x,y+r[0]);c.quadraticCurveTo(x,y,x+r[0],y);c.closePath()}
+function wrap(c,t,maxW,maxLines){const words=t.split(' ');const lines=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(c.measureText(n).width<=maxW)cur=n;else{if(cur)lines.push(cur);cur=w}}if(cur)lines.push(cur);if(lines.length>maxLines){const keep=lines.slice(0,maxLines);let last=keep[maxLines-1];while(last.length&&c.measureText(last+'…').width>maxW)last=last.slice(0,-1);keep[maxLines-1]=last.trimEnd()+'…';return keep}return lines}
+function rng(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647}
+let MO={};
+function centreClear(x,y,h){return !MO.all&&x>170&&x<624&&y>20&&y<h-30}
+
+function motif(c,m,w,h,seed,o){MO=o||{};const R=rng(seed);c.save();const TINT=MO.tint;
+  if(m==='snow'){c.strokeStyle=TINT||'#fff';c.lineWidth=2;c.lineCap='round';for(let i=0;i<70;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;const s=(10+R()*16)/20;c.globalAlpha=.25+R()*.3;c.save();c.translate(x,y);c.scale(s,s);c.beginPath();for(let k=0;k<3;k++){const a=k*Math.PI/3;c.moveTo(-10*Math.cos(a),-10*Math.sin(a));c.lineTo(10*Math.cos(a),10*Math.sin(a))}c.stroke();c.restore()}}
+  else if(m==='stars'||m==='sparkle'){for(let i=0;i<45;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;const s=.5+R()*.9;c.globalAlpha=.5+R()*.45;c.fillStyle=TINT||(m==='stars'?'#FFE27A':'#FFD6E8');c.beginPath();c.moveTo(x,y-12*s);c.quadraticCurveTo(x+2*s,y-2*s,x+12*s,y);c.quadraticCurveTo(x+2*s,y+2*s,x,y+12*s);c.quadraticCurveTo(x-2*s,y+2*s,x-12*s,y);c.quadraticCurveTo(x-2*s,y-2*s,x,y-12*s);c.fill()}}
+  else if(m==='splash'){const cols=['#FF4FA3','#FFC400','#2EC4F1','#7CDA3A','#A66CFF','#FF7D03'];for(let i=0;i<34;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;c.globalAlpha=.5+R()*.3;c.fillStyle=cols[i%cols.length];const r=8+R()*26;c.beginPath();c.arc(x,y,r,0,7);c.fill();for(let k=0;k<5;k++){c.beginPath();c.arc(x+(R()-.5)*r*3,y+(R()-.5)*r*3,2+R()*5,0,7);c.fill()}}}
+  else if(m==='sun'){c.globalAlpha=.35;c.strokeStyle='#FFD23F';c.lineWidth=3;[[70,Math.min(90,h*.5)],[w-70,Math.min(90,h*.5)]].forEach(([x,y])=>{c.fillStyle='#FFD23F';c.beginPath();c.arc(x,y,26,0,7);c.fill();for(let k=0;k<12;k++){const a=k*Math.PI/6;c.beginPath();c.moveTo(x+34*Math.cos(a),y+34*Math.sin(a));c.lineTo(x+50*Math.cos(a),y+50*Math.sin(a));c.stroke()}});for(let i=0;i<18;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;c.beginPath();c.arc(x,y,2+R()*4,0,7);c.fillStyle='#FFE27A';c.fill()}}
+  else if(m==='rain'){c.strokeStyle=TINT||'#BFE6FF';c.lineCap='round';for(let i=0;i<90;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;c.globalAlpha=.25+R()*.4;c.lineWidth=1.5+R()*1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x-4,y+14+R()*10);c.stroke()}}
+  else if(m==='kites'){const cols=['#FF7D03','#FFC400','#E2231A','#2EC4F1','#A66CFF'];for(let i=0;i<14;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;const s=14+R()*14;c.globalAlpha=.75;c.fillStyle=cols[i%cols.length];c.beginPath();c.moveTo(x,y-s);c.lineTo(x+s*.8,y);c.lineTo(x,y+s);c.lineTo(x-s*.8,y);c.closePath();c.fill();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;c.beginPath();c.moveTo(x,y+s);c.quadraticCurveTo(x+10,y+s+20,x-4,y+s+40);c.stroke()}}
+  else if(m==='tricolour'){c.globalAlpha=.85;[['#FF9933',-1],['#FFFFFF',0],['#138808',1]].forEach(([col,k])=>{c.fillStyle=col;c.beginPath();c.moveTo(0,h-80+k*14);c.quadraticCurveTo(w/2,h-130+k*14,w,h-80+k*14);c.lineTo(w,h-70+k*14);c.quadraticCurveTo(w/2,h-120+k*14,0,h-70+k*14);c.fill()});for(let i=0;i<24;i++){const x=R()*w,y=R()*(h-140);if(centreClear(x,y,h))continue;c.globalAlpha=.6;c.fillStyle=['#FF9933','#FFFFFF','#138808'][i%3];c.fillRect(x,y,5,9)}}
+  else if(m==='crescent'){c.globalAlpha=.8;c.fillStyle=TINT||'#FFE27A';[[80,110,34],[w-90,120,28]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalCompositeOperation='destination-out';c.beginPath();c.arc(x+r*.45,y-r*.2,r*.85,0,7);c.fill();c.globalCompositeOperation='source-over'});for(let i=0;i<30;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;c.globalAlpha=.5+R()*.4;c.beginPath();c.arc(x,y,1.5+R()*2.5,0,7);c.fill()}}
+  else if(m==='marigold'){for(let i=0;i<26;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;const r=8+R()*10;c.globalAlpha=.9;for(let k=0;k<3;k++){c.fillStyle=['#F28A1E','#FFB300','#FFD23F'][k];c.beginPath();c.arc(x,y,r*(1-k*.3),0,7);c.fill()}}c.globalAlpha=.9;c.strokeStyle='#F28A1E';c.lineWidth=3;c.setLineDash([2,6]);c.beginPath();c.moveTo(0,8);c.quadraticCurveTo(w/2,60,w,8);c.stroke();c.setLineDash([])}
+  else if(m==='diya'){const pos=[[60,h*.64],[w-60,h*.64],[40,h*.32],[w-40,h*.32]];pos.forEach(([x,y])=>{c.globalAlpha=1;c.fillStyle='#B5541C';c.beginPath();c.ellipse(x,y,26,11,0,0,Math.PI);c.fill();c.fillStyle='#E07B2A';c.beginPath();c.ellipse(x,y,26,5,0,0,7);c.fill();const g=c.createRadialGradient(x,y-18,2,x,y-18,26);g.addColorStop(0,'rgba(255,230,120,.9)');g.addColorStop(1,'rgba(255,200,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y-18,26,0,7);c.fill();c.fillStyle='#FFB300';c.beginPath();c.moveTo(x,y-34);c.quadraticCurveTo(x+8,y-14,x,y-6);c.quadraticCurveTo(x-8,y-14,x,y-34);c.fill()});for(let i=0;i<30;i++){const x=R()*w,y=R()*h;if(centreClear(x,y,h))continue;c.globalAlpha=.6;c.fillStyle=TINT||'#FFE27A';c.beginPath();c.arc(x,y,1.5+R()*2,0,7);c.fill()}}
+  c.restore()}
+
+function heroBg(c,h){const g=c.createRadialGradient(W/2,h*.42,20,W/2,h*.42,W*.62);g.addColorStop(0,'#0A7A55');g.addColorStop(.62,'#035C40');g.addColorStop(1,'#024632');c.fillStyle=g;c.fillRect(0,0,W,h)}
+function stripes(c,y){[['#F28A1E',9],['#FFC400',22],['#4DB848',9]].reduce((yy,[col,hh])=>{c.fillStyle=col;c.fillRect(0,yy,200,hh);c.fillRect(W-200,yy,200,hh);return yy+hh+7},y)}
+function outlined(c,text,x,y,font,fill,sw,scaleX,depth){depth=depth==null?Math.round(sw*.55):depth;c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.translate(x,y);if(scaleX)c.scale(scaleX,1);
+  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;c.shadowOffsetY=depth+4;c.fillStyle='#01140D';c.strokeStyle='#01140D';c.lineWidth=sw;c.strokeText(text,0,depth);c.fillText(text,0,depth);c.restore();
+  for(let i=depth;i>0;i--){const k=i/depth;const col=`rgb(${Math.round(1+3*(1-k))},${Math.round(30+22*(1-k))},${Math.round(20+14*(1-k))})`;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=sw;c.strokeText(text,0,i);c.fillText(text,0,i)}
+  c.strokeStyle='#034A33';c.lineWidth=sw;c.strokeText(text,0,0);c.strokeStyle='#0B7A53';c.lineWidth=Math.max(2,sw*.28);c.strokeText(text,0,-1);
+  c.fillStyle=typeof fill==='function'?fill(c):fill;c.fillText(text,0,0);
+  c.save();c.globalCompositeOperation='source-atop';c.restore();c.restore()}
+function headline(c,L,top,s){
+  c.save();c.translate(W/2,top);c.scale(s,s);c.translate(-W/2,0);
+  outlined(c,L.line1,W/2,84,L.hf,'#FFFFFF',16);
+  c.font='104px Anton';const tw=c.measureText('Wholesale Rates').width;const sx=560/tw;
+  const g=cc=>{const gr=cc.createLinearGradient(0,-80,0,0);gr.addColorStop(0,'#FFFFFF');gr.addColorStop(.32,'#FFFBE0');gr.addColorStop(.66,'#FFE27A');gr.addColorStop(1,'#F6B800');return gr};
+  outlined(c,'Wholesale Rates',W/2,206,'104px Anton',g,24,sx);
+  c.font=L.pf;const pw=c.measureText(L.pill).width+80,ph=52,px=W/2-pw/2,py=234;
+  c.fillStyle='rgba(0,0,0,.3)';rr(c,px,py+8,pw,ph,26);c.fill();c.fillStyle='#023B28';rr(c,px,py+5,pw,ph,26);c.fill();
+  const pg=c.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,'#13A06A');pg.addColorStop(.55,'#06713F');pg.addColorStop(1,'#045A33');c.fillStyle=pg;rr(c,px,py,pw,ph,26);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(L.pill,W/2,py+ph/2+2);
+  c.restore()}
+function banner(c,top,ht,lines,L,big){c.fillStyle='#FFC400';c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,top+ht);c.lineTo(0,top+ht);c.fill();
+  const a=big?44:30,b=big?26:19,y1=top+(big?48:28)+a*.9;
+  outlined(c,lines[0],W/2,y1,L.bf.replace('{px}',a),'#FFFFFF',big?12:9);
+  c.font=L.rf.replace('{px}',b);const tw=c.measureText(lines[1]).width+(big?48:34),th=b*1.55,tx=W/2-tw/2,ty=y1+(big?16:11);
+  c.fillStyle='#023B28';rr(c,tx,ty+3,tw,th,th/2);c.fill();c.fillStyle='#FFFFFF';rr(c,tx,ty,tw,th,th/2);c.fill();c.lineWidth=2;c.strokeStyle='#035C40';c.stroke();
+  c.fillStyle='#035C40';c.textAlign='center';c.textBaseline='middle';c.fillText(lines[1],W/2,ty+th/2+1);c.textBaseline='alphabetic'}
+
+function card(c,x,y,w,h,p){
+  c.save();c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=3;c.shadowOffsetY=1;c.fillStyle='#fff';rr(c,x,y,w,h,10);c.fill();c.restore();
+  const np=h<110?9:h<140?9.5:10.5;c.font=`600 ${np}px Poppins`;const lines=wrap(c,p.title,w-14,2);
+  const nmH=lines.length*np*1.22+(p.size?np*1.25:0)+3;
+  const ix=x+7,iy=y+6,iw=w-14-40,ih=h-12-nmH-4;
+  if(p.img){const r=Math.min(iw/p.img.width,ih/p.img.height);const dw=p.img.width*r,dh=p.img.height*r;c.save();c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=3;c.shadowOffsetY=2;c.drawImage(p.img,ix,iy+(ih-dh)/2,dw,dh);c.restore()}
+  else{c.fillStyle='#F3F3F3';rr(c,ix,iy,iw,ih,6);c.fill();c.fillStyle='#999';c.font='600 9px Poppins';c.textAlign='center';c.fillText('photo missing',ix+iw/2,iy+ih/2);c.textAlign='left'}
+  const pp=h<140?17:20;const tb=y+h-(nmH+8);
+  if(p.off){c.font=`800 ${pp}px Poppins`;const t1=money(p.disc)+'%';const w1=c.measureText(t1).width;c.font=`700 ${pp*.55}px Poppins`;const w2=c.measureText('OFF').width;const tw=Math.max(50,w1+w2+15),th=pp*1.05+8;
+    c.fillStyle='#E2231A';rr(c,x+w-tw,tb-th,tw,th,[6,0,0,6]);c.fill();c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';c.font=`800 ${pp}px Poppins`;const sx=x+w-tw+(tw-w1-w2-2)/2;c.fillText(t1,sx,tb-5);c.font=`700 ${pp*.55}px Poppins`;c.fillText('OFF',sx+w1+2,tb-5)}
+  else{c.font=`800 ${pp}px Poppins`;const t='₹'+money(p.sp);const w1=c.measureText(t).width;const tw=Math.max(50,w1+13),th=6.5*1.1+pp*1.05+7;
+    c.fillStyle='#E2231A';rr(c,x+w-tw,tb-th,tw,th,[6,0,0,6]);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';c.font='600 6.5px Poppins';c.fillText('Selling Price',x+w-tw/2,tb-th+9);c.font=`800 ${pp}px Poppins`;c.fillText(t,x+w-tw/2,tb-4)}
+  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#1A1A1A';c.font=`600 ${np}px Poppins`;let ty=y+h-6-nmH+3+np;lines.forEach(l=>{c.fillText(l,x+7,ty);ty+=np*1.22});
+  if(p.size){c.fillStyle='#035C40';c.font=`700 ${np}px Poppins`;let s=p.size;while(s.length>3&&c.measureText(s).width>w-14)s=s.slice(0,-1);c.fillText(s,x+7,ty)}
+}
+function grid(c,items,x,y,w,ch,cols=5,gap=8){const cw=(w-(cols-1)*gap)/cols;items.forEach((p,i)=>card(c,x+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(ch+gap),cw,ch,p));return Math.ceil(items.length/cols)*(ch+gap)-gap}
+
+function tiers(){return ['#t1','#t2','#t3'].map(s=>{const v=$(s).value.trim();const m=/^(\d+)\s*[-–to]+\s*(\d+)$/.exec(v);if(m)return{lo:m[1],hi:m[2]};const p=/^(\d+)\s*\+?$/.exec(v);return p?{lo:p[1],hi:null}:null}).filter(Boolean)}
+function giftBlock(c,L,top,ht,compact){
+  c.fillStyle='#E2231A';rr(c,24,top,746,ht,16);c.fill();
+  c.font='30px Anton';const bw=c.measureText('GIFT AT').width+70;c.fillStyle='#9E120C';rr(c,40,top-14+2,bw,44,10);c.fill();c.fillStyle='#fff';rr(c,40,top-14,bw,44,10);c.fill();
+  c.fillStyle='#E2231A';c.textBaseline='middle';c.textAlign='left';c.fillText('GIFT AT',54,top+9);
+  const cx=54+c.measureText('GIFT AT').width+22;c.fillStyle='#E7E7E7';c.beginPath();c.arc(cx,top+8,15,0,7);c.fill();c.strokeStyle='#B9B9B9';c.lineWidth=2;c.stroke();c.fillStyle='#444';c.font='800 14px Poppins';c.textAlign='center';c.fillText('₹1',cx,top+9);
+  c.font=L.bf.replace('{px}',compact?28:34);c.fillStyle='#FFFFFF';c.textAlign='center';c.fillText(L.gh,(40+bw+770)/2+10,top+22);
+  const T=tiers();const n=T.length||1,tw=(746-32-(n-1)*12)/n,th=compact?100:140,ty=top+(compact?44:46);
+  T.forEach((t,i)=>{const tx=40+i*(tw+12);c.fillStyle='#fff';rr(c,tx,ty,tw,th,12);c.fill();const gi=S.giftImg;const gs=compact?62:82;if(gi)c.drawImage(gi,tx+tw-gs-6,ty+(th-gs*274/250)/2,gs,gs*274/250);
+    c.fillStyle='#111';c.textAlign='left';c.textBaseline='alphabetic';const ap=compact?26:34;c.font=`${t.hi?ap:ap*1.2}px Anton`;
+    let yy=ty+(compact?32:44);if(t.hi){c.fillText('₹'+t.lo+' to',tx+14,yy);yy+=ap*1.02;c.fillText('₹'+t.hi,tx+14,yy)}else{yy+=6;c.fillText('₹'+t.lo+'+',tx+14,yy)}
+    c.font=`700 ${compact?11:13}px Mukta, 'Hind Siliguri', sans-serif`;c.fillStyle='#222';wrap(c,t.hi?L.gu:L.ga,tw-gs-26,2).forEach((l,k)=>c.fillText(l,tx+14,yy+16+k*15))});
+  if(!compact||ht>170){c.font=`600 ${compact?11:14}px Mukta, 'Hind Siliguri', sans-serif`;c.fillStyle='#fff';c.textAlign='center';wrap(c,L.gf,700,2).forEach((l,k)=>c.fillText(l,W/2,ty+th+20+k*17))}
+}
+function foot(c,L,y,col){c.font="500 11px Mukta, 'Hind Siliguri', sans-serif";c.fillStyle=col;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(L.foot,W/2,y)}
+
+/* ---------- layout ---------- */
+const ORDER=p=>[p.m,p.catName,p.seq];
+const cmp=(a,b)=>{const x=ORDER(a),y=ORDER(b);for(let i=0;i<3;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
+function plan(state,gift){
+  const seen=new Set();const items=S.rows.filter(r=>r.state===state&&!seen.has(r.code)&&seen.add(r.code)).map(r=>{const it=S.cat.items[r.code];const hint=r.catHint;const m=it?it[0]:/stap/.test(hint)?0:/non/.test(hint)?2:1;return {...r,m,catName:it?S.cat.cats[it[1]]:'zz',known:!!it}});
+  const special=S.pages===2?items.filter(p=>p.special).slice(0,4):[];
+  const main=items.filter(p=>!special.includes(p)).sort(cmp);
+  const forced=main.filter(p=>p.front);
+  const P={state,gift,L:LANG[STATE_LANG(state)],dropped:[],pages:[]};
+  if(S.pages===1){
+    const top=420,bottom=gift?1123-14-196:1123-30,avail=bottom-top;let rows=Math.floor((avail+8)/(112+8));const cap=rows*5;
+    let list=[...forced,...main.filter(p=>!forced.includes(p))];P.dropped=list.slice(cap);list=list.slice(0,cap).sort(cmp);rows=Math.max(1,Math.ceil(list.length/5));
+    const ch=Math.min(170,Math.floor((avail-(rows-1)*8)/rows));P.pages.push({kind:'single',items:list,top,ch});
+  }else{
+    const cap=gift?10:15;const front=[...forced,...main.filter(p=>!forced.includes(p))].slice(0,cap).sort(cmp);
+    let rest=main.filter(p=>!front.includes(p));
+    const fit=(rest)=>{const g=rest.filter(p=>p.m!==2),y=rest.filter(p=>p.m===2);const rg=Math.ceil(g.length/5),ry=Math.ceil(y.length/5);const rows=rg+ry+(special.length?1:0);const panels=(rg?1:0)+(ry?1:0)+(special.length?1:0);const avail=1123-58-44-panels*24-(panels-1)*16-(rows-panels)*8;return {g,y,rg,ry,h:Math.floor(Math.min(160,avail/Math.max(rows,1)))}};
+    let f=fit(rest);while(f.h<96&&rest.length){P.dropped.unshift(rest.pop());f=fit(rest)}
+    P.pages.push({kind:'front',items:front,top:566,ch:gift?126:Math.floor((1123-566-40-16)/3)});
+    P.pages.push({kind:'back',...f,special});
+  }
+  return P}
+
+function drawPage(c,P,pg){
+  const L=P.L,T=S.theme,lines=[$('#'+(STATE_LANG(P.state)==='bn'?'bn1':'hi1')).value||T[STATE_LANG(P.state)][0],$('#'+(STATE_LANG(P.state)==='bn'?'bn2':'hi2')).value||T[STATE_LANG(P.state)][1]];
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  if(pg.kind==='front'||pg.kind==='single'){
+    const one=pg.kind==='single';const hh=one?340:470;
+    c.fillStyle='#FFC400';c.fillRect(0,0,W,H);JUNCTION_SCENES.draw(c,T.id,hh);
+    stripes(c,one?30:46);const lw=one?250:300,lh=lw*202/1080;c.drawImage(S.logo,W/2-lw/2,one?22:30,lw,lh);
+    headline(c,L,one?82:108,one?.8:1);
+    banner(c,one?318:398,one?102:170,lines,L,!one);
+    grid(c,pg.items,24,pg.top,746,pg.ch);
+    if(P.gift)giftBlock(c,L,one?1123-14-186:pg.top+2*126+8+20,one?186:232,one);
+    else foot(c,L,H-14,'#4A3A00');
+  }else{
+    c.fillStyle='#FFC400';c.fillRect(0,0,W,H);motif(c,T.motif,W,H,11,{all:true,tint:'rgba(3,92,64,.55)'});
+    const strip=(sy,sh,seed)=>{c.save();c.translate(0,sy);heroBg(c,sh);c.beginPath();c.rect(0,0,W,sh);c.clip();c.scale(.5,.5);motif(c,T.motif,W*2,sh*2,seed,{all:true});c.restore()};strip(0,46,5);strip(H-34,34,9);
+    const stxt=L.line1+'  Wholesale Rates  ·  '+L.pill;c.font=L.pf.replace('30px','20px');c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#023B28';c.strokeText(stxt,W/2,24);c.fillStyle='#FFFFFF';c.fillText(stxt,W/2,24);c.textBaseline='alphabetic';
+    let y=58;const ch=pg.h;
+    const panel=(items,rows,bg,label)=>{const ph=24+rows*ch+(rows-1)*8;c.fillStyle=bg;rr(c,12,y,770,ph,18);c.fill();grid(c,items,24,y+12,746,ch);y+=ph+16};
+    if(pg.rg)panel(pg.g,pg.rg,'#035C40');if(pg.ry)panel(pg.y,pg.ry,'#FFD23F');
+    if(pg.special.length){const ph=24+ch;c.fillStyle=T.bandBg;rr(c,12,y,770,ph,18);c.fill();c.fillStyle='#fff';c.font='40px Anton';c.textAlign='left';c.textBaseline='middle';wrap(c,T.band,150,2).forEach((l,k,a)=>c.fillText(l,28,y+ph/2+(k-(a.length-1)/2)*42));const n=pg.special.length;grid(c,pg.special,190,y+12,780-190-12+12-12,ch,n)}
+    c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#023B28';c.font="600 12px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';c.strokeText(L.foot,W/2,H-12);c.restore();foot(c,L,H-12,'#FFFFFF');
+  }
+}
+
+/* ---------- UI ---------- */
+function renderThemes(){$('#themes').innerHTML=THEMES.map((t,i)=>`<button class="theme" data-i="${i}" aria-pressed="${t===S.theme}"><canvas width="236" height="112"></canvas><span>${esc(t.name)}<i>${esc(t.when)}</i></span></button>`).join('');
+  document.querySelectorAll('.theme').forEach(b=>{const t=THEMES[+b.dataset.i];const cv=b.querySelector('canvas');const c=cv.getContext('2d');c.scale(236/W,112/220);JUNCTION_SCENES.draw(c,t.id,300);c.fillStyle='#FFC400';c.fillRect(0,170,W,60);c.font="800 48px 'Baloo 2'";c.textAlign='center';c.fillStyle='#C8102E';c.fillText(t.hi[0],W/2,212);
+    b.onclick=()=>{S.theme=t;setLines();renderThemes();if(Object.keys(S.built).length)build()}})}
+function setLines(){$('#hi1').value=S.theme.hi[0];$('#hi2').value=S.theme.hi[1];$('#bn1').value=S.theme.bn[0];$('#bn2').value=S.theme.bn[1]}
+function renderStates(){const el=$('#states');if(!S.states.length){el.innerHTML='<span class="mini">Load a sheet to see its states.</span>';return}
+  el.innerHTML=S.states.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${S.sel.has(s)}">${esc(STATE_NAME[s]||s)}<small>${STATE_LANG(s)==='bn'?'Bengali':'Hindi'} · ${S.rows.filter(r=>r.state===s).length}</small></button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=b.dataset.s;S.sel.has(s)?S.sel.delete(s):S.sel.add(s);renderStates();$('#go').disabled=!S.sel.size})}
+function seg(id,key,after){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[key]=key==='pages'?+b.dataset.v:b.dataset.v;after&&after()})}
+
+async function useText(text,label){try{const {rows,bad}=loadRows(text);S.rows=rows;S.states=[...new Set(rows.map(r=>r.state))].filter(Boolean).sort();S.sel=new Set(S.states);S.imgs={};S.built={};
+  const unknown=new Set(rows.filter(r=>!S.cat.items[r.code]).map(r=>r.code));
+  $('#csvInfo').innerHTML='';const p=document.createElement('span');p.className='ok';p.textContent=`${label}: ${rows.length} rows, ${S.states.length} state(s).`;$('#csvInfo').append(p);
+  if(bad.length||unknown.size){const m=document.createElement('div');m.className='bad';m.style.color='var(--r)';m.textContent=(bad.length?`${bad.length} row(s) have no price or discount: ${bad.slice(0,6).join(', ')}. `:'')+(unknown.size?`${unknown.size} item code(s) not in the photo library: ${[...unknown].slice(0,8).join(', ')}${unknown.size>8?'…':''}. Add a Category column (Staples / Food / Non-food) or photos for them below.`:'');$('#csvInfo').append(m)}
+  renderStates();$('#go').disabled=!S.sel.size;status('Sheet loaded. Pick states and a theme, then build.')}catch(e){status(e.message)}}
+
+function issues(){const box=$('#issues');box.innerHTML='';const ul=document.createElement('ul');
+  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{if(P.dropped.length){const li=document.createElement('li');li.className='bad';li.textContent=`${P.state} ${P.gift?'with gift':'no gift'}: ${P.dropped.length} SKU(s) did not fit: ${P.dropped.map(p=>p.title).slice(0,5).join(', ')}${P.dropped.length>5?'…':''}`;ul.append(li)}}));
+  const miss=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).filter(r=>!S.user[r.code]&&S.imgs[r.code]===null).map(r=>r.code))];
+  miss.forEach(code=>{const r=S.rows.find(x=>x.code===code);const li=document.createElement('li');li.innerHTML='<span class="bad"></span> <label style="display:inline;font-weight:600;color:var(--g);cursor:pointer">Add photo<input type="file" accept="image/*" hidden></label>';li.querySelector('span').textContent=`No photo: ${code} ${r.title}`;li.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.user[code]=await createImageBitmap(f);build()};ul.append(li)});
+  if(!ul.children.length){const li=document.createElement('li');li.className='ok';li.textContent='All SKUs placed, all photos found.';ul.append(li)}box.append(ul)}
+
+async function build(){
+  if(!S.sel.size)return;$('#go').disabled=true;status('Loading fonts and photos…');
+  await Promise.all(["800 40px Mukta","700 30px Mukta","700 40px 'Hind Siliguri'","40px Anton","800 20px 'Baloo 2'","800 20px 'Baloo Da 2'","700 20px 'Baloo 2'","600 10px Poppins","700 10px Poppins","800 10px Poppins"].map(f=>document.fonts.load(f,'हर দিন Ab₹')));
+  const codes=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).map(r=>r.code))];
+  await Promise.all(codes.map(imgFor));
+  const states=[...S.sel].sort();S.built={};
+  for(const st of states){const vs=S.gift==='both'?[true,false]:[S.gift==='gift'];const plans=vs.map(g=>plan(st,g));plans.forEach(P=>P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>p.img=S.user[p.code]||S.imgs[p.code]))));S.built[st]={plans}}
+  if(!S.tab||!S.built[S.tab])S.tab=states[0];renderTabs();issues();$('#go').disabled=false;$('#dlAll').disabled=!dl;status(`Built ${states.length} state(s). Check the preview, then download.`)}
+function renderTabs(){const t=$('#tabs');t.innerHTML='';Object.keys(S.built).forEach(st=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',st===S.tab);b.textContent=STATE_NAME[st]||st;b.onclick=()=>{S.tab=st;renderTabs()};t.append(b)});showState(S.tab)}
+function showState(st){const B=S.built[st];const pages=$('#pages');pages.innerHTML='';const acts=$('#stateActions');acts.innerHTML='';
+  B.plans.forEach(P=>{P.pages.forEach((pg,i)=>{const f=document.createElement('figure');const cv=document.createElement('canvas');const k=2*Math.min(420,innerWidth*.78)/W;cv.width=Math.round(W*k);cv.height=Math.round(H*k);const c=cv.getContext('2d');c.scale(k,k);drawPage(c,P,pg);const cap=document.createElement('figcaption');cap.textContent=`${P.gift?'With gift':'Without gift'} · page ${i+1} of ${P.pages.length}`;f.append(cv,cap);pages.append(f)});
+    if(dl){const b=document.createElement('button');b.className='pri';b.textContent=`Download ${st} ${P.gift?'with gift':'without gift'} (.pdf)`;b.onclick=async()=>{b.disabled=true;status('Making the print PDF…');try{const blob=await pdfFor(P);await dl.save({filename:fname(P),data:blob});status('Saved '+fname(P))}catch(e){status(e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e.message||e.code))}b.disabled=false};acts.append(b)}})}
+const SIZES={a4:[210,297],a5:[148,210],a3:[297,420]};
+const fname=P=>`${P.state}_Junction_Leaflet_${S.theme.name.replace(/[^A-Za-z]+/g,'')}_${S.pages}pg_${S.size.toUpperCase()}_${P.gift?'WithGift':'NoGift'}.pdf`;
+async function pdfFor(P){const [mw,mh]=SIZES[S.size];const px=Math.round(mw/25.4*300);const k=px/W;const doc=new jspdf.jsPDF({unit:'mm',format:[mw,mh],compress:true});
+  P.pages.forEach((pg,i)=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(H*k);const c=cv.getContext('2d');c.scale(k,k);drawPage(c,P,pg);if(i)doc.addPage([mw,mh]);doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,mw,mh,undefined,'FAST')});
+  return doc.output('blob')}
+
+let dl=null;
+async function init(){
+  status('Loading product library…');
+  const [cat]=await Promise.all([fetch('lib/catalog.json').then(r=>r.json())]);S.cat=cat;
+  const im=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});S.logo=await im('lib/logo.png');S.giftImg=await im('lib/gift.png');
+  setLines();renderThemes();seg('#pagesSeg','pages',()=>Object.keys(S.built).length&&build());seg('#giftSeg','gift',()=>Object.keys(S.built).length&&build());
+  $('#size').onchange=e=>{S.size=e.target.value;Object.keys(S.built).length&&renderTabs()};
+  ['#hi1','#hi2','#bn1','#bn2','#t1','#t2','#t3'].forEach(s=>$(s).addEventListener('change',()=>Object.keys(S.built).length&&renderTabs()));
+  const drop=$('#drop'),file=$('#file');drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')file.click()};
+  file.onchange=async()=>{const f=file.files[0];if(f)useText(await f.text(),f.name)};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+  drop.ondrop=async e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)useText(await f.text(),f.name)};
+  $('#sample').onclick=async()=>useText(await (await fetch('lib/sample.csv')).text(),'WSH Week Dec 2026');
+  $('#go').onclick=build;
+  $('#dlAll').onclick=async()=>{const b=$('#dlAll');b.disabled=true;try{const z=new JSZip();let n=0;for(const st of Object.keys(S.built))for(const P of S.built[st].plans){status(`Making PDF ${++n}…`);z.file(fname(P),await pdfFor(P))}status('Zipping…');const blob=await z.generateAsync({type:'blob'});await dl.save({filename:`Junction_Leaflets_${S.theme.name.replace(/[^A-Za-z]+/g,'')}.zip`,data:blob});status('Saved the ZIP.')}catch(e){status(e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e.message||e.code))}b.disabled=false};
+  $('#tpl').onclick=async()=>{const t='State,Item Code,item_name,MRP,SP,Disc%,Type,Section,Front\nWB,30253,Horlicks Health & Nutrition Drink Classic Malt | 750 g | Pack of 1,415,339,18%,% Off,,Y\nCG,4872,Sobisco Prime Time Elaichi Flavour Biscuits | 353 g | Pack of 1,50,36,,Fixed SP,,\n';if(!dl){status('Downloads are not available in this view.');return}try{await dl.save({filename:'Junction_Leaflet_Template.csv',data:t})}catch(e){}};
+  status('Ready. Load a sheet to start.');
+  const webDl={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return {status:'saved'}}};
+  if(window.claude){claude.use('downloads').then(d=>{dl=d;if(!d)$('#tpl').disabled=true;if(Object.keys(S.built).length)renderTabs();$('#dlAll').disabled=!(d&&Object.keys(S.built).length)}).catch(()=>{})}else{dl=webDl}
+}
+init().catch(e=>status('Could not load the studio: '+e.message));
+}
+</script>
+</body>
+</html>
