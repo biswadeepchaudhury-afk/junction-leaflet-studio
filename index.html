@@ -152,8 +152,8 @@ input[type=file]{font-size:13px}
 const $=s=>document.querySelector(s);
 const W=794,H=1123;
 const LANG={
-  hi:{line1:'हर दिन',pill:'बिना किसी शर्त के',hf:'800 92px Mukta',pf:'700 30px Mukta',bf:"800 {px}px 'Baloo 2'",gh:'हर खरीद पर खास उपहार',gu:'तक की खरीदारी पर पाएं शानदार गिफ्ट',ga:'की खरीदारी पर पाएं शानदार गिफ्ट',gf:'पूरे महीने खरीदारी करें और अगले महीने की 1-15 तारीख के बीच उपलब्ध विकल्पों में से अपना गिफ्ट चुनें। पहले आओ, पहले पाओ।',foot:'ऑफर स्टॉक रहने तक। चित्र केवल संदर्भ के लिए।',rf:"700 {px}px 'Baloo 2'"},
-  bn:{line1:'প্রতিদিন',pill:'কোনো শর্তছাড়াই',hf:"700 86px 'Hind Siliguri'",pf:"700 30px 'Hind Siliguri'",bf:"800 {px}px 'Baloo Da 2'",gh:'প্রতিটি কেনাকাটায় বিশেষ উপহার',gu:'পর্যন্ত কেনাকাটায় পান আকর্ষণীয় উপহার',ga:'কেনাকাটায় পান আকর্ষণীয় উপহার',gf:'পুরো মাস কেনাকাটা করুন এবং পরের মাসের ১–১৫ তারিখের মধ্যে উপলব্ধ বিকল্প থেকে আপনার উপহার বেছে নিন। আগে এলে আগে পাবেন।',foot:'স্টক থাকা পর্যন্ত অফার। ছবি শুধুমাত্র উপস্থাপনার জন্য।',rf:"700 {px}px 'Baloo Da 2'"}
+  hi:{line1:'हर दिन',pill:'बिना किसी शर्त के',hf:'800 92px Mukta',pf:'700 30px Mukta',bf:"800 {px}px 'Baloo 2'",gh:'हर खरीद पर खास उपहार',gu:'तक की खरीदारी पर पाएं शानदार गिफ्ट',ga:'की खरीदारी पर पाएं शानदार गिफ्ट',gf:'पूरे महीने खरीदारी करें और अगले महीने की 1-15 तारीख के बीच उपलब्ध विकल्पों में से अपना गिफ्ट चुनें। पहले आओ, पहले पाओ।',foot:'ऑफर स्टॉक रहने तक। चित्र केवल संदर्भ के लिए।',sec:['राशन और खाने का सामान','घर और पर्सनल केयर'],rf:"700 {px}px 'Baloo 2'"},
+  bn:{line1:'প্রতিদিন',pill:'কোনো শর্তছাড়াই',hf:"700 86px 'Hind Siliguri'",pf:"700 30px 'Hind Siliguri'",bf:"800 {px}px 'Baloo Da 2'",gh:'প্রতিটি কেনাকাটায় বিশেষ উপহার',gu:'পর্যন্ত কেনাকাটায় পান আকর্ষণীয় উপহার',ga:'কেনাকাটায় পান আকর্ষণীয় উপহার',gf:'পুরো মাস কেনাকাটা করুন এবং পরের মাসের ১–১৫ তারিখের মধ্যে উপলব্ধ বিকল্প থেকে আপনার উপহার বেছে নিন। আগে এলে আগে পাবেন।',foot:'স্টক থাকা পর্যন্ত অফার। ছবি শুধুমাত্র উপস্থাপনার জন্য।',sec:['রেশন ও খাবার','ঘর ও পার্সোনাল কেয়ার'],rf:"700 {px}px 'Baloo Da 2'"}
 };
 const STATE_LANG=s=>s==='WB'?'bn':'hi';
 const STATE_NAME={CG:'Chhattisgarh',WB:'West Bengal',BR:'Bihar',JH:'Jharkhand'};
@@ -249,7 +249,7 @@ function headline(c,L,top,s){
   const pg=c.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,'#13A06A');pg.addColorStop(.55,'#06713F');pg.addColorStop(1,'#045A33');c.fillStyle=pg;rr(c,px,py,pw,ph,26);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(L.pill,W/2,py+ph/2+2);
   c.restore()}
-function banner(c,top,ht,lines,L,big){c.fillStyle='#FFC400';c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,top+ht);c.lineTo(0,top+ht);c.fill();
+function banner(c,top,ht,lines,L,big){c.save();c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();paintBg(c);c.restore();
   const a=big?44:30,b=big?26:19,y1=top+(big?48:28)+a*.9;
   outlined(c,lines[0],W/2,y1,L.bf.replace('{px}',a),'#FFFFFF',big?12:9);
   c.font=L.rf.replace('{px}',b);const tw=c.measureText(lines[1]).width+(big?48:34),th=b*1.55,tx=W/2-tw/2,ty=y1+(big?16:11);
@@ -257,20 +257,23 @@ function banner(c,top,ht,lines,L,big){c.fillStyle='#FFC400';c.beginPath();c.move
   c.fillStyle='#035C40';c.textAlign='center';c.textBaseline='middle';c.fillText(lines[1],W/2,ty+th/2+1);c.textBaseline='alphabetic'}
 
 function card(c,x,y,w,h,p){
-  c.save();c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=3;c.shadowOffsetY=1;c.fillStyle='#fff';rr(c,x,y,w,h,10);c.fill();c.restore();
+  c.save();c.shadowColor='rgba(60,30,0,.28)';c.shadowBlur=6;c.shadowOffsetY=2;const cg=c.createLinearGradient(0,y,0,y+h);cg.addColorStop(0,'#FFFFFF');cg.addColorStop(1,'#F4F6F2');c.fillStyle=cg;rr(c,x,y,w,h,12);c.fill();c.restore();
+  c.strokeStyle='rgba(0,0,0,.07)';c.lineWidth=1;rr(c,x+.5,y+.5,w-1,h-1,12);c.stroke();
   const np=h<110?9:h<140?9.5:10.5;c.font=`600 ${np}px Poppins`;const lines=wrap(c,p.title,w-14,2);
-  const nmH=lines.length*np*1.22+(p.size?np*1.25:0)+3;
+  const nmH=2*np*1.22+np*1.25+3;
   const ix=x+7,iy=y+6,iw=w-14-40,ih=h-12-nmH-4;
   if(p.img){const r=Math.min(iw/p.img.width,ih/p.img.height);const dw=p.img.width*r,dh=p.img.height*r;c.save();c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=3;c.shadowOffsetY=2;c.drawImage(p.img,ix,iy+(ih-dh)/2,dw,dh);c.restore()}
   else{c.fillStyle='#F3F3F3';rr(c,ix,iy,iw,ih,6);c.fill();c.fillStyle='#999';c.font='600 9px Poppins';c.textAlign='center';c.fillText('photo missing',ix+iw/2,iy+ih/2);c.textAlign='left'}
   const pp=h<140?17:20;const tb=y+h-(nmH+8);
-  if(p.off){c.font=`800 ${pp}px Poppins`;const t1=money(p.disc)+'%';const w1=c.measureText(t1).width;c.font=`700 ${pp*.55}px Poppins`;const w2=c.measureText('OFF').width;const tw=Math.max(50,w1+w2+15),th=pp*1.05+8;
-    c.fillStyle='#E2231A';rr(c,x+w-tw,tb-th,tw,th,[6,0,0,6]);c.fill();c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';c.font=`800 ${pp}px Poppins`;const sx=x+w-tw+(tw-w1-w2-2)/2;c.fillText(t1,sx,tb-5);c.font=`700 ${pp*.55}px Poppins`;c.fillText('OFF',sx+w1+2,tb-5)}
-  else{c.font=`800 ${pp}px Poppins`;const t='₹'+money(p.sp);const w1=c.measureText(t).width;const tw=Math.max(50,w1+13),th=6.5*1.1+pp*1.05+7;
-    c.fillStyle='#E2231A';rr(c,x+w-tw,tb-th,tw,th,[6,0,0,6]);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';c.font='600 6.5px Poppins';c.fillText('Selling Price',x+w-tw/2,tb-th+9);c.font=`800 ${pp}px Poppins`;c.fillText(t,x+w-tw/2,tb-4)}
+  const tag=(tw,th)=>{const x0=x+w-tw,y0=tb-th;c.save();c.shadowColor='rgba(120,0,0,.35)';c.shadowBlur=4;c.shadowOffsetY=2;const g=c.createLinearGradient(0,y0,0,y0+th);g.addColorStop(0,'#F2382C');g.addColorStop(1,'#C4140C');c.fillStyle=g;rr(c,x0,y0,tw,th,[7,0,0,7]);c.fill();c.restore();c.fillStyle='rgba(255,255,255,.18)';rr(c,x0+2,y0+2,tw-2,th*.4,[6,0,0,0]);c.fill()};
+  if(BIG(p)){c.font=`800 ${pp}px Poppins`;const t1=money(p.disc)+'%';const w1=c.measureText(t1).width;c.font=`700 ${pp*.55}px Poppins`;const w2=c.measureText('OFF').width;const tw=Math.max(56,w1+w2+15),th=6.5*1.1+pp*1.05+7;
+    tag(tw,th);c.fillStyle='#FFE24A';c.textAlign='center';c.textBaseline='alphabetic';c.font='700 6.5px Poppins';c.fillText('Flat',x+w-tw/2,tb-th+9);c.fillStyle='#fff';c.textAlign='left';c.font=`800 ${pp}px Poppins`;const sx=x+w-tw+(tw-w1-w2-2)/2;c.fillText(t1,sx,tb-4);c.font=`700 ${pp*.55}px Poppins`;c.fillText('OFF',sx+w1+2,tb-4)}
+  else{c.font=`800 ${pp}px Poppins`;const t='₹'+money(p.sp);const w1=c.measureText(t).width;const tw=Math.max(56,w1+13),th=6.5*1.1+pp*1.05+7;
+    tag(tw,th);c.fillStyle='#FFE24A';c.textAlign='center';c.textBaseline='alphabetic';c.font='700 6.5px Poppins';c.fillText('Selling Price',x+w-tw/2,tb-th+9);c.fillStyle='#fff';c.font=`800 ${pp}px Poppins`;c.fillText(t,x+w-tw/2,tb-4)}
   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#1A1A1A';c.font=`600 ${np}px Poppins`;let ty=y+h-6-nmH+3+np;lines.forEach(l=>{c.fillText(l,x+7,ty);ty+=np*1.22});
   if(p.size){c.fillStyle='#035C40';c.font=`700 ${np}px Poppins`;let s=p.size;while(s.length>3&&c.measureText(s).width>w-14)s=s.slice(0,-1);c.fillText(s,x+7,ty)}
 }
+
 function grid(c,items,x,y,w,ch,cols=5,gap=8){const cw=(w-(cols-1)*gap)/cols;items.forEach((p,i)=>card(c,x+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(ch+gap),cw,ch,p));return Math.ceil(items.length/cols)*(ch+gap)-gap}
 
 function tiers(){return ['#t1','#t2','#t3'].map(s=>{const v=$(s).value.trim();const m=/^(\d+)\s*[-–to]+\s*(\d+)$/.exec(v);if(m)return{lo:m[1],hi:m[2]};const p=/^(\d+)\s*\+?$/.exec(v);return p?{lo:p[1],hi:null}:null}).filter(Boolean)}
@@ -339,12 +342,21 @@ function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.
     el.append(li)})}
 function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Send a multiple of 5 so the last row is full.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). For no empty tiles on page 2, keep its staples+food and its non-food counts each a multiple of 5.`}
 
+function paintBg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FFD84D');g.addColorStop(.55,'#FFC21A');g.addColorStop(1,'#FFAE00');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.10;c.fillStyle='#FFFFFF';for(let i=0;i<14;i++){const a=Math.PI/2+(i-6.5)*.16;c.beginPath();c.moveTo(W/2,380);c.lineTo(W/2+Math.cos(a-.035)*1400,380+Math.sin(a-.035)*1400);c.lineTo(W/2+Math.cos(a+.035)*1400,380+Math.sin(a+.035)*1400);c.fill()}c.restore();
+  const hg=c.createRadialGradient(W/2,620,30,W/2,620,520);hg.addColorStop(0,'rgba(255,248,210,.55)');hg.addColorStop(1,'rgba(255,248,210,0)');c.fillStyle=hg;c.fillRect(0,0,W,H);
+  c.save();c.fillStyle='rgba(214,120,0,.22)';for(let yy=0;yy<H;yy+=14)for(let xx=0;xx<W;xx+=14){const d=Math.min(xx,W-xx)/W;const s=Math.max(0,1.9-d*14);if(s>.2){c.beginPath();c.arc(xx+(yy/14%2)*7,yy,s,0,7);c.fill()}}c.restore();
+  motif(c,S.theme.motif,W,H,13,{all:true,tint:'rgba(150,80,0,.28)'})}
+function sectionTab(c,x,y,text,L,col){c.font=L.rf.replace('{px}',15);const tw=c.measureText(text).width+34,th=28;c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=5;c.shadowOffsetY=3;const g=c.createLinearGradient(0,y,0,y+th);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);c.fillStyle=g;rr(c,x,y,tw,th,14);c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;rr(c,x,y,tw,th,14);c.stroke();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(text,x+tw/2,y+th/2+1);c.textBaseline='alphabetic'}
+function panelBg(c,x,y,w,h,cols){c.save();c.shadowColor='rgba(80,40,0,.35)';c.shadowBlur=10;c.shadowOffsetY=4;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);c.fillStyle=g;rr(c,x,y,w,h,20);c.fill();c.restore();
+  c.save();rr(c,x,y,w,h,20);c.clip();c.fillStyle='rgba(255,255,255,.06)';for(let yy=y;yy<y+h;yy+=12)for(let xx=x;xx<x+w;xx+=12){c.beginPath();c.arc(xx+((yy-y)/12%2)*6,yy,1.4,0,7);c.fill()}c.restore();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;rr(c,x+3,y+3,w-6,h-6,18);c.stroke()}
 function drawPage(c,P,pg){
   const L=P.L,T=S.theme,lines=[$('#'+(STATE_LANG(P.state)==='bn'?'bn1':'hi1')).value||T[STATE_LANG(P.state)][0],$('#'+(STATE_LANG(P.state)==='bn'?'bn2':'hi2')).value||T[STATE_LANG(P.state)][1]];
   c.fillStyle='#fff';c.fillRect(0,0,W,H);
   if(pg.kind==='front'||pg.kind==='single'){
     const one=pg.kind==='single';const hh=one?340:470;
-    c.fillStyle='#FFC400';c.fillRect(0,0,W,H);JUNCTION_SCENES.draw(c,T.id,hh);
+    paintBg(c);JUNCTION_SCENES.draw(c,T.id,hh);
     const sy=one?30:46;stripes(c,sy);const lw=one?250:300,lh=lw*202/1080;c.drawImage(S.logo,W/2-lw/2,sy+27-lh/2,lw,lh);
     headline(c,L,one?82:108,one?.8:1);
     banner(c,one?318:398,one?102:170,lines,L,!one);
@@ -352,12 +364,12 @@ function drawPage(c,P,pg){
     if(P.gift)giftBlock(c,L,one?1123-14-186:pg.top+2*126+8+20,one?186:232,one);
     else foot(c,L,H-14,'#4A3A00');
   }else{
-    c.fillStyle='#FFC400';c.fillRect(0,0,W,H);motif(c,T.motif,W,H,11,{all:true,tint:'rgba(3,92,64,.55)'});
+    paintBg(c);
     const strip=(sy,sh,seed)=>{c.save();c.translate(0,sy);heroBg(c,sh);c.beginPath();c.rect(0,0,W,sh);c.clip();c.scale(.5,.5);motif(c,T.motif,W*2,sh*2,seed,{all:true});c.restore()};strip(0,46,5);strip(H-34,34,9);
     const stxt=L.line1+'  Wholesale Rates  ·  '+L.pill;c.font=L.pf.replace('30px','20px');c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#023B28';c.strokeText(stxt,W/2,24);c.fillStyle='#FFFFFF';c.fillText(stxt,W/2,24);c.textBaseline='alphabetic';
     let y=58;const ch=pg.h;
-    const panel=(items,rows,bg,label)=>{const ph=24+rows*ch+(rows-1)*8;c.fillStyle=bg;rr(c,12,y,770,ph,18);c.fill();grid(c,items,24,y+12,746,ch);y+=ph+16};
-    if(pg.rg)panel(pg.g,pg.rg,'#035C40');if(pg.ry)panel(pg.y,pg.ry,'#FFD23F');
+    const panel=(items,rows,cols,label,tcol)=>{const ph=24+rows*ch+(rows-1)*8;panelBg(c,12,y,770,ph,cols);grid(c,items,24,y+12,746,ch);sectionTab(c,30,y-13,label,L,tcol);y+=ph+16};
+    if(pg.rg)panel(pg.g,pg.rg,['#0A7A55','#023F2B'],L.sec[0],['#F2382C','#B8120B']);if(pg.ry)panel(pg.y,pg.ry,['#FF8F1F','#D95F00'],L.sec[1],['#0A7A55','#023F2B']);
     if(pg.special.length){const ph=24+ch;c.fillStyle=T.bandBg;rr(c,12,y,770,ph,18);c.fill();c.fillStyle='#fff';c.font='40px Anton';c.textAlign='left';c.textBaseline='middle';wrap(c,T.band,150,2).forEach((l,k,a)=>c.fillText(l,28,y+ph/2+(k-(a.length-1)/2)*42));const n=pg.special.length;grid(c,pg.special,190,y+12,780-190-12+12-12,ch,n)}
     c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#023B28';c.font="600 12px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';c.strokeText(L.foot,W/2,H-12);c.restore();foot(c,L,H-12,'#FFFFFF');
   }
