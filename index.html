@@ -7,87 +7,122 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@700;800&family=Hind+Siliguri:wght@600;700&family=Baloo+2:wght@700;800&family=Baloo+Da+2:wght@700;800&family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
 <style>
-/* VOICE: a print shop's job ticket — plain, quick, confident.
-   IDEA: the leaflet itself is the hero; controls read like a work order.
-   PICTURE: the live leaflet preview, large, on the right.
-   COLOUR and TYPE: Junction green #035C40, yellow #FFC400, red tags #E2231A; Poppins.
-   LAYOUT: controls column left, preview right; stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#F3F6F4,#0B1512);--card:light-dark(#FFFFFF,#13211C);--ink:light-dark(#0C1815,#E7F3EC);--muted:light-dark(#4A5A60,#9FB6AB);--line:light-dark(#D5DFE5,#24392F);--g:#035C40;--y:#FFC400;--r:#E2231A}
+/* VOICE: a calm, confident print desk. IDEA: the leaflet is the hero; controls are a short guided checklist.
+   COLOUR: Junction green #035C40 with warm yellow #FFC400 used only for the one primary download; neutral warm-grey desk.
+   TYPE: Poppins. LAYOUT: sticky top bar, guided steps left, large preview desk right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#EEF2EE,#0A1310);--card:light-dark(#FFFFFF,#121E1A);--ink:light-dark(#0D1B16,#E8F3EC);--muted:light-dark(#5B6B66,#9DB3A8);--line:light-dark(#DCE5DF,#22352C);--soft:light-dark(#F5F8F5,#0F1915);--desk:light-dark(#E3E9E4,#070D0B);--g:#035C40;--g2:#06805A;--gd:#023B28;--y:#FFC400;--r:#D92D20;--amber:light-dark(#8A5A00,#F5C046);--okc:light-dark(#0B6B3A,#5FD39A);--sh:0 1px 2px rgba(10,30,22,.06),0 6px 20px rgba(10,30,22,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--g);color:#fff;padding:18px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header img{height:34px}
-header h1{margin:0;font-size:22px;font-weight:700;line-height:1.1}
-header p{margin:0;font-size:13px;opacity:.85;flex-basis:100%}
-main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;padding:20px max(3vw,14px);max-width:1500px;margin:0 auto}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-.step h2{margin:0 0 10px;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center}
-.step h2 b{background:var(--g);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
-.drop{border:2px dashed var(--line);border-radius:8px;padding:18px;text-align:center;cursor:pointer}
-.drop.on{border-color:var(--g);background:light-dark(#ECF8F2,#0C3327)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(100deg,var(--gd),var(--g) 55%,var(--g2));color:#fff;padding:0 max(3vw,16px);height:64px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 14px rgba(2,40,28,.28)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF8F1F 0 33.3%,#FFC400 33.3% 66.6%,#2FB36B 66.6%)}
+header img{height:30px;flex:none}
+header .sep{width:1px;height:26px;background:rgba(255,255,255,.3);flex:none}
+header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+header p{margin:0 0 0 auto;font-size:12.5px;opacity:.86;text-align:right;line-height:1.35;max-width:520px}
+@media(max-width:760px){header p{display:none}}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;padding:22px max(3vw,14px) 40px;max-width:1560px;margin:0 auto;align-items:start}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.step h2{margin:0 0 12px;font-size:15.5px;font-weight:700;display:flex;gap:10px;align-items:center;letter-spacing:.1px}
+.step h2 b{background:linear-gradient(140deg,var(--g2),var(--gd));color:#fff;border-radius:9px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;flex:none;box-shadow:0 2px 6px rgba(3,92,64,.35)}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.drop{border:1.5px dashed light-dark(#A9C3B6,#35594A);border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;background:var(--soft);font-weight:600;transition:border-color .15s,background .15s,transform .15s}
+.drop::before{content:"";display:block;width:42px;height:42px;margin:0 auto 8px;border-radius:12px;background:var(--g) center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}
+.drop:hover,.drop.on{border-color:var(--g);background:light-dark(#E8F6EF,#0C2E23)}
+.drop .mini{font-weight:500}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,select,input[type=text],input[type=number],textarea{font:inherit;font-size:15px}
-button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
-button.acc{background:var(--y);color:#2A2200;border-color:#E0AC00;font-weight:700}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.theme:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+button,select,input[type=text],input[type=number],textarea{font:inherit;font-size:14.5px}
+button{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+button:hover:not(:disabled){border-color:light-dark(#9FBBAD,#3C6252);background:var(--soft)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.pri{background:linear-gradient(180deg,var(--g2),var(--g));color:#fff;border-color:var(--g);box-shadow:0 3px 10px rgba(3,92,64,.28)}
+button.pri:hover:not(:disabled){background:linear-gradient(180deg,#07906A,#04694A);border-color:var(--g)}
+button.acc{background:linear-gradient(180deg,#FFD23D,var(--y));color:#2A2200;border-color:#E0AC00;font-weight:700;box-shadow:0 3px 10px rgba(224,172,0,.3)}
+button.acc:hover:not(:disabled){background:linear-gradient(180deg,#FFDA5C,#FFC91A);border-color:#E0AC00}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.theme:focus-visible,.drop:focus-visible{outline:2.5px solid var(--g2);outline-offset:2px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
-.chip small{opacity:.8;margin-left:4px}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
-.theme{border:2px solid var(--line);border-radius:8px;padding:0;background:var(--card);cursor:pointer;text-align:left;min-height:0;overflow:hidden;color:var(--ink)}
-.theme[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
-.theme canvas{display:block;width:100%;height:56px}
-.theme span{display:block;padding:5px 7px 6px;font-size:12px;line-height:1.25;font-weight:600}
-.theme span i{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:11px}
-label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
-select,input[type=text],input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);color:var(--ink);font-size:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
+.chip small{font-weight:500;font-size:11px;opacity:.75;margin:0}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 3px 10px rgba(3,92,64,.25)}
+.chip[aria-pressed=true]:hover{background:var(--g2);border-color:var(--g2)}
+.tabs .chip{flex-direction:row;min-height:40px;border-radius:999px;padding:6px 16px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:940px){.themes{max-height:380px;overflow:auto;padding:3px;margin:-3px}}
+.theme{position:relative;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--card);cursor:pointer;text-align:left;min-height:0;overflow:hidden;color:var(--ink);font-weight:600}
+.theme:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh)}
+.theme[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 2.5px var(--g)}
+.theme[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--y);color:#2A2200;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.theme img,.theme canvas{display:block;width:100%;aspect-ratio:36/22;object-fit:cover;height:auto;background:var(--g)}
+.theme span{display:block;padding:7px 9px 8px;font-size:12px;line-height:1.25;font-weight:600}
+.theme span i{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:11px;margin-top:1px}
+label{font-size:12.5px;font-weight:600;display:block;margin:12px 0 5px;color:var(--muted);letter-spacing:.2px}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--soft);color:var(--ink);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{flex:1;border:0;border-radius:0;min-height:42px}
-.seg button[aria-pressed=true]{background:var(--g);color:#fff}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:12px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;border-radius:9px;min-height:38px;background:transparent;font-size:13.5px;padding:0 8px;box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:0 2px 6px rgba(3,92,64,.3)}
+.cta{position:sticky;bottom:10px;z-index:5;border-color:light-dark(#BFD6CA,#2C4A3D);box-shadow:0 -2px 10px rgba(10,30,22,.06),0 10px 30px rgba(10,30,22,.18);padding:14px 16px}
+.cta h2{display:none}
+.cta .status{margin-top:8px}
+#issues ul{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cta .row button{flex:1 1 150px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+@media(min-width:941px){.panel{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;padding:2px 6px 0 2px;margin:-2px -6px 0 -2px;scrollbar-width:thin}.panel .cta{bottom:0;margin-bottom:0}}
+.stagebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stagebar h2{margin:0;font-size:15.5px;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+#stateActions{gap:8px}
+#stateActions button{min-height:40px;font-size:13.5px;padding:0 14px}
+#stateActions:empty,.tabs:empty{display:none}
+.pages{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:22px;background:var(--desk);border-radius:14px;scrollbar-width:thin;background-image:radial-gradient(light-dark(rgba(3,92,64,.10),rgba(255,255,255,.05)) 1px,transparent 1px);background-size:16px 16px}
 .pages figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
-.pages canvas{display:block;width:min(420px,78vw);height:auto;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:2px;background:#fff}
-.pages figcaption{font-size:12px;color:var(--muted);margin-top:4px}
-.empty{padding:60px 20px;text-align:center;color:var(--muted)}
-.issues{margin-top:12px;font-size:13px}
-.issues li{margin:3px 0}
-.issues .bad{color:var(--r);font-weight:600}
-.issues .warn{color:#9A6700;font-weight:600}
-.ok{color:#1E7B2C;font-weight:600}
-.status{font-size:13px;min-height:20px;margin-top:8px}
-textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card);color:var(--ink)}
-details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px}
+.pages canvas{display:block;width:min(430px,78vw);height:auto;box-shadow:0 1px 2px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.28);border-radius:3px;background:#fff}
+.pages figcaption{font-size:12px;color:var(--ink);margin-top:10px;font-weight:600;display:inline-block;background:var(--card);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.empty{flex:1;padding:70px 20px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.empty::before{content:"";display:block;width:74px;height:98px;margin:0 auto 18px;border-radius:6px;background:linear-gradient(var(--g) 0 38%,#FFC400 38% 44%,var(--card) 44%);box-shadow:0 10px 24px rgba(0,0,0,.18);transform:rotate(-4deg)}
+.issues{margin-top:12px;font-size:12.8px}
+.issues>div{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700!important;margin:14px 0 6px}
+.issues ul,ul.issues{list-style:none;margin:0;padding:0!important;display:grid;gap:6px}
+.issues li{margin:0;padding:8px 10px 8px 12px;border-radius:10px;border-left:4px solid var(--line);background:var(--soft);line-height:1.45;font-weight:500;color:var(--ink)}
+.issues li.ok{border-left-color:#1FA463}
+.issues li.warn{border-left-color:#F2A900;background:light-dark(#FFF8E6,#2A2208)}
+.issues li.bad{border-left-color:var(--r);background:light-dark(#FDECEA,#2D1210)}
+.issues span.bad{color:var(--r);font-weight:600}
+.ok{color:var(--ink)}
+span.ok,p.ok{color:var(--okc);font-weight:600}
+.status{font-size:13px;min-height:20px;margin-top:10px;font-weight:600;color:var(--okc)}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:11px;padding:8px;background:var(--soft);color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:8px}
+details summary{cursor:pointer;font-weight:600;font-size:13px;min-height:32px;color:var(--g2);display:flex;align-items:center}
 .mini{font-size:12px;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
 input[type=file]{font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
   <img src="lib/logo.png" alt="Junction">
+  <span class="sep"></span>
   <h1>Leaflet Studio</h1>
-  <p>Upload the offer sheet, pick states and a theme, and download print-ready leaflets. West Bengal comes out in Bengali; CG, BR and JH in Hindi.</p>
+  <p>Upload the offer sheet, pick states and a theme, download print-ready leaflets.<br>West Bengal prints in Bengali; CG, BR and JH in Hindi.</p>
 </header>
 <main>
-<section aria-label="Settings">
+<section class="panel" aria-label="Settings">
   <div class="step">
     <h2><b>1</b>Offer sheet (CSV)</h2>
-    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload CSV">Drop the CSV here, or click to choose<br><span class="mini">Export the category sheet as CSV (File › Download › .csv)</span></div>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload CSV">Drop the offer sheet here, or click to choose<br><span class="mini">Export the category sheet as CSV (File › Download › .csv)</span></div>
     <input type="file" id="file" accept=".csv,text/csv" hidden>
     <div class="row" style="margin-top:10px">
-      <button id="sample">Try the Dec 2026 sheet</button>
-      <button id="tpl">Download CSV template</button>
+      <button id="sample">Try the sample sheet</button>
+      <button id="tpl">CSV template</button>
     </div>
-    <ul class="issues" id="preCheck" style="margin:8px 0 0;padding-left:18px"></ul>
+    <ul class="issues" id="preCheck" style="margin:10px 0 0"></ul>
     <p class="hint" id="csvInfo">Columns: State, Item Code, item_name, MRP, SP, Disc%, Type (“% Off” or “Fixed SP”). Optional: Section (special), Front (Y).</p>
   </div>
 
@@ -125,22 +160,22 @@ input[type=file]{font-size:13px}
     </div>
   </div>
 
-  <div class="step">
+  <div class="step cta">
     <h2><b>5</b>Make leaflets</h2>
     <div class="row">
       <button class="pri" id="go" disabled>Build preview</button>
       <button class="acc" id="dlAll" disabled>Download all (.zip)</button>
     </div>
     <div class="status" id="status" aria-live="polite"></div>
-    <div class="issues" id="issues"></div>
   </div>
 </section>
 
 <section class="stage" aria-label="Preview">
-  <div class="tabs" id="tabs"></div>
-  <div class="row" id="stateActions" style="margin-bottom:10px"></div>
-  <div class="pages" id="pages"><div class="empty">Your leaflet preview appears here.<br>Load a sheet, pick states and a theme, then press “Build preview”.</div></div>
-  <p class="mini" style="margin-top:10px">PDFs are built at 300 dpi for print. Product photos come from Mirror (SKUs sold in the last 120 days, refreshed Nov 2026). A SKU without a photo shows a warning with an “Add photo” button.</p>
+  <div class="stagebar"><h2>Preview</h2><div class="tabs" id="tabs"></div></div>
+  <div class="row" id="stateActions" style="margin-bottom:12px"></div>
+  <div class="pages" id="pages"><div class="empty"><b>Your leaflet appears here</b>Load a sheet, pick states and a theme, then press “Build preview”.</div></div>
+  <div class="issues" id="issues"></div>
+  <p class="foot">PDFs are built at 300 dpi for print. Product photos come from Mirror (SKUs sold in the last 120 days, refreshed Nov 2026). A SKU without a photo shows a warning with an “Add photo” button.</p>
 </section>
 </main>
 
@@ -361,16 +396,16 @@ function plan(state,gift){
     P.space={frontCap:cap,front:front.length,g:g.length,y:y.length,gAll:G.length,yAll:Y.length,gNext:nxt(G.length,best.a),yNext:nxt(Y.length,best.b),rows:best.rows,free:R-best.rows,big:main.filter(BIG).length};
   }
   return P}
-function spaceText(P){const s=P.space,v=P.gift?'with gift':'without gift',nm=STATE_NAME[P.state]||P.state,sk=P.dropped.length;
-  if(S.pages===1){return [`${nm} · ${v}: ${s.used} of ${P.total} SKUs shown, every tile filled.`+(sk?` ${sk} lower-priority SKU(s) skipped.`:'')+(s.next>0?` Add ${s.next} more SKU(s) to open one more row.`:''),sk?'warn':'ok']}
-  const shown=s.front+s.g+s.y;const big=s.big?(s.big>s.frontCap?`${s.frontCap} of the ${s.big} SKUs at 50% OFF+ fill page 1, the rest go into their category on page 2`:`all ${s.big} SKUs at 50% OFF+ are on page 1`):'no 50% OFF items in this list';
-  const tips=[];if(s.free>0){if(s.gAll>s.g)tips.push(`add ${s.gNext} staple/food SKU(s)`);if(s.yAll>s.y)tips.push(`add ${s.yNext} non-food SKU(s)`)}
-  return [`${nm} · ${v}: ${shown} of ${P.total} SKUs shown, every tile filled (page 1: ${s.front}, page 2: ${s.g} staples/food + ${s.y} non-food).`+(sk?` ${sk} lower-priority SKU(s) skipped to keep full rows.`:'')+(tips.length&&sk?` To show them: ${tips.join(' or ')} for one more full row.`:'')+` ${big}.`,sk?'warn':'ok']}
+function spaceText(P){const s=P.space,v=P.gift?'With gift':'Without gift',sk=P.dropped.length;
+  const skip=sk?` Skipped ${sk}: ${P.dropped.map(p=>p.title).slice(0,6).join(', ')}${sk>6?'…':''}.`:'';
+  if(S.pages===1)return [`${v}: ${s.used} of ${P.total} SKUs shown, every tile filled.`+skip+(sk&&s.next>0?` Add ${s.next} more for one more row.`:''),sk?'warn':'ok'];
+  const shown=s.front+s.g+s.y;const tips=[];if(s.free>0){if(s.gAll>s.g)tips.push(`${s.gNext} staple/food`);if(s.yAll>s.y)tips.push(`${s.yNext} non-food`)}
+  const big=s.big>s.frontCap?` ${s.big-s.frontCap} of the 50% OFF items sit on page 2.`:'';
+  return [`${v}: ${shown} of ${P.total} SKUs shown, every tile filled (page 1: ${s.front} · page 2: ${s.g} staples/food + ${s.y} non-food).`+skip+(tips.length&&sk?` Add ${tips.join(' or ')} SKU(s) to open one more full row.`:'')+big,sk?'warn':'ok']}
 function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.states.length)return;const c=CAP[S.pages];
-  S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;const li=document.createElement('li');const nm=STATE_NAME[st]||st;
-    if(n>c.nogift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. The page holds up to ${c.gift} with gift and ${c.nogift} without, so the lowest-priority ${n-c.gift} or more will be skipped.`}
-    else{li.className='ok';li.textContent=`${nm}: ${n} SKUs. Only full rows are printed; any extra SKUs that do not fill a row are skipped and listed after “Build preview”.`}
-    el.append(li)})}
+  const add=(cls,t)=>{const li=document.createElement('li');li.className=cls;li.textContent=t;el.append(li)};let over=0;
+  S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;if(n>c.nogift){over++;add('warn',`${STATE_NAME[st]||st}: ${n} SKUs is more than the page holds (${c.gift} with gift, ${c.nogift} without). The lowest-priority extras will be skipped.`)}});
+  if(!over)add('ok','Fits. Only full rows are printed; any extra SKUs are skipped and listed under the preview.')}
 function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box (4 rows of 5), ${c.nogift} without (5 rows of 5). Only full rows are printed.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + up to 48 on page 2), ${c.nogift} without (15 + 48). Page 2 prints full rows of 5 or 6 only; extra SKUs are skipped, 50% OFF items last.`}
 
 async function loadArt(th){if(!th.art||S.art[th.id])return S.art[th.id];const ld=n=>fetch(`lib/themes/${th.id}_${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b));try{S.art[th.id]={hero:await ld('hero'),page:await ld('page')}}catch(e){S.art[th.id]=null}return S.art[th.id]}
@@ -423,8 +458,8 @@ function drawPage(c,P,pg){
 }
 
 /* ---------- UI ---------- */
-function renderThemes(){$('#themes').innerHTML=THEMES.map((t,i)=>`<button class="theme" data-i="${i}" aria-pressed="${t===S.theme}"><canvas width="236" height="112"></canvas><span>${esc(t.name)}<i>${esc(t.when)}</i></span></button>`).join('');
-  document.querySelectorAll('.theme').forEach(b=>{const t=THEMES[+b.dataset.i];const cv=b.querySelector('canvas');const c=cv.getContext('2d');c.scale(236/W,112/220);JUNCTION_SCENES.draw(c,t.id,300);c.fillStyle='#FFC400';c.fillRect(0,170,W,60);c.font="800 48px 'Baloo 2'";c.textAlign='center';c.fillStyle='#C8102E';c.fillText(t.hi[0],W/2,212);
+function renderThemes(){$('#themes').innerHTML=THEMES.map((t,i)=>`<button class="theme" data-i="${i}" aria-pressed="${t===S.theme}"><img src="lib/themes/${t.id}_thumb.webp" alt="" loading="lazy"><span>${esc(t.name)}<i>${esc(t.when)}</i></span></button>`).join('');
+  document.querySelectorAll('.theme').forEach(b=>{const t=THEMES[+b.dataset.i];
     b.onclick=()=>{S.theme=t;setLines();renderThemes();if(Object.keys(S.built).length)build()}})}
 function setLines(){$('#hi1').value=S.theme.hi[0];$('#hi2').value=S.theme.hi[1];$('#bn1').value=S.theme.bn[0];$('#bn2').value=S.theme.bn[1]}
 function renderStates(){const el=$('#states');if(!S.states.length){el.innerHTML='<span class="mini">Load a sheet to see its states.</span>';return}
@@ -438,8 +473,8 @@ async function useText(text,label){try{const {rows,bad}=loadRows(text);S.rows=ro
   if(bad.length||unknown.size){const m=document.createElement('div');m.className='bad';m.style.color='var(--r)';m.textContent=(bad.length?`${bad.length} row(s) have no price or discount: ${bad.slice(0,6).join(', ')}. `:'')+(unknown.size?`${unknown.size} item code(s) not in the photo library: ${[...unknown].slice(0,8).join(', ')}${unknown.size>8?'…':''}. Add a Category column (Staples / Food / Non-food) or photos for them below.`:'');$('#csvInfo').append(m)}
   renderStates();preCheck();$('#go').disabled=!S.sel.size;status('Sheet loaded. Pick states and a theme, then build.')}catch(e){status(e.message)}}
 
-function issues(){const box=$('#issues');box.innerHTML='';const h=document.createElement('div');h.style.fontWeight='700';h.textContent='Space check';box.append(h);const sp=document.createElement('ul');
-  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{const [txt,cls]=spaceText(P);const li=document.createElement('li');li.className=cls;li.textContent=txt;sp.append(li);if(P.dropped.length){const d=document.createElement('li');d.className='warn';d.textContent='Skipped: '+P.dropped.map(p=>p.title).slice(0,8).join(', ')+(P.dropped.length>8?'…':'');sp.append(d)}}));box.append(sp);
+function issues(){const box=$('#issues');box.innerHTML='';const B=S.built[S.tab];if(!B)return;const h=document.createElement('div');h.textContent='Space check · '+(STATE_NAME[S.tab]||S.tab);box.append(h);const sp=document.createElement('ul');
+  B.plans.forEach(P=>{const [txt,cls]=spaceText(P);const li=document.createElement('li');li.className=cls;li.textContent=txt;sp.append(li)});box.append(sp);
   const ul=document.createElement('ul');
   const miss=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).filter(r=>!S.user[r.code]&&S.imgs[r.code]===null).map(r=>r.code))];
   miss.forEach(code=>{const r=S.rows.find(x=>x.code===code);const li=document.createElement('li');li.innerHTML='<span class="bad"></span> <label style="display:inline;font-weight:600;color:var(--g);cursor:pointer">Add photo<input type="file" accept="image/*" hidden></label>';li.querySelector('span').textContent=`No photo: ${code} ${r.title}`;li.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.user[code]=await createImageBitmap(f);build()};ul.append(li)});
@@ -453,7 +488,7 @@ async function build(){
   const states=[...S.sel].sort();S.built={};
   for(const st of states){const vs=S.gift==='both'?[true,false]:[S.gift==='gift'];const plans=vs.map(g=>plan(st,g));plans.forEach(P=>P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>p.img=S.user[p.code]||S.imgs[p.code]))));S.built[st]={plans}}
   if(!S.tab||!S.built[S.tab])S.tab=states[0];renderTabs();issues();$('#go').disabled=false;$('#dlAll').disabled=!dl;status(`Built ${states.length} state(s). Check the preview, then download.`)}
-function renderTabs(){const t=$('#tabs');t.innerHTML='';Object.keys(S.built).forEach(st=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',st===S.tab);b.textContent=STATE_NAME[st]||st;b.onclick=()=>{S.tab=st;renderTabs()};t.append(b)});showState(S.tab)}
+function renderTabs(){const t=$('#tabs');t.innerHTML='';Object.keys(S.built).forEach(st=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',st===S.tab);b.textContent=STATE_NAME[st]||st;b.onclick=()=>{S.tab=st;renderTabs();issues()};t.append(b)});showState(S.tab)}
 function showState(st){const B=S.built[st];const pages=$('#pages');pages.innerHTML='';const acts=$('#stateActions');acts.innerHTML='';
   B.plans.forEach(P=>{P.pages.forEach((pg,i)=>{const f=document.createElement('figure');const cv=document.createElement('canvas');const k=2*Math.min(420,innerWidth*.78)/W;cv.width=Math.round(W*k);cv.height=Math.round(H*k);const c=cv.getContext('2d');c.scale(k,k);drawPage(c,P,pg);const cap=document.createElement('figcaption');cap.textContent=`${P.gift?'With gift':'Without gift'} · page ${i+1} of ${P.pages.length}`;f.append(cv,cap);pages.append(f)});
     if(dl){const b=document.createElement('button');b.className='pri';b.textContent=`Download ${st} ${P.gift?'with gift':'without gift'} (.pdf)`;b.onclick=async()=>{b.disabled=true;status('Making the print PDF…');try{const blob=await pdfFor(P);await dl.save({filename:fname(P),data:blob});status('Saved '+fname(P))}catch(e){status(e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e.message||e.code))}b.disabled=false};acts.append(b)}})}
