@@ -62,6 +62,7 @@ select,input[type=text],input[type=number]{width:100%;min-height:44px;border:1px
 .issues{margin-top:12px;font-size:13px}
 .issues li{margin:3px 0}
 .issues .bad{color:var(--r);font-weight:600}
+.issues .warn{color:#9A6700;font-weight:600}
 .ok{color:#1E7B2C;font-weight:600}
 .status{font-size:13px;min-height:20px;margin-top:8px}
 textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card);color:var(--ink)}
@@ -86,6 +87,7 @@ input[type=file]{font-size:13px}
       <button id="sample">Try the Dec 2026 sheet</button>
       <button id="tpl">Download CSV template</button>
     </div>
+    <ul class="issues" id="preCheck" style="margin:8px 0 0;padding-left:18px"></ul>
     <p class="hint" id="csvInfo">Columns: State, Item Code, item_name, MRP, SP, Disc%, Type (“% Off” or “Fixed SP”). Optional: Section (special), Front (Y).</p>
   </div>
 
@@ -113,6 +115,7 @@ input[type=file]{font-size:13px}
       <div><label>Pages</label><div class="seg" id="pagesSeg"><button data-v="1">1 page</button><button data-v="2" aria-pressed="true">2 pages</button></div></div>
       <div><label for="size">Paper size</label><select id="size"><option value="a4">A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="a3">A3 (297×420 mm)</option></select></div>
     </div>
+    <p class="hint" id="capNote"></p>
     <label>Gift offer</label>
     <div class="seg" id="giftSeg"><button data-v="both" aria-pressed="true">Both versions</button><button data-v="gift">With gift</button><button data-v="nogift">Without gift</button></div>
     <div class="grid3" style="margin-top:8px">
@@ -287,27 +290,54 @@ function giftBlock(c,L,top,ht,compact){
 function foot(c,L,y,col){c.font="500 11px Mukta, 'Hind Siliguri', sans-serif";c.fillStyle=col;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(L.foot,W/2,y)}
 
 /* ---------- layout ---------- */
-const ORDER=p=>[p.m,p.catName,p.seq];
-const cmp=(a,b)=>{const x=ORDER(a),y=ORDER(b);for(let i=0;i<3;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
+const BIG=p=>p.off&&p.disc>=50;
+const GRP=p=>p.m===0?(/loose/i.test(p.title)?0:1):p.m===1?2:3;
+const ORDER=p=>[BIG(p)?0:1,GRP(p),p.catName,p.seq];
+const cmp=(a,b)=>{const x=ORDER(a),y=ORDER(b);for(let i=0;i<4;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
+const CAP={1:{gift:20,nogift:25},2:{gift:55,nogift:60}};
 function plan(state,gift){
   const seen=new Set();const items=S.rows.filter(r=>r.state===state&&!seen.has(r.code)&&seen.add(r.code)).map(r=>{const it=S.cat.items[r.code];const hint=r.catHint;const m=it?it[0]:/stap/.test(hint)?0:/non/.test(hint)?2:1;return {...r,m,catName:it?S.cat.cats[it[1]]:'zz',known:!!it}});
   const special=S.pages===2?items.filter(p=>p.special).slice(0,4):[];
   const main=items.filter(p=>!special.includes(p)).sort(cmp);
   const forced=main.filter(p=>p.front);
-  const P={state,gift,L:LANG[STATE_LANG(state)],dropped:[],pages:[]};
+  const P={state,gift,L:LANG[STATE_LANG(state)],dropped:[],pages:[],total:items.length,space:{}};
   if(S.pages===1){
     const top=420,bottom=gift?1123-14-196:1123-30,avail=bottom-top;let rows=Math.floor((avail+8)/(112+8));const cap=rows*5;
     let list=[...forced,...main.filter(p=>!forced.includes(p))];P.dropped=list.slice(cap);list=list.slice(0,cap).sort(cmp);rows=Math.max(1,Math.ceil(list.length/5));
     const ch=Math.min(170,Math.floor((avail-(rows-1)*8)/rows));P.pages.push({kind:'single',items:list,top,ch});
+    P.space={cap,used:list.length,empty:rows*5-list.length};
   }else{
     const cap=gift?10:15;const front=[...forced,...main.filter(p=>!forced.includes(p))].slice(0,cap).sort(cmp);
     let rest=main.filter(p=>!front.includes(p));
-    const fit=(rest)=>{const g=rest.filter(p=>p.m!==2),y=rest.filter(p=>p.m===2);const rg=Math.ceil(g.length/5),ry=Math.ceil(y.length/5);const rows=rg+ry+(special.length?1:0);const panels=(rg?1:0)+(ry?1:0)+(special.length?1:0);const avail=1123-58-44-panels*24-(panels-1)*16-(rows-panels)*8;return {g,y,rg,ry,h:Math.floor(Math.min(160,avail/Math.max(rows,1)))}};
+    const isY=p=>p.m===2&&!BIG(p);
+    const fit=(rest)=>{const g=rest.filter(p=>!isY(p)),y=rest.filter(isY);const rg=Math.ceil(g.length/5),ry=Math.ceil(y.length/5);const rows=rg+ry+(special.length?1:0);const panels=(rg?1:0)+(ry?1:0)+(special.length?1:0);const avail=1123-58-44-panels*24-(panels-1)*16-(rows-panels)*8;return {g,y,rg,ry,h:Math.floor(Math.min(160,avail/Math.max(rows,1)))}};
     let f=fit(rest);while(f.h<96&&rest.length){P.dropped.unshift(rest.pop());f=fit(rest)}
     P.pages.push({kind:'front',items:front,top:566,ch:gift?126:Math.floor((1123-566-40-16)/3)});
     P.pages.push({kind:'back',...f,special});
+    const ge=f.rg*5-f.g.length,ye=f.ry*5-f.y.length;
+    P.space={frontCap:cap,front:front.length,frontEmpty:cap-front.length,g:f.g.length,y:f.y.length,ge,ye,rows:f.rg+f.ry,big:main.filter(BIG).length};
   }
   return P}
+function spaceText(P){const s=P.space,v=P.gift?'with gift':'without gift',nm=STATE_NAME[P.state]||P.state;
+  if(S.pages===1){if(P.dropped.length)return [`${nm} · ${v}: ${P.total} SKUs but only ${s.cap} fit on 1 page. Remove ${P.dropped.length}.`,'bad'];
+    return s.empty?[`${nm} · ${v}: ${s.used} SKUs, ${s.empty} empty tile(s) in the last row. Add ${s.empty} more SKU(s) to fill it.`,'warn']:[`${nm} · ${v}: ${s.used} SKUs, every tile filled.`,'ok']}
+  const out=[];if(s.frontEmpty)out.push(`page 1 has ${s.frontEmpty} empty tile(s), add ${s.frontEmpty} SKU(s)`);
+  if(P.dropped.length)out.push(`${P.dropped.length} SKU(s) don't fit on page 2, remove them`);
+  const free=9-s.rows;
+  if(s.ge||s.ye){const add=[];if(s.ge)add.push(`${s.ge} staple/food`);if(s.ye)add.push(`${s.ye} non-food`);const rem=[];if(s.g%5)rem.push(`${s.g%5} staple/food`);if(s.y%5)rem.push(`${s.y%5} non-food`);
+    out.push(`page 2 has ${s.ge+s.ye} empty tile(s): add ${add.join(' + ')} SKU(s)`+(rem.length?`, or remove ${rem.join(' + ')}`:''))}
+  else if(!P.dropped.length&&free>0)out.push(`page 2 is full with room for ${free} more row(s) of 5`);
+  const big=s.big?(s.big>s.frontCap?`${s.frontCap} of the ${s.big} SKUs at 50% OFF+ fill page 1; the other ${s.big-s.frontCap} open page 2`:`all ${s.big} SKUs at 50% OFF+ are on page 1`):'no 50% OFF items in this list';
+  if(!out.length)return [`${nm} · ${v}: ${P.total} SKUs, every tile filled. ${big}.`,'ok'];
+  return [`${nm} · ${v}: ${P.total} SKUs. ${out.join('; ')}. ${big}.`,(s.ge||s.ye||s.frontEmpty)&&!P.dropped.length?'warn':'bad']}
+function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.states.length)return;const c=CAP[S.pages];
+  S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;const li=document.createElement('li');const nm=STATE_NAME[st]||st;
+    if(n>c.nogift){li.className='bad';li.textContent=`${nm}: ${n} SKUs, more than fits (max ${c.gift} with gift, ${c.nogift} without). Remove ${n-c.gift}.`}
+    else if(n>c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Fits without gift; with gift ${n-c.gift} won't fit.`}
+    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. ${c.gift-n} tile(s) will be empty with gift, ${c.nogift-n} without. Add SKUs to fill them; exact gaps show after “Build preview”.`}
+    else{li.className='ok';li.textContent=`${nm}: ${n} SKUs, exactly fills the gift version.`}
+    el.append(li)})}
+function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Send a multiple of 5 so the last row is full.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). For no empty tiles on page 2, keep its staples+food and its non-food counts each a multiple of 5.`}
 
 function drawPage(c,P,pg){
   const L=P.L,T=S.theme,lines=[$('#'+(STATE_LANG(P.state)==='bn'?'bn1':'hi1')).value||T[STATE_LANG(P.state)][0],$('#'+(STATE_LANG(P.state)==='bn'?'bn2':'hi2')).value||T[STATE_LANG(P.state)][1]];
@@ -315,7 +345,7 @@ function drawPage(c,P,pg){
   if(pg.kind==='front'||pg.kind==='single'){
     const one=pg.kind==='single';const hh=one?340:470;
     c.fillStyle='#FFC400';c.fillRect(0,0,W,H);JUNCTION_SCENES.draw(c,T.id,hh);
-    stripes(c,one?30:46);const lw=one?250:300,lh=lw*202/1080;c.drawImage(S.logo,W/2-lw/2,one?22:30,lw,lh);
+    const sy=one?30:46;stripes(c,sy);const lw=one?250:300,lh=lw*202/1080;c.drawImage(S.logo,W/2-lw/2,sy+27-lh/2,lw,lh);
     headline(c,L,one?82:108,one?.8:1);
     banner(c,one?318:398,one?102:170,lines,L,!one);
     grid(c,pg.items,24,pg.top,746,pg.ch);
@@ -347,13 +377,14 @@ async function useText(text,label){try{const {rows,bad}=loadRows(text);S.rows=ro
   const unknown=new Set(rows.filter(r=>!S.cat.items[r.code]).map(r=>r.code));
   $('#csvInfo').innerHTML='';const p=document.createElement('span');p.className='ok';p.textContent=`${label}: ${rows.length} rows, ${S.states.length} state(s).`;$('#csvInfo').append(p);
   if(bad.length||unknown.size){const m=document.createElement('div');m.className='bad';m.style.color='var(--r)';m.textContent=(bad.length?`${bad.length} row(s) have no price or discount: ${bad.slice(0,6).join(', ')}. `:'')+(unknown.size?`${unknown.size} item code(s) not in the photo library: ${[...unknown].slice(0,8).join(', ')}${unknown.size>8?'…':''}. Add a Category column (Staples / Food / Non-food) or photos for them below.`:'');$('#csvInfo').append(m)}
-  renderStates();$('#go').disabled=!S.sel.size;status('Sheet loaded. Pick states and a theme, then build.')}catch(e){status(e.message)}}
+  renderStates();preCheck();$('#go').disabled=!S.sel.size;status('Sheet loaded. Pick states and a theme, then build.')}catch(e){status(e.message)}}
 
-function issues(){const box=$('#issues');box.innerHTML='';const ul=document.createElement('ul');
-  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{if(P.dropped.length){const li=document.createElement('li');li.className='bad';li.textContent=`${P.state} ${P.gift?'with gift':'no gift'}: ${P.dropped.length} SKU(s) did not fit: ${P.dropped.map(p=>p.title).slice(0,5).join(', ')}${P.dropped.length>5?'…':''}`;ul.append(li)}}));
+function issues(){const box=$('#issues');box.innerHTML='';const h=document.createElement('div');h.style.fontWeight='700';h.textContent='Space check';box.append(h);const sp=document.createElement('ul');
+  Object.values(S.built).forEach(B=>B.plans.forEach(P=>{const [txt,cls]=spaceText(P);const li=document.createElement('li');li.className=cls;li.textContent=txt;sp.append(li);if(P.dropped.length){const d=document.createElement('li');d.className='bad';d.textContent='Left out: '+P.dropped.map(p=>p.title).slice(0,8).join(', ')+(P.dropped.length>8?'…':'');sp.append(d)}}));box.append(sp);
+  const ul=document.createElement('ul');
   const miss=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).filter(r=>!S.user[r.code]&&S.imgs[r.code]===null).map(r=>r.code))];
   miss.forEach(code=>{const r=S.rows.find(x=>x.code===code);const li=document.createElement('li');li.innerHTML='<span class="bad"></span> <label style="display:inline;font-weight:600;color:var(--g);cursor:pointer">Add photo<input type="file" accept="image/*" hidden></label>';li.querySelector('span').textContent=`No photo: ${code} ${r.title}`;li.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.user[code]=await createImageBitmap(f);build()};ul.append(li)});
-  if(!ul.children.length){const li=document.createElement('li');li.className='ok';li.textContent='All SKUs placed, all photos found.';ul.append(li)}box.append(ul)}
+  if(!ul.children.length){const li=document.createElement('li');li.className='ok';li.textContent='All photos found.';ul.append(li)}box.append(ul)}
 
 async function build(){
   if(!S.sel.size)return;$('#go').disabled=true;status('Loading fonts and photos…');
@@ -378,7 +409,7 @@ async function init(){
   status('Loading product library…');
   const [cat]=await Promise.all([fetch('lib/catalog.json').then(r=>r.json())]);S.cat=cat;
   const im=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});S.logo=await im('lib/logo.png');S.giftImg=await im('lib/gift.png');
-  setLines();renderThemes();seg('#pagesSeg','pages',()=>Object.keys(S.built).length&&build());seg('#giftSeg','gift',()=>Object.keys(S.built).length&&build());
+  setLines();renderThemes();seg('#pagesSeg','pages',()=>{capNote();preCheck();Object.keys(S.built).length&&build()});capNote();seg('#giftSeg','gift',()=>Object.keys(S.built).length&&build());
   $('#size').onchange=e=>{S.size=e.target.value;Object.keys(S.built).length&&renderTabs()};
   ['#hi1','#hi2','#bn1','#bn2','#t1','#t2','#t3'].forEach(s=>$(s).addEventListener('change',()=>Object.keys(S.built).length&&renderTabs()));
   const drop=$('#drop'),file=$('#file');drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')file.click()};
