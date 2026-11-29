@@ -334,7 +334,7 @@ function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.
   S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;const li=document.createElement('li');const nm=STATE_NAME[st]||st;
     if(n>c.nogift){li.className='bad';li.textContent=`${nm}: ${n} SKUs, more than fits (max ${c.gift} with gift, ${c.nogift} without). Remove ${n-c.gift}.`}
     else if(n>c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Fits without gift; with gift ${n-c.gift} won't fit.`}
-    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. ${c.gift-n} tile(s) will be empty with gift, ${c.nogift-n} without. Add SKUs to fill them; exact gaps show after “Build preview”.`}
+    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Room for ${c.gift-n} more with gift, ${c.nogift-n} more without. Exact empty tiles show after “Build preview”.`}
     else{li.className='ok';li.textContent=`${nm}: ${n} SKUs, exactly fills the gift version.`}
     el.append(li)})}
 function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Send a multiple of 5 so the last row is full.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). For no empty tiles on page 2, keep its staples+food and its non-food counts each a multiple of 5.`}
