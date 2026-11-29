@@ -333,7 +333,7 @@ const BIG=p=>p.off&&p.disc>=50;
 const GRP=p=>p.m===0?(/loose/i.test(p.title)?0:1):p.m===1?2:3;
 const ORDER=p=>[BIG(p)?0:1,GRP(p),p.catName,p.seq];
 const cmp=(a,b)=>{const x=ORDER(a),y=ORDER(b);for(let i=0;i<4;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0};
-const P2TOP=122,P2ROWS=8,FG1=190;const CAP={1:{gift:20,nogift:25},2:{gift:55,nogift:60}};
+const P2TOP=122,P2ROWS=8,FG1=190;const CAP={1:{gift:20,nogift:25},2:{gift:58,nogift:63}};
 function plan(state,gift){
   const seen=new Set();const items=S.rows.filter(r=>r.state===state&&!seen.has(r.code)&&seen.add(r.code)).map(r=>{const it=S.cat.items[r.code];const hint=r.catHint;const m=it?it[0]:/stap/.test(hint)?0:/non/.test(hint)?2:1;return {...r,m,catName:it?S.cat.cats[it[1]]:'zz',known:!!it}});
   const special=S.pages===2?items.filter(p=>p.special).slice(0,4):[];
@@ -368,12 +368,10 @@ function spaceText(P){const s=P.space,v=P.gift?'with gift':'without gift',nm=STA
   return [`${nm} · ${v}: ${shown} of ${P.total} SKUs shown, every tile filled (page 1: ${s.front}, page 2: ${s.g} staples/food + ${s.y} non-food).`+(sk?` ${sk} lower-priority SKU(s) skipped to keep full rows.`:'')+(tips.length&&sk?` To show them: ${tips.join(' or ')} for one more full row.`:'')+` ${big}.`,sk?'warn':'ok']}
 function preCheck(){const el=$('#preCheck');if(!el)return;el.innerHTML='';if(!S.states.length)return;const c=CAP[S.pages];
   S.states.forEach(st=>{const n=new Set(S.rows.filter(r=>r.state===st).map(r=>r.code)).size;const li=document.createElement('li');const nm=STATE_NAME[st]||st;
-    if(n>c.nogift){li.className='bad';li.textContent=`${nm}: ${n} SKUs, more than fits (max ${c.gift} with gift, ${c.nogift} without). Remove ${n-c.gift}.`}
-    else if(n>c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Fits without gift; with gift ${n-c.gift} won't fit.`}
-    else if(n<c.gift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. Room for ${c.gift-n} more with gift, ${c.nogift-n} more without. Tiles resize to fit whatever you send.`}
-    else{li.className='ok';li.textContent=`${nm}: ${n} SKUs, exactly fills the gift version.`}
+    if(n>c.nogift){li.className='warn';li.textContent=`${nm}: ${n} SKUs. The page holds up to ${c.gift} with gift and ${c.nogift} without, so the lowest-priority ${n-c.gift} or more will be skipped.`}
+    else{li.className='ok';li.textContent=`${nm}: ${n} SKUs. Only full rows are printed; any extra SKUs that do not fill a row are skipped and listed after “Build preview”.`}
     el.append(li)})}
-function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box, ${c.nogift} without. Tiles resize automatically, so there are no empty gaps.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + 45 on page 2), ${c.nogift} without (15 + 45). Tiles resize automatically to the number of SKUs, so there are no empty gaps.`}
+function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1 page holds ${c.gift} SKUs per state with the gift box (4 rows of 5), ${c.nogift} without (5 rows of 5). Only full rows are printed.`:`2 pages hold up to ${c.gift} SKUs per state with the gift box (10 on page 1 + up to 48 on page 2), ${c.nogift} without (15 + 48). Page 2 prints full rows of 5 or 6 only; extra SKUs are skipped, 50% OFF items last.`}
 
 async function loadArt(th){if(!th.art||S.art[th.id])return S.art[th.id];const ld=n=>fetch(`lib/themes/${th.id}_${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b));try{S.art[th.id]={hero:await ld('hero'),page:await ld('page')}}catch(e){S.art[th.id]=null}return S.art[th.id]}
 const ART=()=>S.art[S.theme.id]||null;
