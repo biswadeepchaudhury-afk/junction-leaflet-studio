@@ -158,6 +158,12 @@ input[type=file]{font-size:13px}
       <div><label for="t2">Tier 2 (₹)</label><input type="text" id="t2" value="4000-7999"></div>
       <div><label for="t3">Tier 3 (₹)</label><input type="text" id="t3" value="8000+"></div>
     </div>
+    <details style="margin-top:12px"><summary>Valid-till date and new store opening (optional)</summary>
+      <label for="validTill">Offer valid till</label><input type="text" id="validTill" placeholder="e.g. 31 Dec 2026" maxlength="24">
+      <label for="openDate">New store opening date</label><input type="text" id="openDate" placeholder="e.g. 05.12.2026" maxlength="24">
+      <label for="openAddr">Store address</label><input type="text" id="openAddr" placeholder="e.g. Junction, Main Road, near Bus Stand, Asansol" maxlength="110">
+      <p class="hint">Leave these empty for a normal leaflet. The valid-till date prints on every page. The opening band replaces the theme tagline on page 1.</p>
+    </details>
   </div>
 
   <div class="step cta">
@@ -284,7 +290,7 @@ function headline(c,L,top,s){
   const pg=c.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,'#13A06A');pg.addColorStop(.55,'#06713F');pg.addColorStop(1,'#045A33');c.fillStyle=pg;rr(c,px,py,pw,ph,26);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(L.pill,W/2,py+ph/2+2);
   c.restore()}
-function banner(c,top,ht,lines,L,big){c.save();c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();paintBody(c);c.restore();
+function banner(c,top,ht,lines,L,big){c.save();c.beginPath();c.moveTo(0,top+60);c.bezierCurveTo(120,top+60,170,top+10,260,top+18);c.bezierCurveTo(330,top+24,360,top,397,top);c.bezierCurveTo(434,top,464,top+24,534,top+18);c.bezierCurveTo(624,top+10,674,top+60,W,top+60);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();paintBody(c);c.restore();if(!lines)return;
   const a=big?44:30,b=big?26:19,y1=top+(big?48:28)+a*.9;
   outlined(c,lines[0],W/2,y1,L.bf.replace('{px}',a),'#FFFFFF',big?12:9);
   c.font=L.rf.replace('{px}',b);const tw=c.measureText(lines[1]).width+(big?48:34),th=b*1.55,tx=W/2-tw/2,ty=y1+(big?16:11);
@@ -364,6 +370,23 @@ function giftBlock(c,L,top,ht,compact){
   let ff=compact?10.5:12;c.font=`600 ${ff}px Mukta, 'Hind Siliguri', sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';while(c.measureText(L.gf).width>GW-8&&ff>8){ff-=.5;c.font=`600 ${ff}px Mukta, 'Hind Siliguri', sans-serif`}
   c.save();c.lineJoin='round';c.lineWidth=3.5;c.strokeStyle='rgba(255,246,214,.9)';c.strokeText(L.gf,W/2,top+ht+ff+5);c.restore();c.fillStyle='#3A1A00';c.fillText(L.gf,W/2,top+ht+ff+5);
 }
+function extras(P){const bn=STATE_LANG(P.state)==='bn',v=$('#validTill').value.trim(),d=$('#openDate').value.trim(),a=$('#openAddr').value.trim();
+  return {valid:v?(bn?`অফার ${v} পর্যন্ত বৈধ`:`ऑफर ${v} तक मान्य`):'',open:!!(d||a),date:d,addr:a,word:bn?'শুভ উদ্বোধন':'शुभारंभ'}}
+function validPill(c,t,one){const f=one?11:13;c.font=`700 ${f}px Mukta, 'Hind Siliguri', sans-serif`;const w=c.measureText(t).width+22,h=f*1.75,x=W-12-w,y=one?5:9;
+  c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle='#FFC400';rr(c,x,y,w,h,h/2);c.fill();c.restore();
+  c.fillStyle='#3A2A00';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x+w/2,y+h/2+1);c.textBaseline='alphabetic'}
+function openBand(c,L,X,one){const x=GX,w=GW,y=one?378:470,h=one?38:86;
+  c.save();c.shadowColor='rgba(90,0,0,.35)';c.shadowBlur=10;c.shadowOffsetY=3;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#EE2E24');g.addColorStop(1,'#C4140C');c.fillStyle=g;rr(c,x,y,w,h,one?12:16);c.fill();c.restore();
+  c.textBaseline='middle';const sub=[X.word,X.date].filter(Boolean).join(' · ');
+  if(one){let f=17,t;for(;;){c.font=`800 ${f}px Mukta, 'Hind Siliguri', sans-serif`;t=['GRAND OPENING',sub,X.addr].filter(Boolean).join('   ·   ');if(c.measureText(t).width<=w-28||f<=9)break;f-=.5}
+    c.fillStyle='#fff';c.textAlign='center';c.fillText(t,W/2,y+h/2+1);c.textBaseline='alphabetic';return}
+  /* left: yellow plate with GRAND OPENING + date; right: address, up to two lines */
+  c.font='30px Anton';const tw=c.measureText('GRAND OPENING').width;let sf=19;c.font=L.bf.replace('{px}',sf);const sw=c.measureText(sub).width;const pw=X.addr?Math.max(tw,sw)+40:w-16,px=x+8,py=y+8,ph=h-16;
+  c.fillStyle='#8E0E08';rr(c,px,py+3,pw,ph,12);c.fill();const yg=c.createLinearGradient(0,py,0,py+ph);yg.addColorStop(0,'#FFE24A');yg.addColorStop(1,'#FFC400');c.fillStyle=yg;rr(c,px,py,pw,ph,12);c.fill();
+  c.textAlign='center';c.fillStyle='#B8120B';c.font='30px Anton';c.fillText('GRAND OPENING',px+pw/2,py+ph*.36);c.fillStyle='#3A1A00';c.font=L.bf.replace('{px}',sf);c.fillText(sub,px+pw/2,py+ph*.76);
+  if(X.addr){const ax=px+pw+18,aw=x+w-14-ax;let f=20,ls;for(;;){c.font=`700 ${f}px Mukta, 'Hind Siliguri', sans-serif`;ls=wrap(c,X.addr,aw,3);if(ls.length<=2&&ls.every(l=>c.measureText(l).width<=aw)||f<=10)break;f-=.5}ls=ls.slice(0,2);
+    c.fillStyle='#fff';c.textAlign='left';const lh=f*1.28,y0=y+h/2-(ls.length-1)*lh/2+1;ls.forEach((l,k)=>c.fillText(l,ax,y0+k*lh))}
+  c.textBaseline='alphabetic'}
 function foot(c,L,y,col){c.font="500 11px Mukta, 'Hind Siliguri', sans-serif";c.fillStyle=col;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(L.foot,W/2,y)}
 
 /* ---------- layout ---------- */
@@ -444,7 +467,7 @@ function drawPage(c,P,pg){
     const art=ART();GX=24;GW=746;paintBody(c);drawHero(c,hh);
     const sy=one?30:46;stripes(c,sy);const lw=one?290:360,lh=lw*S.logo.height/S.logo.width;c.drawImage(S.logo,W/2-lw/2,sy+27-lh/2,lw,lh);
     headline(c,L,one?82:108,one?.8:1);
-    banner(c,one?318:398,one?102:170,lines,L,!one);
+    const X=extras(P);banner(c,one?318:398,one?102:170,X.open?null:lines,L,!one);if(X.open)openBand(c,L,X,one);if(X.valid)validPill(c,X.valid,one);
     grid(c,pg.items,GX,pg.top,GW,pg.ch,5,8,one?6:(P.gift?8:6));
     if(P.gift)giftBlock(c,L,one?1123-22-FG1:pg.top+2*126+8+12,one?FG1:236,one);
     else foot(c,L,H-14,'#4A3A00');
@@ -456,7 +479,7 @@ function drawPage(c,P,pg){
     const panel=(items,rows,cols,label,tcol,cols2)=>{const ph=20+rows*ch+(rows-1)*6;if(art){c.save();c.shadowColor='rgba(120,60,0,.22)';c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle='rgba(255,255,255,.22)';rr(c,PX,y,PW,ph,18);c.fill();c.restore();c.save();c.lineWidth=1.6;c.strokeStyle='rgba(255,255,255,.85)';rr(c,PX+.8,y+.8,PW-1.6,ph-1.6,18);c.stroke();c.restore()}else panelBg(c,PX,y,PW,ph,cols);grid(c,items,PX+10,y+10,PW-20,ch,cols2);sectionTab(c,PX+16,y-15,label,L,tcol);y+=ph+20};
     if(pg.rg)panel(pg.g,pg.rg,['#0A7A55','#023F2B'],L.sec[0],['#F2382C','#B8120B'],pg.cg);if(pg.ry)panel(pg.y,pg.ry,['#FF8F1F','#D95F00'],L.sec[1],['#0A7A55','#023F2B'],pg.cy);
     if(pg.special.length){const ph=20+ch;c.fillStyle=T.bandBg;rr(c,12,y,770,ph,18);c.fill();c.fillStyle='#fff';c.font='40px Anton';c.textAlign='left';c.textBaseline='middle';wrap(c,T.band,150,2).forEach((l,k,a)=>c.fillText(l,28,y+ph/2+(k-(a.length-1)/2)*42));const n=pg.special.length;grid(c,pg.special,190,y+10,780-190-12+12-12,ch,n)}
-    c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.85)';c.font="600 11px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';c.strokeText(L.foot,W/2,H-9);c.restore();foot(c,L,H-9,'#3A2A00');
+    c.save();c.lineJoin='round';c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.85)';c.font="600 11px Mukta, 'Hind Siliguri', sans-serif";c.textAlign='center';{const X=extras(P),ft=X.valid?X.valid+'  ·  '+L.foot:L.foot;c.strokeText(ft,W/2,H-9);c.restore();foot(c,{foot:ft},H-9,'#3A2A00')}
   }
 }
 
@@ -508,7 +531,7 @@ async function init(){
   const im=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});S.logo=await im('lib/logo.png');S.giftImg=await im('lib/gift.png');
   setLines();renderThemes();seg('#pagesSeg','pages',()=>{capNote();preCheck();Object.keys(S.built).length&&build()});capNote();seg('#giftSeg','gift',()=>Object.keys(S.built).length&&build());
   $('#size').onchange=e=>{S.size=e.target.value;Object.keys(S.built).length&&renderTabs()};
-  ['#hi1','#hi2','#bn1','#bn2','#t1','#t2','#t3'].forEach(s=>$(s).addEventListener('change',()=>Object.keys(S.built).length&&renderTabs()));
+  ['#hi1','#hi2','#bn1','#bn2','#t1','#t2','#t3','#validTill','#openDate','#openAddr'].forEach(s=>$(s).addEventListener('change',()=>Object.keys(S.built).length&&renderTabs()));
   const drop=$('#drop'),file=$('#file');drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')file.click()};
   file.onchange=async()=>{const f=file.files[0];if(f)useText(await f.text(),f.name)};
   drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
