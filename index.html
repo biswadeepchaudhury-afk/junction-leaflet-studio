@@ -32,7 +32,8 @@ main[hidden]{display:none}
 #sbPages{display:block}
 #sbPages figure{width:100%}
 .pages canvas.wide{width:100%;height:auto}
-.pages.glass{align-items:flex-end;gap:10px}
+.pages.glass{align-items:flex-end;gap:10px;flex-wrap:wrap}
+.pages.glass figure{max-width:100%;min-width:0}
 .pages.glass canvas{width:auto;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.22)}
 .grow{display:grid;grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr) minmax(0,1.5fr) 44px;gap:6px;align-items:center;margin-bottom:8px}
 .grow b{font-size:13px;color:var(--muted);text-align:center}
@@ -235,10 +236,11 @@ input[type=file]{font-size:13px}
     <label for="glStore">Store name</label><input type="text" id="glStore" placeholder="e.g. Kabir Nagar" maxlength="40">
   </div>
   <div class="step">
-    <h2><b>2</b>Glasses (inches)</h2>
+    <h2><b>2</b>Glasses</h2>
+    <label for="glUnit">Unit</label><select id="glUnit" style="margin-bottom:10px"><option value="in">Inches</option><option value="ft">Feet</option></select>
     <div id="glList"></div>
     <div class="row" style="margin-top:10px"><button id="glAdd">Add another glass</button></div>
-    <p class="hint">Type each glass as width × height in inches, left to right. Each glass gets its own design. A tall narrow glass gets the full-glass design; the others get a half-glass design that scales to the width.</p>
+    <p class="hint">Type the full width × height of each glass, left to right. In feet you can type 10.25 or 10'3". The Studio covers only the lower part, never more than 45% of the height, so the inside of the store stays visible. Only a narrow glass (3 ft or less) gets the full-glass design.</p>
   </div>
 </section>
 <section class="stage" aria-label="Glass preview">
@@ -246,11 +248,12 @@ input[type=file]{font-size:13px}
   <div class="row" id="glActions" style="margin-bottom:12px"></div>
   <div class="pages glass" id="glPages"></div>
   <div class="issues" id="glInfo"></div>
-  <p class="foot">Each print file is a PDF at the real glass size with the designer’s artwork placed at the bottom and the top left clear, as in the files sent to the printer.</p>
+  <p class="foot">Each print file is a PDF at the real glass size. Lettering, shapes and colours are the designer’s own vector artwork, so they stay sharp at any size; the photos are his originals.</p>
 </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="lib/scenes.js"></script>
 <script src="lib/store.js"></script>
@@ -338,6 +341,11 @@ function motif(c,m,w,h,seed,o){MO=o||{};const R=rng(seed);c.save();const TINT=MO
   c.restore()}
 
 function heroBg(c,h){const g=c.createRadialGradient(W/2,h*.42,20,W/2,h*.42,W*.62);g.addColorStop(0,'#0A7A55');g.addColorStop(.62,'#035C40');g.addColorStop(1,'#024632');c.fillStyle=g;c.fillRect(0,0,W,h)}
+/* the brand's green rays behind the logo and headline: alternate wedges, lighter green, fading out before the artwork at the sides */
+function rays(c,cx,cy,R){const n=28,cv=document.createElement('canvas');cv.width=W;cv.height=Math.ceil(cy+R);const k=cv.getContext('2d');k.fillStyle='#19A873';
+  for(let i=0;i<n;i+=2){const a0=i/n*Math.PI*2+.06,a1=(i+1)/n*Math.PI*2+.06;k.beginPath();k.moveTo(cx,cy);k.arc(cx,cy,R*1.5,a0,a1);k.closePath();k.fill()}
+  k.globalCompositeOperation='destination-in';const g=k.createRadialGradient(cx,cy,R*.08,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(.5,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,cv.width,cv.height);
+  c.drawImage(cv,0,0)}
 function stripes(c,y){[['#F28A1E',9],['#FFC400',22],['#4DB848',9]].reduce((yy,[col,hh])=>{c.fillStyle=col;c.fillRect(0,yy,200,hh);c.fillRect(W-200,yy,200,hh);return yy+hh+7},y)}
 function outlined(c,text,x,y,font,fill,sw,scaleX,depth){depth=depth==null?Math.round(sw*.55):depth;c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.translate(x,y);if(scaleX)c.scale(scaleX,1);
   c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;c.shadowOffsetY=depth+4;c.fillStyle='#01140D';c.strokeStyle='#01140D';c.lineWidth=sw;c.strokeText(text,0,depth);c.fillText(text,0,depth);c.restore();
@@ -509,7 +517,7 @@ function capNote(){const c=CAP[S.pages];$('#capNote').textContent=S.pages===1?`1
 async function loadArt(th){if(!th.art||S.art[th.id])return S.art[th.id];const ld=n=>fetch(`lib/themes/${th.id}_${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b));try{S.art[th.id]={hero:await ld('hero'),page:await ld('page')}}catch(e){S.art[th.id]=null}return S.art[th.id]}
 const ART=()=>S.art[S.theme.id]||null;
 function paintBody(c){const a=ART();if(a){c.drawImage(a.page,0,0,W,H)}else paintBg(c)}
-function drawHero(c,hh){const a=ART();if(!a){JUNCTION_SCENES.draw(c,S.theme.id,hh);return}const im=a.hero,s=W/im.width,dh=im.height*s;c.save();c.beginPath();c.rect(0,0,W,hh);c.clip();c.drawImage(im,0,(hh-dh)/2,W,dh);const sh=c.createLinearGradient(0,0,0,130);sh.addColorStop(0,'rgba(2,40,28,.55)');sh.addColorStop(1,'rgba(2,40,28,0)');c.fillStyle=sh;c.fillRect(0,0,W,130);c.restore()}
+function drawHero(c,hh){const a=ART();if(!a){JUNCTION_SCENES.draw(c,S.theme.id,hh);return}const im=a.hero,s=W/im.width,dh=im.height*s;c.save();c.beginPath();c.rect(0,0,W,hh);c.clip();c.drawImage(im,0,(hh-dh)/2,W,dh);rays(c,W/2,Math.min(hh*.5,200),W*.62);const sh=c.createLinearGradient(0,0,0,130);sh.addColorStop(0,'rgba(2,40,28,.55)');sh.addColorStop(1,'rgba(2,40,28,0)');c.fillStyle=sh;c.fillRect(0,0,W,130);c.restore()}
 function paintBg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FFD84D');g.addColorStop(.55,'#FFC21A');g.addColorStop(1,'#FFAE00');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.save();c.globalAlpha=.10;c.fillStyle='#FFFFFF';for(let i=0;i<14;i++){const a=Math.PI/2+(i-6.5)*.16;c.beginPath();c.moveTo(W/2,380);c.lineTo(W/2+Math.cos(a-.035)*1400,380+Math.sin(a-.035)*1400);c.lineTo(W/2+Math.cos(a+.035)*1400,380+Math.sin(a+.035)*1400);c.fill()}c.restore();
   const hg=c.createRadialGradient(W/2,620,30,W/2,620,520);hg.addColorStop(0,'rgba(255,248,210,.55)');hg.addColorStop(1,'rgba(255,248,210,0)');c.fillStyle=hg;c.fillRect(0,0,W,H);
