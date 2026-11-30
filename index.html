@@ -26,6 +26,8 @@ header p{margin:0 0 0 auto;font-size:12.5px;opacity:.86;text-align:right;line-he
 .nav button{min-height:38px;border:0;background:transparent;color:#fff;font-size:13.5px;padding:0 14px;border-radius:9px;box-shadow:none;white-space:nowrap}
 .nav button:hover:not(:disabled){background:rgba(255,255,255,.14);border:0}
 .nav button[aria-pressed=true],.nav button[aria-pressed=true]:hover:not(:disabled){background:#fff;color:var(--g)}
+.nav button:disabled{opacity:.55;cursor:not-allowed}
+.nav button small{font-weight:500;opacity:.85}
 .nav button:focus-visible{outline:2.5px solid var(--y);outline-offset:2px}
 @media(max-width:640px){header{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:8px}.nav{margin-left:0;width:100%}.nav button{flex:1;padding:0 6px;font-size:12.5px}}
 main[hidden]{display:none}
@@ -128,7 +130,7 @@ input[type=file]{font-size:13px}
   <img src="lib/logo.png" alt="Junction">
   <span class="sep"></span>
   <h1>Studio</h1>
-  <nav class="nav" aria-label="Sections"><button data-view="vLeaflet" aria-pressed="true">Leaflets</button><button data-view="vBoard" aria-pressed="false">Signage board</button><button data-view="vGlass" aria-pressed="false">Glass designs</button></nav>
+  <nav class="nav" aria-label="Sections"><button data-view="vLeaflet" aria-pressed="true">Leaflets</button><button data-view="vBoard" aria-pressed="false">Signage board</button><button data-view="vGlass" aria-pressed="false" disabled title="Glass designs are on hold for now">Glass designs <small>· on hold</small></button></nav>
 </header>
 <main id="vLeaflet">
 <section class="panel" aria-label="Settings">
