@@ -372,9 +372,10 @@ function giftBlock(c,L,top,ht,compact){
 }
 function extras(P){const bn=STATE_LANG(P.state)==='bn',v=$('#validTill').value.trim(),d=$('#openDate').value.trim(),a=$('#openAddr').value.trim();
   return {valid:v?(bn?`অফার ${v} পর্যন্ত বৈধ`:`ऑफर ${v} तक मान्य`):'',open:!!(d||a),date:d,addr:a,word:bn?'শুভ উদ্বোধন':'शुभारंभ'}}
-function validPill(c,t,one){const f=one?11:13;c.font=`700 ${f}px Mukta, 'Hind Siliguri', sans-serif`;const w=c.measureText(t).width+22,h=f*1.75,x=W-12-w,y=one?5:9;
-  c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle='#FFC400';rr(c,x,y,w,h,h/2);c.fill();c.restore();
-  c.fillStyle='#3A2A00';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x+w/2,y+h/2+1);c.textBaseline='alphabetic'}
+function validPill(c,t,one){/* a tab on the same grid as the right-hand stripes: same left edge, same 7px gap, runs to the page edge like them */
+  const sy=one?30:46,h=one?18:22,x=W-200,w=200,y=sy-7-h;let f=one?11.5:13.5;for(;;){c.font=`700 ${f}px Mukta, 'Hind Siliguri', sans-serif`;if(c.measureText(t).width<=w-22||f<=8)break;f-=.25}
+  c.fillStyle='#FFC400';rr(c,x,y,w,h,[h/2,0,0,h/2]);c.fill();
+  c.fillStyle='#3A2A00';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x+w/2+2,y+h/2+1);c.textBaseline='alphabetic';c.textAlign='left'}
 function openBand(c,L,X,one){const x=GX,w=GW,y=one?376:466,h=one?40:92,R=one?14:20;
   /* Junction-green plaque with a gold rim, same family as the page-2 header */
   c.save();c.shadowColor='rgba(0,40,25,.45)';c.shadowBlur=14;c.shadowOffsetY=5;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#024632');g.addColorStop(.5,'#06694A');g.addColorStop(1,'#035C40');c.fillStyle=g;rr(c,x,y,w,h,R);c.fill();c.restore();
