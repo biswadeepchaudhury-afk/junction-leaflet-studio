@@ -37,7 +37,7 @@ main[hidden]{display:none}
 .pages.glass{align-items:flex-end;gap:10px;flex-wrap:wrap}
 .pages.glass figure{max-width:100%;min-width:0}
 .pages.glass canvas{width:auto;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.22)}
-.grow{display:grid;grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr) minmax(0,1.5fr) 44px;gap:6px;align-items:center;margin-bottom:8px}
+.grow{display:grid;grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:8px}
 .grow b{font-size:13px;color:var(--muted);text-align:center}
 .grow span{color:var(--muted);text-align:center}
 .grow .x{padding:0;min-height:44px;color:var(--muted)}
@@ -209,13 +209,14 @@ input[type=file]{font-size:13px}
 <section class="panel" aria-label="Board settings">
   <div class="step">
     <h2><b>1</b>Board size</h2>
-    <label for="sbStore">Store name</label><input type="text" id="sbStore" placeholder="e.g. Kabir Nagar" maxlength="40">
+    <label for="sbState">State</label><select id="sbState"><option value="">Choose the state</option><option value="BR">Bihar</option><option value="CG">Chhattisgarh</option><option value="JH">Jharkhand</option><option value="WB">West Bengal</option></select>
+    <label for="sbStore" style="margin-top:8px">Store name</label><input type="text" id="sbStore" placeholder="e.g. Kabir Nagar" maxlength="40">
     <div class="grid3" style="margin-top:4px">
       <div><label for="sbW">Width</label><input type="text" inputmode="decimal" id="sbW" placeholder="e.g. 179"></div>
       <div><label for="sbH">Height</label><input type="text" inputmode="decimal" id="sbH" placeholder="e.g. 37"></div>
       <div><label for="sbUnit">Unit</label><select id="sbUnit"><option value="in">Inches</option><option value="ft">Feet</option></select></div>
     </div>
-    <p class="hint">Under 18 ft wide, the board shows Junction only. At 18 ft or more it adds “हर दिन Wholesale Rates”. This is chosen for you as you type.</p>
+    <p class="hint">Under 18 ft wide, the board shows Junction only. At 18 ft or more it adds the “Wholesale Rates” line in the state’s language: Bengali for West Bengal, Hindi for Bihar, Chhattisgarh and Jharkhand. This is chosen for you as you type.</p>
   </div>
   <div class="step">
     <h2><b>2</b>Header</h2>
@@ -242,7 +243,8 @@ input[type=file]{font-size:13px}
     <label for="glUnit">Unit</label><select id="glUnit" style="margin-bottom:10px"><option value="in">Inches</option><option value="ft">Feet</option></select>
     <div id="glList"></div>
     <div class="row" style="margin-top:10px"><button id="glAdd">Add another glass</button></div>
-    <p class="hint">Type the full width × height of each glass, left to right. In feet you can type 10.25 or 10'3". The Studio covers the lower 30% of the glass, so the inside of the store stays visible. Only a narrow glass (3 ft or less) gets the full-glass design.</p>
+    <div class="row" style="margin-top:12px"><button id="glGo" class="pri">Generate designs</button></div>
+    <p class="hint">Add every glass of the store, left to right as you face the shop, with its full width × height. In feet you can type 10.25 or 10'3". Then press Generate designs. The Studio picks the design for each glass itself: a different one on every glass, the lower 30% covered so the inside stays visible, and the full-glass design only on a narrow glass (3 ft or less).</p>
   </div>
 </section>
 <section class="stage" aria-label="Glass preview">
@@ -602,8 +604,18 @@ function showState(st){const B=S.built[st];const pages=$('#pages');pages.innerHT
     if(dl){const b=document.createElement('button');b.className='pri';b.textContent=`Download ${st} ${P.gift?'with gift':'without gift'} (.pdf)`;b.onclick=async()=>{b.disabled=true;status('Making the print PDF…');try{const blob=await pdfFor(P);await dl.save({filename:fname(P),data:blob});status('Saved '+fname(P))}catch(e){status(e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e.message||e.code))}b.disabled=false};acts.append(b)}})}
 const SIZES={a4:[210,297],a5:[148,210],a3:[297,420]};
 const fname=P=>`${P.state}_Junction_Leaflet_${S.theme.name.replace(/[^A-Za-z]+/g,'')}_${S.pages}pg_${S.size.toUpperCase()}_${P.gift?'WithGift':'NoGift'}.pdf`;
-async function pdfFor(P){const [mw,mh]=SIZES[S.size];const px=Math.round(mw/25.4*300);const k=px/W;const doc=new jspdf.jsPDF({unit:'mm',format:[mw,mh],compress:true});
-  P.pages.forEach((pg,i)=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(H*k);const c=cv.getContext('2d');c.scale(k,k);drawPage(c,P,pg);if(i)doc.addPage([mw,mh]);doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,mw,mh,undefined,'FAST')});
+/* print pages are drawn at 400 dots per inch and stored at JPEG quality 1, which keeps full colour detail (lower qualities halve the colour resolution and smear red and green edges) */
+const PRINT_DPI=400;
+/* For print, each product photo is swapped for its high-resolution copy (lib/hi), where one exists; the preview keeps the light photos. */
+const HI={set:null,img:{}};
+async function hiLoad(P){if(!HI.set){try{HI.set=new Set(await fetch('lib/hi/index.json').then(r=>r.ok?r.json():[]))}catch(e){HI.set=new Set()}}
+  const ps=[];P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>{if(p.img&&!S.user[p.code]&&HI.set.has(String(p.code)))ps.push(p)})));
+  const need=[...new Set(ps.map(p=>String(p.code)))].filter(c=>!(c in HI.img));let i=0;
+  const one=async()=>{while(i<need.length){const c=need[i++];HI.img[c]=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=`lib/hi/${c}.webp`})}};
+  await Promise.all(Array.from({length:8},one));return ps.filter(p=>HI.img[String(p.code)])}
+async function pdfFor(P){const hi=await hiLoad(P),low=hi.map(p=>p.img);hi.forEach(p=>p.img=HI.img[String(p.code)]);try{return await pdfDraw(P)}finally{hi.forEach((p,i)=>p.img=low[i])}}
+async function pdfDraw(P){const [mw,mh]=SIZES[S.size];const px=Math.round(mw/25.4*PRINT_DPI);const k=px/W;const doc=new jspdf.jsPDF({unit:'mm',format:[mw,mh],compress:true});
+  P.pages.forEach((pg,i)=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(H*k);const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.scale(k,k);drawPage(c,P,pg);if(i)doc.addPage([mw,mh]);doc.addImage(cv.toDataURL('image/jpeg',1),'JPEG',0,0,mw,mh,undefined,'FAST');cv.width=cv.height=0});
   return doc.output('blob')}
 
 let dl=null;window.junctionSave=(filename,blob)=>{if(!dl)throw new Error('Downloads are not available here');return dl.save({filename,data:blob})};
