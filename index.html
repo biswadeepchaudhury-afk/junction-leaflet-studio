@@ -209,13 +209,14 @@ input[type=file]{font-size:13px}
 <section class="panel" aria-label="Board settings">
   <div class="step">
     <h2><b>1</b>Board size</h2>
-    <label for="sbStore">Store name</label><input type="text" id="sbStore" placeholder="e.g. Kabir Nagar" maxlength="40">
+    <label for="sbState">State</label><select id="sbState"><option value="">Choose the state</option><option value="BR">Bihar</option><option value="CG">Chhattisgarh</option><option value="JH">Jharkhand</option><option value="WB">West Bengal</option></select>
+    <label for="sbStore" style="margin-top:8px">Store name</label><input type="text" id="sbStore" placeholder="e.g. Kabir Nagar" maxlength="40">
     <div class="grid3" style="margin-top:4px">
       <div><label for="sbW">Width</label><input type="text" inputmode="decimal" id="sbW" placeholder="e.g. 179"></div>
       <div><label for="sbH">Height</label><input type="text" inputmode="decimal" id="sbH" placeholder="e.g. 37"></div>
       <div><label for="sbUnit">Unit</label><select id="sbUnit"><option value="in">Inches</option><option value="ft">Feet</option></select></div>
     </div>
-    <p class="hint">Under 18 ft wide, the board shows Junction only. At 18 ft or more it adds “हर दिन Wholesale Rates”. This is chosen for you as you type.</p>
+    <p class="hint">Under 18 ft wide, the board shows Junction only. At 18 ft or more it adds the “Wholesale Rates” line in the state’s language: Bengali for West Bengal, Hindi for Bihar, Chhattisgarh and Jharkhand. This is chosen for you as you type.</p>
   </div>
   <div class="step">
     <h2><b>2</b>Header</h2>
