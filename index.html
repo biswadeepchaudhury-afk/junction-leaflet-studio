@@ -34,9 +34,6 @@ main[hidden]{display:none}
 #sbPages{display:block}
 #sbPages figure{width:100%}
 .pages canvas.wide{width:100%;height:auto}
-.pages.glass{align-items:flex-end;gap:10px;flex-wrap:wrap}
-.pages.glass figure{max-width:100%;min-width:0}
-.pages.glass canvas{width:auto;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.22)}
 .grow{display:grid;grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:8px}
 .grow b{font-size:13px;color:var(--muted);text-align:center}
 .grow span{color:var(--muted);text-align:center}
@@ -249,25 +246,15 @@ input[type=file]{font-size:13px}
     <h2><b>1</b>Store</h2>
     <label for="glState">State</label><select id="glState"><option value="">Choose the state</option><option value="BR">Bihar</option><option value="CG">Chhattisgarh</option><option value="JH">Jharkhand</option><option value="WB">West Bengal</option></select>
     <label for="glStore" style="margin-top:8px">Store name</label><input type="text" id="glStore" placeholder="e.g. Kabir Nagar" maxlength="40">
-  </div>
-  <div class="step">
-    <h2><b>2</b>Glasses</h2>
-    <label for="glUnit">Unit</label><select id="glUnit" style="margin-bottom:10px"><option value="in">Inches</option><option value="ft">Feet</option></select>
-    <div id="glList"></div>
-    <div class="row" style="margin-top:10px"><button id="glAdd">Add another glass</button></div>
-    <div class="row" style="margin-top:12px"><button id="glGo" class="pri">Generate designs</button></div>
-    <p class="hint">Add every glass of the store, left to right as you face the shop, with its full width × height. In feet you can type 10.25 or 10'3". Then press Generate designs. The Studio picks the design for each glass itself: a different one on every glass, the lower 30% covered so the inside stays visible, and the full-glass design only on a narrow glass (3 ft or less).</p>
+    <label for="glUnit" style="margin-top:8px">Unit for sizes</label><select id="glUnit"><option value="in">Inches</option><option value="ft">Feet</option></select>
+    <p class="hint">Choose the state, then pick a design on the right, type the full glass width × height under it and press Generate. In feet you can type 10.25 or 10'3". A half design covers the lower 30% of the glass, so the inside of the store stays visible.</p>
   </div>
 </section>
 <section class="stage" aria-label="Glass preview">
-  <div class="stagebar"><h2>Preview</h2></div>
-  <div class="row" id="glActions" style="margin-bottom:12px"></div>
-  <div class="pages glass" id="glPages"></div>
-  <div class="issues" id="glInfo"></div>
-  <p class="foot">Each print file is a PDF at the real glass size. Lettering, shapes and colours are the designer’s own vector artwork, so they stay sharp at any size; the photos are his originals.</p>
-  <div class="stagebar" style="margin-top:26px"><h2>All designs</h2></div>
-  <p class="hint" style="margin:0 0 12px">Every design for the chosen state. To make one design at any size, type the glass width × height under it (in the unit chosen on the left) and press Generate.</p>
+  <div class="stagebar"><h2>All designs</h2></div>
+  <p class="hint" style="margin:0 0 12px">Every design for the chosen state. Type the glass width × height under a design (in the unit chosen on the left) and press Generate.</p>
   <div class="gal" id="glGallery"></div>
+  <p class="foot">Each print file is a PDF at the real glass size. Lettering, shapes and colours are the designer’s own vector artwork, so they stay sharp at any size; the photos are his originals.</p>
 </section>
 </main>
 
