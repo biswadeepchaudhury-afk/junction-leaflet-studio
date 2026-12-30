@@ -221,11 +221,12 @@ input[type=file]{font-size:13px}
     <div class="drop" id="mtDrop" tabindex="0" role="button" aria-label="Upload MT sheet CSV">Drop the MT sheet here, or click to choose<br><span class="mini">Open that week’s tab in the MT Master Sheet, then File › Download › .csv</span></div>
     <input type="file" id="mtFile" accept=".csv,text/csv" hidden>
     <div class="row" style="margin-top:10px">
-      <button id="mtSample">Try the sample sheet</button>
+      <button id="mtSample">Use MT of 31 Dec 2026</button>
       <button id="mtTpl">CSV template</button>
     </div>
+    <label for="mtPaste">Or paste the cells copied from Google Sheets</label><textarea id="mtPaste" placeholder="In the MT tab press Ctrl+A, Ctrl+C, then paste here"></textarea>
     <ul class="issues" id="mtCheck" style="margin:10px 0 0"></ul>
-    <p class="hint">Columns needed: State, Item Code, Item, MT Price. Add a City column if prices differ by city. If the sheet has a Selected column, only rows marked Y are used.</p>
+    <p class="hint">Columns needed: State, Item Code, Name, MT Price. If the sheet has an A4 Banner column, only rows marked Yes are used. Add a City column if prices differ by city.</p>
   </div>
   <div class="step">
     <h2><b>2</b>States and cities</h2>
@@ -234,17 +235,19 @@ input[type=file]{font-size:13px}
     <p class="hint">Each city gets its own poster. Leave the cities empty for one poster for the whole state.</p>
   </div>
   <div class="step">
-    <h2><b>3</b>Brand and offer rule</h2>
-    <div class="seg" id="mtBrand"><button data-v="junction" aria-pressed="true">Junction</button><button data-v="apnamart" aria-pressed="false">Apna Mart</button><button data-v="both" aria-pressed="false">Both</button></div>
+    <h2><b>3</b>Design and offer rule</h2>
+    <label>Design</label><div class="seg" id="mtDesign"><button data-v="mt" aria-pressed="true">MT poster</button><button data-v="leaflet" aria-pressed="false">Leaflet style</button></div>
+    <label>Print</label><div class="seg" id="mtInk"><button data-v="colour" aria-pressed="false">Colour</button><button data-v="bw" aria-pressed="false">Black &amp; white</button><button data-v="both" aria-pressed="true">Both</button></div>
+    <div id="mtBrandBox"><label>Brand</label><div class="seg" id="mtBrand"><button data-v="junction" aria-pressed="true">Junction</button><button data-v="apnamart" aria-pressed="false">Apna Mart</button><button data-v="both" aria-pressed="false">Both</button></div></div>
     <div class="grid2">
       <div><label for="mtPick">Pick any (items)</label><input type="text" inputmode="numeric" id="mtPick" value="2" maxlength="2"></div>
       <div><label for="mtBill">Minimum bill (₹)</label><input type="text" inputmode="numeric" id="mtBill" value="499" maxlength="6"></div>
       <div><label for="mtDate">Offer date (Thursday)</label><input type="date" id="mtDate"></div>
       <div><label for="mtSize">Paper size</label><select id="mtSize"><option value="a4">A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="a3">A3 (297×420 mm)</option></select></div>
     </div>
-    <p class="hint">“Pick any 2” and ₹499 come from the June 2026 posters. Check them every week. Clear a box to leave that line off.</p>
+    <p class="hint">“Pick any 2” and ₹499 come from the December 2026 posters. Check them every week. Clear a box to leave that line off.</p>
   </div>
-  <div class="step">
+  <div class="step" id="mtThemeBox">
     <h2><b>4</b>Theme</h2>
     <div class="themes" id="mtThemes"></div>
   </div>
@@ -262,7 +265,7 @@ input[type=file]{font-size:13px}
   <div class="row" id="mtActions" style="margin-bottom:12px"></div>
   <div class="pages" id="mtPages"><div class="empty"><b>Your MT posters appear here</b>Load the MT sheet, then press “Build preview”.</div></div>
   <div class="issues" id="mtIssues"></div>
-  <p class="foot">One page per city, with the same tiles, photos and print quality as the leaflet.</p>
+  <p class="foot">One page per city. “MT poster” uses the designer’s December 2026 MT artwork. The black &amp; white version has a white page, so it uses less ink.</p>
 </section>
 </main>
 
@@ -373,9 +376,12 @@ function loadRows(text){
 
 /* ---------- images ---------- */
 function atlasOf(i){return S.bins[i]||(S.bins[i]=fetch(`lib/atlas/a${String(i).padStart(2,'0')}.webp`).then(r=>{if(!r.ok)throw new Error('photo sheet');return r.blob()}).then(b=>createImageBitmap(b)))}
+/* photos repaired by hand (see-through white areas, stickers); used for both preview and print */
+const FIXED=new Set(['4663','104796','105371','105372','105394']);
 async function imgFor(code){
   if(S.user[code])return S.user[code];
   if(S.imgs[code]!==undefined)return S.imgs[code];
+  if(FIXED.has(code))try{const r=await fetch(`lib/fix/${code}.webp`);if(r.ok)return S.imgs[code]=await createImageBitmap(await r.blob())}catch(e){}
   const it=S.cat.items[code];if(!it||it[3]<0)return S.imgs[code]=null;
   try{const a=await atlasOf(it[3]);return S.imgs[code]=await createImageBitmap(a,it[4],it[5],it[6],it[7])}catch(e){return S.imgs[code]=null}
 }
@@ -667,7 +673,7 @@ const PRINT_DPI=400;
 /* For print, each product photo is swapped for its high-resolution copy (lib/hi), where one exists; the preview keeps the light photos. */
 const HI={set:null,img:{}};
 async function hiLoad(P){if(!HI.set){try{HI.set=new Set(await fetch('lib/hi/index.json').then(r=>r.ok?r.json():[]))}catch(e){HI.set=new Set()}}
-  const ps=[];P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>{if(p.img&&!S.user[p.code]&&HI.set.has(String(p.code)))ps.push(p)})));
+  const ps=[];P.pages.forEach(pg=>['items','g','y','special'].forEach(k=>pg[k]&&pg[k].forEach(p=>{if(p.img&&!S.user[p.code]&&!FIXED.has(String(p.code))&&HI.set.has(String(p.code)))ps.push(p)})));
   const need=[...new Set(ps.map(p=>String(p.code)))].filter(c=>!(c in HI.img));let i=0;
   const one=async()=>{while(i<need.length){const c=need[i++];HI.img[c]=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=`lib/hi/${c}.webp`})}};
   await Promise.all(Array.from({length:8},one));return ps.filter(p=>HI.img[String(p.code)])}
@@ -695,10 +701,10 @@ async function init(){
   status('Ready. Load a sheet to start.');
   const webDl={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return {status:'saved'}}};
   document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));['vLeaflet','vMT','vBoard','vGlass'].forEach(v=>document.getElementById(v).hidden=v!==b.dataset.view);window.scrollTo(0,0)});JunctionStore.init();
-  JunctionMT.init({W,H,L:LANG,lang:STATE_LANG,STATE_NAME,THEMES,esc,parseCSV,splitName,num,cmp,rr,rays,stripes,outlined,card,foot,imgFor,
+  JunctionMT.init({W,H,L:LANG,lang:STATE_LANG,STATE_NAME,THEMES,esc,parseCSV,splitName,num,cmp,rr,rays,stripes,outlined,card,foot,fitLines,money,imgFor,
     body:paintBody,hero:drawHero,wave:(c,top)=>banner(c,top,0,null),logo:()=>S.logo,photo:code=>S.user[code]||S.imgs[code],
     meta:code=>{const it=S.cat.items[code];return {m:it?it[0]:1,catName:it?S.cat.cats[it[1]]:'zz',rim:it&&it[8]||0}},
-    addPhoto:async(code,f)=>{S.user[code]=await createImageBitmap(f)},ready:th=>Promise.all([loadFonts(),document.fonts.load('500 40px Poppins'),loadArt(th)]),
+    addPhoto:async(code,f)=>{S.user[code]=await createImageBitmap(f)},ready:th=>Promise.all([loadFonts(),document.fonts.load('500 40px Poppins'),document.fonts.load('600 40px Poppins'),loadArt(th)]),
     withTheme:(th,f)=>{const o=S.theme;S.theme=th;try{return f()}finally{S.theme=o}},
     pdf:pdfFor,canSave:()=>!!dl,save:(filename,data)=>{if(!dl)throw new Error('Downloads are not available in this view.');return dl.save({filename,data})}});
   if(window.claude){claude.use('downloads').then(d=>{dl=d;if(!d)$('#tpl').disabled=true;if(Object.keys(S.built).length)renderTabs();JunctionMT.refresh();$('#dlAll').disabled=!(d&&Object.keys(S.built).length)}).catch(()=>{})}else{dl=webDl}
