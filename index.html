@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junction Studio</title>
+<meta name="claude:search" content="Junction Studio makes print-ready store creatives in the browser: monthly offer leaflets, Malamaal Thursday (MT) posters, outside signage boards and glass vinyl designs. Upload an offer sheet or type a size, pick a state and theme, check the preview and download PDFs. Green and yellow Junction look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@700;800&family=Hind+Siliguri:wght@600;700&family=Baloo+2:wght@700;800&family=Baloo+Da+2:wght@700;800&family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
 <style>
@@ -29,7 +30,7 @@ header p{margin:0 0 0 auto;font-size:12.5px;opacity:.86;text-align:right;line-he
 .nav button:disabled{opacity:.55;cursor:not-allowed}
 .nav button small{font-weight:500;opacity:.85}
 .nav button:focus-visible{outline:2.5px solid var(--y);outline-offset:2px}
-@media(max-width:640px){header{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:8px}.nav{margin-left:0;width:100%}.nav button{flex:1;padding:0 6px;font-size:12.5px}}
+@media(max-width:640px){header{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:8px}.nav{margin-left:0;width:100%;flex-wrap:wrap}.nav button{flex:1 1 40%;padding:0 6px;font-size:12.5px}}
 main[hidden]{display:none}
 #sbPages{display:block}
 #sbPages figure{width:100%}
@@ -76,7 +77,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visibl
 .theme span{display:block;padding:7px 9px 8px;font-size:12px;line-height:1.25;font-weight:600}
 .theme span i{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:11px;margin-top:1px}
 label{font-size:12.5px;font-weight:600;display:block;margin:12px 0 5px;color:var(--muted);letter-spacing:.2px}
-select,input[type=text],input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--soft);color:var(--ink);font-size:15px}
+select,input[type=text],input[type=number],input[type=date]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--soft);color:var(--ink);font-size:15px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
@@ -138,7 +139,7 @@ input[type=file]{font-size:13px}
   <img src="lib/logo.png" alt="Junction">
   <span class="sep"></span>
   <h1>Studio</h1>
-  <nav class="nav" aria-label="Sections"><button data-view="vLeaflet" aria-pressed="true">Leaflets</button><button data-view="vBoard" aria-pressed="false">Signage board</button><button data-view="vGlass" aria-pressed="false">Glass designs</button></nav>
+  <nav class="nav" aria-label="Sections"><button data-view="vLeaflet" aria-pressed="true">Leaflets</button><button data-view="vMT" aria-pressed="false">MT posters</button><button data-view="vBoard" aria-pressed="false">Signage board</button><button data-view="vGlass" aria-pressed="false">Glass designs</button></nav>
 </header>
 <main id="vLeaflet">
 <section class="panel" aria-label="Settings">
@@ -213,6 +214,58 @@ input[type=file]{font-size:13px}
 </section>
 </main>
 
+<main id="vMT" hidden>
+<section class="panel" aria-label="Malamaal Thursday settings">
+  <div class="step">
+    <h2><b>1</b>MT sheet (CSV)</h2>
+    <div class="drop" id="mtDrop" tabindex="0" role="button" aria-label="Upload MT sheet CSV">Drop the MT sheet here, or click to choose<br><span class="mini">Open that week’s tab in the MT Master Sheet, then File › Download › .csv</span></div>
+    <input type="file" id="mtFile" accept=".csv,text/csv" hidden>
+    <div class="row" style="margin-top:10px">
+      <button id="mtSample">Try the sample sheet</button>
+      <button id="mtTpl">CSV template</button>
+    </div>
+    <ul class="issues" id="mtCheck" style="margin:10px 0 0"></ul>
+    <p class="hint">Columns needed: State, Item Code, Item, MT Price. Add a City column if prices differ by city. If the sheet has a Selected column, only rows marked Y are used.</p>
+  </div>
+  <div class="step">
+    <h2><b>2</b>States and cities</h2>
+    <div class="chips" id="mtStates"><span class="mini">Load a sheet to see its states.</span></div>
+    <div id="mtCities"></div>
+    <p class="hint">Each city gets its own poster. Leave the cities empty for one poster for the whole state.</p>
+  </div>
+  <div class="step">
+    <h2><b>3</b>Brand and offer rule</h2>
+    <div class="seg" id="mtBrand"><button data-v="junction" aria-pressed="true">Junction</button><button data-v="apnamart" aria-pressed="false">Apna Mart</button><button data-v="both" aria-pressed="false">Both</button></div>
+    <div class="grid2">
+      <div><label for="mtPick">Pick any (items)</label><input type="text" inputmode="numeric" id="mtPick" value="2" maxlength="2"></div>
+      <div><label for="mtBill">Minimum bill (₹)</label><input type="text" inputmode="numeric" id="mtBill" value="499" maxlength="6"></div>
+      <div><label for="mtDate">Offer date (Thursday)</label><input type="date" id="mtDate"></div>
+      <div><label for="mtSize">Paper size</label><select id="mtSize"><option value="a4">A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="a3">A3 (297×420 mm)</option></select></div>
+    </div>
+    <p class="hint">“Pick any 2” and ₹499 come from the June 2026 posters. Check them every week. Clear a box to leave that line off.</p>
+  </div>
+  <div class="step">
+    <h2><b>4</b>Theme</h2>
+    <div class="themes" id="mtThemes"></div>
+  </div>
+  <div class="step cta">
+    <h2><b>5</b>Make posters</h2>
+    <div class="row">
+      <button class="pri" id="mtGo" disabled>Build preview</button>
+      <button class="acc" id="mtAll" disabled>Download all (.zip)</button>
+    </div>
+    <div class="status" id="mtStatus" aria-live="polite"></div>
+  </div>
+</section>
+<section class="stage" aria-label="MT preview">
+  <div class="stagebar"><h2>Preview</h2><div class="tabs" id="mtTabs"></div></div>
+  <div class="row" id="mtActions" style="margin-bottom:12px"></div>
+  <div class="pages" id="mtPages"><div class="empty"><b>Your MT posters appear here</b>Load the MT sheet, then press “Build preview”.</div></div>
+  <div class="issues" id="mtIssues"></div>
+  <p class="foot">One page per city, with the same tiles, photos and print quality as the leaflet.</p>
+</section>
+</main>
+
 <main id="vBoard" hidden>
 <section class="panel" aria-label="Board settings">
   <div class="step">
@@ -263,6 +316,7 @@ input[type=file]{font-size:13px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="lib/scenes.js"></script>
 <script src="lib/store.js"></script>
+<script src="lib/mt.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -348,15 +402,16 @@ function motif(c,m,w,h,seed,o){MO=o||{};const R=rng(seed);c.save();const TINT=MO
 
 function heroBg(c,h){const g=c.createRadialGradient(W/2,h*.42,20,W/2,h*.42,W*.62);g.addColorStop(0,'#0A7A55');g.addColorStop(.62,'#035C40');g.addColorStop(1,'#024632');c.fillStyle=g;c.fillRect(0,0,W,h)}
 /* the brand's green rays behind the logo and headline: alternate wedges, lighter green, fading out before the artwork at the sides */
-function rays(c,cx,cy,R){const n=28,cv=document.createElement('canvas');cv.width=W;cv.height=Math.ceil(cy+R);const k=cv.getContext('2d');k.fillStyle='#19A873';
+function rays(c,cx,cy,R,col){const n=28,cv=document.createElement('canvas');cv.width=W;cv.height=Math.ceil(cy+R);const k=cv.getContext('2d');k.fillStyle=col||'#19A873';
   for(let i=0;i<n;i+=2){const a0=i/n*Math.PI*2+.06,a1=(i+1)/n*Math.PI*2+.06;k.beginPath();k.moveTo(cx,cy);k.arc(cx,cy,R*1.5,a0,a1);k.closePath();k.fill()}
   k.globalCompositeOperation='destination-in';const g=k.createRadialGradient(cx,cy,R*.08,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(.5,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,cv.width,cv.height);
   c.drawImage(cv,0,0)}
 function stripes(c,y){[['#F28A1E',9],['#FFC400',22],['#4DB848',9]].reduce((yy,[col,hh])=>{c.fillStyle=col;c.fillRect(0,yy,200,hh);c.fillRect(W-200,yy,200,hh);return yy+hh+7},y)}
-function outlined(c,text,x,y,font,fill,sw,scaleX,depth){depth=depth==null?Math.round(sw*.55):depth;c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.translate(x,y);if(scaleX)c.scale(scaleX,1);
-  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;c.shadowOffsetY=depth+4;c.fillStyle='#01140D';c.strokeStyle='#01140D';c.lineWidth=sw;c.strokeText(text,0,depth);c.fillText(text,0,depth);c.restore();
-  for(let i=depth;i>0;i--){const k=i/depth;const col=`rgb(${Math.round(1+3*(1-k))},${Math.round(30+22*(1-k))},${Math.round(20+14*(1-k))})`;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=sw;c.strokeText(text,0,i);c.fillText(text,0,i)}
-  c.strokeStyle='#034A33';c.lineWidth=sw;c.strokeText(text,0,0);c.strokeStyle='#0B7A53';c.lineWidth=Math.max(2,sw*.28);c.strokeText(text,0,-1);
+const INK={edge:'#034A33',rim:'#0B7A53',from:[4,52,34],to:[1,30,20],shade:'#01140D'};
+function outlined(c,text,x,y,font,fill,sw,scaleX,depth,ink){const K=ink||INK;depth=depth==null?Math.round(sw*.55):depth;c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.translate(x,y);if(scaleX)c.scale(scaleX,1);
+  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;c.shadowOffsetY=depth+4;c.fillStyle=K.shade;c.strokeStyle=K.shade;c.lineWidth=sw;c.strokeText(text,0,depth);c.fillText(text,0,depth);c.restore();
+  for(let i=depth;i>0;i--){const k=i/depth;const col=`rgb(${K.to.map((v,j)=>Math.round(v+(K.from[j]-v)*(1-k))).join()})`;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=sw;c.strokeText(text,0,i);c.fillText(text,0,i)}
+  c.strokeStyle=K.edge;c.lineWidth=sw;c.strokeText(text,0,0);c.strokeStyle=K.rim;c.lineWidth=Math.max(2,sw*.28);c.strokeText(text,0,-1);
   c.fillStyle=typeof fill==='function'?fill(c):fill;c.fillText(text,0,0);
   c.save();c.globalCompositeOperation='source-atop';c.restore();c.restore()}
 function headline(c,L,top,s){
@@ -408,7 +463,7 @@ function card(c,x,y,w,h,p){
   c.textBaseline='alphabetic';c.textAlign='center';c.fillStyle='#FFFFFF';c.font=`800 ${small?6.6:7.8}px Poppins`;const mid=tx+tgW/2,base=ty+tgH-4.5;
   if(BIG(p)){c.fillStyle='#FFE24A';c.fillText('FLAT',mid,ty+(small?8.6:9.5));const t1=money(p.disc)+'%';let w1,w2;for(;;){c.font=`800 ${pp}px Poppins`;w1=c.measureText(t1).width;c.font=`700 ${pp*.5}px Poppins`;w2=c.measureText('OFF').width;if(w1+w2+2<=tgW-7||pp<=9)break;pp-=.5}
     c.fillStyle='#fff';c.textAlign='left';const sx=mid-(w1+w2+2)/2;c.font=`800 ${pp}px Poppins`;c.fillText(t1,sx,base);c.font=`700 ${pp*.5}px Poppins`;c.fillText('OFF',sx+w1+2,base)}
-  else{let lf=small?6.6:7.8;while(c.measureText('Selling Price').width>tgW-7&&lf>5){lf-=.2;c.font=`800 ${lf}px Poppins`}c.fillText('Selling Price',mid,ty+(small?8.6:9.5));const t='₹'+money(p.sp);let ps=pp;c.font=`800 ${ps}px Poppins`;while(c.measureText(t).width>tgW-8&&ps>9){ps-=.5;c.font=`800 ${ps}px Poppins`}c.fillStyle='#fff';c.fillText(t,mid,base)}
+  else{let lf=small?6.6:7.8;const lb=p.lbl||'Selling Price';while(c.measureText(lb).width>tgW-7&&lf>5){lf-=.2;c.font=`800 ${lf}px Poppins`}c.fillText(lb,mid,ty+(small?8.6:9.5));const t='₹'+money(p.sp);let ps=pp;c.font=`800 ${ps}px Poppins`;while(c.measureText(t).width>tgW-8&&ps>9){ps-=.5;c.font=`800 ${ps}px Poppins`}c.fillStyle='#fff';c.fillText(t,mid,base)}
   /* name: two lines, bottom-left, pack size always kept */
   c.textAlign='left';c.fillStyle='#1A1A1A';const nW=tx-5-(x+7);let nf=np,L;for(;;){c.font=`600 ${nf}px Poppins`;const F=fitLines(c,p.title,p.size,nW,NL);L=F.L;if(!F.cut||nf<=6.6)break;nf-=.2}const nb=y+h-8;
   c.save();c.beginPath();c.rect(x+4,cy,tx-3-(x+4),y+h-cy);c.clip();L.forEach((l,k)=>c.fillText(l,x+7,nb-(NL-1-k)*lh+(NL-L.length)*lh*.5));c.restore();
@@ -592,9 +647,10 @@ function issues(){const box=$('#issues');box.innerHTML='';const B=S.built[S.tab]
   miss.forEach(code=>{const r=S.rows.find(x=>x.code===code);const li=document.createElement('li');li.innerHTML='<span class="bad"></span> <label style="display:inline;font-weight:600;color:var(--g);cursor:pointer">Add photo<input type="file" accept="image/*" hidden></label>';li.querySelector('span').textContent=`No photo: ${code} ${r.title}`;li.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.user[code]=await createImageBitmap(f);build()};ul.append(li)});
   if(!ul.children.length){const li=document.createElement('li');li.className='ok';li.textContent='All photos found.';ul.append(li)}box.append(ul)}
 
+const loadFonts=()=>Promise.all(["800 40px Mukta","700 30px Mukta","700 40px 'Hind Siliguri'","40px Anton","800 20px 'Baloo 2'","800 20px 'Baloo Da 2'","700 20px 'Baloo 2'","600 10px Poppins","700 10px Poppins","800 10px Poppins"].map(f=>document.fonts.load(f,'हर দিন Ab₹')));
 async function build(){
   if(!S.sel.size)return;$('#go').disabled=true;status('Loading fonts and photos…');
-  await Promise.all(["800 40px Mukta","700 30px Mukta","700 40px 'Hind Siliguri'","40px Anton","800 20px 'Baloo 2'","800 20px 'Baloo Da 2'","700 20px 'Baloo 2'","600 10px Poppins","700 10px Poppins","800 10px Poppins"].map(f=>document.fonts.load(f,'हर দিন Ab₹')));
+  await loadFonts();
   await loadArt(S.theme);const codes=[...new Set(S.rows.filter(r=>S.sel.has(r.state)).map(r=>r.code))];
   await Promise.all(codes.map(imgFor));
   const states=[...S.sel].sort();S.built={};
@@ -615,9 +671,9 @@ async function hiLoad(P){if(!HI.set){try{HI.set=new Set(await fetch('lib/hi/inde
   const need=[...new Set(ps.map(p=>String(p.code)))].filter(c=>!(c in HI.img));let i=0;
   const one=async()=>{while(i<need.length){const c=need[i++];HI.img[c]=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=`lib/hi/${c}.webp`})}};
   await Promise.all(Array.from({length:8},one));return ps.filter(p=>HI.img[String(p.code)])}
-async function pdfFor(P){const hi=await hiLoad(P),low=hi.map(p=>p.img);hi.forEach(p=>p.img=HI.img[String(p.code)]);try{return await pdfDraw(P)}finally{hi.forEach((p,i)=>p.img=low[i])}}
-async function pdfDraw(P){const [mw,mh]=SIZES[S.size];const px=Math.round(mw/25.4*PRINT_DPI);const k=px/W;const doc=new jspdf.jsPDF({unit:'mm',format:[mw,mh],compress:true});
-  P.pages.forEach((pg,i)=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(H*k);const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.scale(k,k);drawPage(c,P,pg);if(i)doc.addPage([mw,mh]);doc.addImage(cv.toDataURL('image/jpeg',1),'JPEG',0,0,mw,mh,undefined,'FAST');cv.width=cv.height=0});
+async function pdfFor(P,size,draw){const hi=await hiLoad(P),low=hi.map(p=>p.img);hi.forEach(p=>p.img=HI.img[String(p.code)]);try{return await pdfDraw(P,size,draw)}finally{hi.forEach((p,i)=>p.img=low[i])}}
+async function pdfDraw(P,size=S.size,draw=drawPage){const [mw,mh]=SIZES[size];const px=Math.round(mw/25.4*PRINT_DPI);const k=px/W;const doc=new jspdf.jsPDF({unit:'mm',format:[mw,mh],compress:true});
+  P.pages.forEach((pg,i)=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(H*k);const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.scale(k,k);draw(c,P,pg);if(i)doc.addPage([mw,mh]);doc.addImage(cv.toDataURL('image/jpeg',1),'JPEG',0,0,mw,mh,undefined,'FAST');cv.width=cv.height=0});
   return doc.output('blob')}
 
 let dl=null;window.junctionSave=(filename,blob)=>{if(!dl)throw new Error('Downloads are not available here');return dl.save({filename,data:blob})};
@@ -638,8 +694,14 @@ async function init(){
   $('#tpl').onclick=async()=>{const t='State,Item Code,item_name,MRP,SP,Disc%,Type,Section,Front\nWB,30253,Horlicks Health & Nutrition Drink Classic Malt | 750 g | Pack of 1,415,339,18%,% Off,,Y\nCG,4872,Sobisco Prime Time Elaichi Flavour Biscuits | 353 g | Pack of 1,50,36,,Fixed SP,,\n';if(!dl){status('Downloads are not available in this view.');return}try{await dl.save({filename:'Junction_Leaflet_Template.csv',data:t})}catch(e){}};
   status('Ready. Load a sheet to start.');
   const webDl={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return {status:'saved'}}};
-  document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));['vLeaflet','vBoard','vGlass'].forEach(v=>document.getElementById(v).hidden=v!==b.dataset.view);window.scrollTo(0,0)});JunctionStore.init();
-  if(window.claude){claude.use('downloads').then(d=>{dl=d;if(!d)$('#tpl').disabled=true;if(Object.keys(S.built).length)renderTabs();$('#dlAll').disabled=!(d&&Object.keys(S.built).length)}).catch(()=>{})}else{dl=webDl}
+  document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));['vLeaflet','vMT','vBoard','vGlass'].forEach(v=>document.getElementById(v).hidden=v!==b.dataset.view);window.scrollTo(0,0)});JunctionStore.init();
+  JunctionMT.init({W,H,L:LANG,lang:STATE_LANG,STATE_NAME,THEMES,esc,parseCSV,splitName,num,cmp,rr,rays,stripes,outlined,card,foot,imgFor,
+    body:paintBody,hero:drawHero,wave:(c,top)=>banner(c,top,0,null),logo:()=>S.logo,photo:code=>S.user[code]||S.imgs[code],
+    meta:code=>{const it=S.cat.items[code];return {m:it?it[0]:1,catName:it?S.cat.cats[it[1]]:'zz',rim:it&&it[8]||0}},
+    addPhoto:async(code,f)=>{S.user[code]=await createImageBitmap(f)},ready:th=>Promise.all([loadFonts(),document.fonts.load('500 40px Poppins'),loadArt(th)]),
+    withTheme:(th,f)=>{const o=S.theme;S.theme=th;try{return f()}finally{S.theme=o}},
+    pdf:pdfFor,canSave:()=>!!dl,save:(filename,data)=>{if(!dl)throw new Error('Downloads are not available in this view.');return dl.save({filename,data})}});
+  if(window.claude){claude.use('downloads').then(d=>{dl=d;if(!d)$('#tpl').disabled=true;if(Object.keys(S.built).length)renderTabs();JunctionMT.refresh();$('#dlAll').disabled=!(d&&Object.keys(S.built).length)}).catch(()=>{})}else{dl=webDl}
 }
 init().catch(e=>status('Could not load the studio: '+e.message));
 }
