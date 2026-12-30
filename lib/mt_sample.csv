@@ -1,27 +1,36 @@
-State,Item Code,Item,MRP,SP,MT Price
-Chhattisgarh,4631,Haldirams Aloo Bhujia 350g+50g,100,97,85
-Chhattisgarh,3181,Maggi 2 Min Noodles 280g,60,59,50
-Chhattisgarh,95368,Chura Poha Loose 1 Kg,59,48,40
-Chhattisgarh,4949,Tata Salt 1kg,39,29,26
-Chhattisgarh,90513,White Crystal Sugar Loose 1Kg,59,48,40
-Chhattisgarh,2491,Tata Tea Agni 250g,50,49,45
-Chhattisgarh,699,Jeera Sabut 100g,59,45,35
-Chhattisgarh,2930,Nestle KitKat 2 Finger 11.9g,10,10,1
-Jharkhand,1091,Britannia Marie Gold 400g,50,49,45
-Jharkhand,8327,Haldirams Namkeen Khatta Meetha 400g,95,92,80
-Jharkhand,76793,Sprite Soft Drink 2L,100,94,85
-Jharkhand,10103,Steam Katarni Loose Rice 1Kg,69,53,45
-Jharkhand,3181,Maggi 2 Min Noodles 280g,60,59,50
-Jharkhand,95368,Chura Poha Loose 1 Kg,59,48,40
-Jharkhand,4949,Tata Salt 1kg,39,29,26
-Jharkhand,90513,White Crystal Sugar Loose 1Kg,59,48,40
-Jharkhand,2930,Nestle KitKat 2 Finger 11.9g,10,10,1
-West Bengal,1091,Britannia Marie Gold 400g,50,49,45
-West Bengal,102464,Sobisco Original Marie Biscuits 358g,50,48,45
-West Bengal,84658,Mukharochak Sweet & Sour Mixture 200g,85,76,55
-West Bengal,3181,Maggi 2 Min Noodles 280g,60,59,50
-West Bengal,95368,Chura Poha Loose 1 Kg,59,48,40
-West Bengal,4949,Tata Salt 1kg,39,29,26
-West Bengal,90513,White Crystal Sugar Loose 1Kg,59,48,40
-West Bengal,1132,Brooke Bond Taaza Tea 250g,50,50,45
-West Bengal,2930,Nestle KitKat 2 Finger 11.9g,10,10,1
+State,Item Code,Name,MT Price ₹,A4 Banner
+Chhattisgarh,105372,"Airodo Fragrance Blocks - Lovely Lavender, Just Jasmine, Magic Rose, Citrus Blast | 50 g | Pack of 4",105,Yes
+Chhattisgarh,105371,Airodo Fragrance Pouch Magic Rose | 10g | Pack of 1,25,Yes
+Chhattisgarh,2930,Nestle KitKat 2 Finger 11.9g,1,Yes
+Chhattisgarh,96128,Safed Stain Wash Detergent Powder 1 Kg,69,Yes
+Chhattisgarh,104796,Senu Classic Perfumed White Floor Cleaner - 1L,35,Yes
+Chhattisgarh,4663,Shree Ram Bikaneri Sev Bhujia | 400g | Pack of 1,65,Yes
+Chhattisgarh,27238,Shree Ram Papad | 200g | Pack of 1,49,Yes
+Chhattisgarh,105296,Pluxo Disinfectant Toilet Cleaner | 500 ml | Pack of 1,40,Yes
+Chhattisgarh,105298,Pluxo Thick Floor Cleaner | 1 ltr | Pack of 1,40,Yes
+Chhattisgarh,105300,Pluxo Dishwash Liquid | 500 ml | Pack of 1,40,Yes
+Chhattisgarh,105302,Pluxo Disinfectant Floor Cleaner Citrus | 500 ml | Pack of 1,40,Yes
+Chhattisgarh,105304,Pluxo Glass & Multisurface Cleaner | 500 ml | Pack of 1,40,Yes
+Jharkhand,105371,Airodo Fragrance Pouch Magic Rose | 10g | Pack of 1,25,Yes
+Jharkhand,105311,BunnyBowl Hakka Noodles 800 g,75,Yes
+Jharkhand,2930,Nestle KitKat 2 Finger 11.9g,1,Yes
+Jharkhand,105394,Saugun Premium Kacchi Ghani Pure Mustard Oil 1 L | Pack of 1,199,Yes
+Jharkhand,27238,Shree Ram Papad | 200g | Pack of 1,49,Yes
+Jharkhand,3088,Tops Tomato Ketchup | 850g | Pack of 1,65,Yes
+Jharkhand,105296,Pluxo Disinfectant Toilet Cleaner | 500 ml | Pack of 1,40,Yes
+Jharkhand,105298,Pluxo Thick Floor Cleaner | 1 ltr | Pack of 1,40,Yes
+Jharkhand,105300,Pluxo Dishwash Liquid | 500 ml | Pack of 1,40,Yes
+Jharkhand,105302,Pluxo Disinfectant Floor Cleaner Citrus | 500 ml | Pack of 1,40,Yes
+Jharkhand,105304,Pluxo Glass & Multisurface Cleaner | 500 ml | Pack of 1,40,Yes
+West Bengal,105372,"Airodo Fragrance Blocks - Lovely Lavender, Just Jasmine, Magic Rose, Citrus Blast | 50 g | Pack of 4",105,Yes
+West Bengal,105371,Airodo Fragrance Pouch Magic Rose | 10g | Pack of 1,25,Yes
+West Bengal,105311,BunnyBowl Hakka Noodles 800 g,75,Yes
+West Bengal,2930,Nestle KitKat 2 Finger 11.9g,1,Yes
+West Bengal,105394,Saugun Premium Kacchi Ghani Pure Mustard Oil 1 L | Pack of 1,199,Yes
+West Bengal,4663,Shree Ram Bikaneri Sev Bhujia | 400g | Pack of 1,65,Yes
+West Bengal,27238,Shree Ram Papad | 200g | Pack of 1,49,Yes
+West Bengal,105296,Pluxo Disinfectant Toilet Cleaner | 500 ml | Pack of 1,40,Yes
+West Bengal,105298,Pluxo Thick Floor Cleaner | 1 ltr | Pack of 1,40,Yes
+West Bengal,105300,Pluxo Dishwash Liquid | 500 ml | Pack of 1,40,Yes
+West Bengal,105302,Pluxo Disinfectant Floor Cleaner Citrus | 500 ml | Pack of 1,40,Yes
+West Bengal,105304,Pluxo Glass & Multisurface Cleaner | 500 ml | Pack of 1,40,Yes
